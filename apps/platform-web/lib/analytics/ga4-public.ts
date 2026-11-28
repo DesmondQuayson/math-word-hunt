@@ -33,8 +33,16 @@ export function ga4PublicReferrer(referrer: string): string {
   } catch { return ""; }
 }
 
+export function ga4PublicFrameUrl(pathname: string, referrer = ""): string | null {
+  if (!ga4PublicPage(pathname)) return null;
+  const query = new URLSearchParams({ page: pathname });
+  const searchOrigin = ga4PublicReferrer(referrer);
+  if (searchOrigin) query.set("ref", searchOrigin);
+  return `/analytics/public-pageview?${query}`;
+}
+
 /**
- * A disposable same-origin srcdoc frame contains the GA runtime. Its document
+ * A disposable same-origin HTTPS frame contains the GA runtime. Its document
  * never navigates to a protected URL and has no parent URL/referrer/title data.
  * Removing the frame also removes GA timers/listeners on protected navigation.
  * It has a separate dataLayer; the parent's existing Ads setup is untouched.
@@ -49,5 +57,5 @@ export function ga4PublicDocument(pathname: string, settings: Ga4PublicSettings,
     cookie_path: "/", debug_mode: settings.debug
   }).replaceAll("<", "\\u003c");
   const event = JSON.stringify({ ...page, send_to: settings.measurementId, debug_mode: settings.debug });
-  return `<!doctype html><html><head><meta name="referrer" content="no-referrer"><title>Public measurement</title></head><body><script>${GOOGLE_TAG_INITIALIZATION}\ngtag('config','${settings.measurementId}',${config});\ngtag('event','page_view',${event});</script><script async src="https://www.googletagmanager.com/gtag/js?id=${settings.measurementId}"></script></body></html>`;
+  return `<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Public measurement</title><script>${GOOGLE_TAG_INITIALIZATION}\ngtag('config','${settings.measurementId}',${config});\ngtag('event','page_view',${event});</script><script async src="https://www.googletagmanager.com/gtag/js?id=${settings.measurementId}"></script></head><body></body></html>`;
 }
