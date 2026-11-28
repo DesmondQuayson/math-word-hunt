@@ -12,7 +12,7 @@ state; this document does not transfer ownership to another assistant.
 | --- | --- |
 | Public repository | `DesmondQuayson/math-word-hunt` |
 | Monitoring [PR #48](https://github.com/DesmondQuayson/math-word-hunt/pull/48) | Merged 2026-11-28 07:37 UTC after its Vercel and public checks passed; main merge commit `4d8cbe1ec23ce55ccc561f012a8cf46bdb994ce0` |
-| Full-scope [draft PR #49](https://github.com/DesmondQuayson/math-word-hunt/pull/49) | Branch `codex/seo-full-scope`, base `main`. Application implementation commit `7dab76d9c8d0a3483834add56fcb9b03e5e7231f`; later commits update docs only. Vercel and Preview Comments checks passed after the latest handoff push. Resolve the live head before new work. Application diff is limited to public `/homework-pdfs` copy; **not in production** |
+| Full-scope [PR #49](https://github.com/DesmondQuayson/math-word-hunt/pull/49) | Merged to `main` at `765047ff34c623bb1adc69409fabaa74bed6a0b4` after passing Vercel and Preview Comments checks. Its final branch head `4ac4cbb` included current main; the merged tree exactly matched that staging candidate. Only application diff against previous main was public `/homework-pdfs` copy. **Released and live-verified** |
 | One recurring SEO workflow | GitHub workflow ID `432326706`, `.github/workflows/mathnexa-seo.yml`, API state `active`, now present on default `main`. Monday **07:00 America/Chicago** using timezone-aware cron (13:00 UTC winter, 12:00 UTC summer). No second SEO scheduler or paid AI execution |
 | Hosted main run | [Manual run 46122127317](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46122127317), `workflow_dispatch`, main merge SHA above, successful tests, state restore, bounded public audit and remote publish |
 | Remote persistence | `seo-reports` latest report commit `121dcdd400f5402a611c6669a2d0cd0830bba991`; [latest.json](https://github.com/DesmondQuayson/math-word-hunt/blob/seo-reports/reports/latest.json) records the main SHA, run URL and observation `2026-11-28T07:38:39.217Z`. Fresh `contents` API returned the remote file |
@@ -40,7 +40,7 @@ PR #48's blocked preview was redeployed and its required Vercel check passed
 before the approved merge. Do not put private account balances in this public
 repository or its reports.
 
-PR #49 reviewed staging deployment `dpl_5FfbCqLpg5SkGR3JKKVe31xtcHS6` is **Ready**
+PR #49 first reviewed staging deployment `dpl_5FfbCqLpg5SkGR3JKKVe31xtcHS6` was **Ready**
 with a passing Vercel status. An authorized `vercel curl` GET of
 `/homework-pdfs` returned HTTP 200 and rendered HTML containing the answer-first
 homework section, fraction example, practice anchor, answer disclosure, canonical
@@ -56,8 +56,13 @@ homework URL and the practice anchor was present. Header trial link reached
 reached `/access?next=...` with account/code choices. No code, signup, checkout
 or payment was submitted. The signup page displays a separate pre-existing
 confirmation-delivery verification warning; PR #49 did not change that flow.
-The preview is
-https://mathnexa-platform-staging-oi6whnk8r-bright-path-ed-tech.vercel.app/homework-pdfs.
+The branch was then merged with current `main`, preserving its newer production
+authentication fix. Final staging deployment `dpl_HHzgXSVcmG6W2WvooT2URqkhA2M3`
+passed both PR checks and was visually checked again at 1280 × 900 and
+375 × 812. It had no horizontal overflow, showed the original example and
+three expanded answer explanations, and retained the same trial, account/code,
+homework and subscription destinations. The reviewed preview is
+https://mathnexa-platform-staging-ozkxxs14p-bright-path-ed-tech.vercel.app/homework-pdfs.
 Existing live-page Lighthouse scores predate PR #49 and are not its result.
 
 The source diff adds two semantic sections: a parent practice routine and
@@ -68,18 +73,36 @@ unchanged. Exact arithmetic was independently checked. Prior validation on the
 application implementation commit: production build, typecheck, targeted ESLint,
 50 public page/catalog tests; hosted full-scope run
 [46026413021](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46026413021)
-passed 45 SEO tests. PR #49's later commits were docs/handoff only. No new
+passed 45 SEO tests. The combined staging tree also passed a fresh workspace
+typecheck after a locked dependency install. PR #49's later application diff
+remained limited to the homework page. No new
 search traffic, AI visibility, backlink, ranking or payment outcome is claimed.
 See [content review](AEO_CONTENT_REVIEW.md) and [mobile diagnostic](MOBILE_DIAGNOSTIC.md).
 
+## Production release verification
+
+The owner approved the reviewed release subject to normal checks. PR #49 merged
+without bypassing protections. The existing manual production pipeline preflight
+identified `dpl_JAfePUe4JCBBKrywkrPerT2xhJNi` (v1.2.70) serving the apex.
+A non-aliased production candidate `dpl_2HX4ZnQ3N1qksrnr2Kgcqhoq2VGZ`
+was built from merged commit `765047f` (tree `8a442040319a1774ae4f77b304634106e01fe610`),
+the same tree as final staging. Seven candidate probe groups passed, including
+health, unsigned webhook rejection, canonical redirects, scheduler denial and
+image handling. The candidate was promoted; the former deployment remains the
+rollback target. The established live pipeline passed **21/21** probe groups:
+apex identity, webhook and public routes, private no-store redirects, product
+and game access, admin/scheduler/fixture denials, security headers, images and
+no server errors. The live `/homework-pdfs` browser page showed the example
+and production catalog at 375 and 1280 px without horizontal overflow, with
+the public canonical and expected homework/trial links. No signup, purchase,
+code redemption or payment was submitted. No migration, environment variable,
+budget, access policy or second scheduler changed.
+
 ## Remaining dependencies and owner action
 
-1. **Approved production release, pending gates:** the owner reviewed the
-   protected-preview visual/gate evidence and explicitly approved merging PR #49
-   and releasing the page through the existing manual production pipeline,
-   subject to normal checks. Do not request the same approval again. Verify the
-   final PR checks, merge, deploy a production candidate, probe it, promote it,
-   and verify the live page before calling the release complete.
+1. **Observe the released page:** recheck Search Console indexing and complete
+   28-day windows after recrawl. The release establishes the actual website
+   improvement, not a ranking, conversion or AI citation effect.
 2. **Direct Google access:** the signed-in identity can open GSC's
    `sc-domain:mathnexa.com` property; its Links and beta generative AI reports
    were read-only inspected. The same identity reaches GA4 onboarding. Its Ads

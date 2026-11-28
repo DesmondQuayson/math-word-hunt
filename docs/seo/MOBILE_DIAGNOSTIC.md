@@ -1,4 +1,4 @@
-# Mobile diagnostic — current public page
+# Mobile diagnostic — pre-release baseline
 
 On 2026-11-27, the public homework page passed an anonymous browser check at
 375×812 and 1280×900: HTTP 200, visible H1, correct canonical, no horizontal
@@ -11,7 +11,7 @@ time 879 ms, CLS 0 and speed index 2.73 s. Exact observations and limitations ar
 in [the sanitized evidence](evidence/2026-11-27-mobile.json).
 
 This is one lab run on the existing page, not real-user Core Web Vitals, a trend,
-ranking, complete accessibility certification or a result of the unreleased edit.
+ranking, complete accessibility certification or a result of the later PR #49 release.
 Total blocking time is the clearest diagnostic concern in this run. Investigate
 actual long-task/script attribution in a later review before proposing a fix;
 do not remove tracking or add a fourth initial website proposal to chase a score.
@@ -19,8 +19,10 @@ do not remove tracking or add a fourth initial website proposal to chase a score
 The first free PageSpeed API attempt returned 429. The first local Lighthouse
 trace failed with NO_NAVSTART; one bounded retry succeeded with no warnings.
 The separate local application preview returned 503 with backend credentials
-disabled. That access/configuration boundary was preserved; the content diff
-still needs mobile review on an authorized configured preview before release.
+disabled. That access/configuration boundary was preserved. The later protected
+staging and released page were reviewed at mobile and desktop widths; see
+[the content review](AEO_CONTENT_REVIEW.md). This older Lighthouse score is not
+a measurement of the released page.
 
 Reproduce from a machine with Node 22.19+ and Chrome installed, using a fresh
 headless profile (no global install, no project dependency/lockfile changes):
