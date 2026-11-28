@@ -1,13 +1,13 @@
 # Initial improvement 3 — public homework guidance
 
-Status: implemented on draft PR #49 and rendered on protected staging;
-**not deployed to production**. Owner release review required.
+Status: PR #49 merged and manually released on 2026-11-28. Live page verified
+at mobile and desktop widths; search and business effects remain unmeasured.
 Target: https://mathnexa.com/homework-pdfs#practice-example
 Evidence date: 2026-11-27. Existing live page is HTTP 200 with metadata and
 canonical intact; source contains product features and a live catalog summary,
 but no worked example or explanation of how to use a homework activity.
 An authenticated Search Console UI baseline was later reviewed privately;
-it predates this unreleased change and is not evidence of its effect. No
+it predates this released change and is not evidence of its effect. No
 ranking or conversion improvement is claimed.
 
 Hypothesis: an answer-first practice routine and original worked example make
@@ -46,7 +46,7 @@ No dependency or lockfile change. PageSpeed mobile returned HTTP 429; no score.
 The local production-mode browser smoke could not reach the page because the
 app correctly returned 503 with backend credentials disabled. The later
 configured Vercel staging deployment was Ready with a passing PR check.
-The final reviewed preview is
+The first reviewed preview was
 `https://mathnexa-platform-staging-oi6whnk8r-bright-path-ed-tech.vercel.app/homework-pdfs`
 at deployment `dpl_5FfbCqLpg5SkGR3JKKVe31xtcHS6`. Authorized `vercel curl` returned HTTP 200
 and rendered HTML containing both new sections, the stable anchor, answer
@@ -61,11 +61,18 @@ and `/subscription` requests led to `/access?next=...`, retaining the access
 code and account choices. No signup, checkout, code redemption or payment was
 performed. The staged signup page displays a separate existing confirmation-
 delivery verification warning; this proposal does not change that workflow.
-The owner approved the reviewed production release subject to normal checks;
-the page remains unreleased until those checks and the manual pipeline complete.
-The existing live page separately passed mobile/desktop browser checks and a
-Lighthouse mobile lab run; see MOBILE_DIAGNOSTIC.md. These observations predate
-deployment of this change and must not be presented as its result.
+After synchronizing with current main, final protected staging deployment
+`dpl_HHzgXSVcmG6W2WvooT2URqkhA2M3` passed PR checks and the same
+mobile/desktop, answer, trial-link and paid-gate reviews. The owner approved
+release. PR #49 merged at `765047f`; the non-aliased production candidate
+`dpl_2HX4ZnQ3N1qksrnr2Kgcqhoq2VGZ` had the same source tree and passed
+seven candidate probe groups before promotion. The live pipeline passed
+21/21 groups, including access and webhook checks. Live
+`https://mathnexa.com/homework-pdfs#practice-example` shows the new practice
+and production catalog; 375 and 1280 px browser views had no horizontal
+overflow, and the canonical and homework/trial links were correct. Older
+Lighthouse results in MOBILE_DIAGNOSTIC.md predate this release and are not its
+performance result.
 
 ## Other existing pages inspected
 
@@ -79,6 +86,6 @@ deployment of this change and must not be presented as its result.
   Passing the implemented checks is not a complete technical/indexing audit.
 
 No second content proposal is queued until the initial cap and owner review
-are reconciled. Release through the existing manual production process; verify
-HTTP 200, canonical, anchor, mobile layout and unchanged gated destinations after
-release. Rollback only this page's added sections if needed.
+are reconciled. Recheck indexing and comparable complete reporting windows
+after recrawl. Rollback only this page's added sections if a concrete problem
+appears.

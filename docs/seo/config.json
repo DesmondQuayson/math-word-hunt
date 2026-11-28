@@ -11,11 +11,12 @@
       "evidence": "2026-11-27 source inspection: product features/catalog but no worked example; docs/seo/AEO_CONTENT_REVIEW.md",
       "hypothesis": "An original worked example and practice routine may improve usefulness and answer clarity; no measured lift is claimed.",
       "priority": "P2",
-      "status": "prepared-awaiting-owner-review",
+      "status": "released-verified",
       "createdAt": "2026-11-27T10:45:00Z",
       "reviewAfter": "2026-12-25",
-      "validation": "Exact rational arithmetic, lint/typecheck/build and local page/access-boundary verification; manual production release only.",
-      "currentObservation": "source-reviewed-not-deployed"
+      "validation": "Exact rational arithmetic, lint/typecheck/build, protected staging mobile/desktop review, 7/7 production-candidate probes, 21/21 live probe groups and live mobile/desktop page verification.",
+      "currentObservation": "public-page-responded",
+      "resolutionEvidence": "docs/seo/CLAUDE_HANDOFF.md#production-release-verification; PR #49 merged 765047f; production deployment dpl_2HX4ZnQ3N1qksrnr2Kgcqhoq2VGZ"
     }
   ],
   "sites": [

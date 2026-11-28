@@ -60,6 +60,20 @@ test('manual content and automatic findings share the cap and are retained once'
   const replay = buildReport(audit(), { now, mode: 'offline-replay', manualProposals: [manual] });
   assert.equal(replay.proposals.length, 0);
 });
+test('released manual proposal updates retained status without consuming another slot', () => {
+  const manual = { id: 'proposal:manual:example', findingId: 'manual:example', target: 'https://mathnexa.com/homework-pdfs#practice-example', status: 'prepared-awaiting-owner-review' };
+  const first = buildReport(audit(), { now: new Date('2026-11-23T14:00:00Z'), manualProposals: [manual] });
+  const nextAudit = audit('2026-11-24T13:00:00Z');
+  nextAudit.sites[0].pages.push({ url: 'https://mathnexa.com/homework-pdfs', status: 200 });
+  const next = buildReport(nextAudit, { previous: first, now: new Date('2026-11-24T14:00:00Z'), manualProposals: [{ ...manual, status: 'released-verified', resolutionEvidence: 'PR #49 production verification' }] });
+  const updated = next.proposals.find(p => p.id === manual.id);
+  assert.equal(updated.status, 'released-verified');
+  assert.equal(updated.currentObservation, 'public-page-responded');
+  assert.equal(updated.resolutionEvidence, 'PR #49 production verification');
+  assert.equal(next.proposalBudget.used, first.proposalBudget.used);
+  assert.equal(next.newProposalIds.length, 0);
+  assert.match(next.coverage.contentChanges, /release/);
+});
 test('sitemap failures and unexpanded indexes do not clear membership findings', () => {
   const firstAudit = audit();
   firstAudit.findings = [{ id: 'https://mathnexa.com/#sitemap-membership', target: 'https://mathnexa.com/', severity: 'warning', message: 'Missing from sitemap' }];

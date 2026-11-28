@@ -21,6 +21,7 @@ export function buildReport(audit, { previous = null, now = new Date(), mode = '
   const expectedAccess = new Set((audit.accessChecks ?? []).filter(check => check.matched).map(check => `${check.url}#http-401`));
   const successfulTargets = new Set(audit.sites.flatMap(site => [site.robots, site.sitemap, ...site.pages])
     .filter(page => page && !page.error && page.status >= 200 && page.status < 300).map(page => page.url));
+  const releasedManual = new Map(manualProposals.filter(p => p.status === 'released-verified').map(p => [p.id, p]));
   const checkAvailable = item => {
     if (!successfulTargets.has(item.target)) return false;
     if ((item.findingId ?? item.id).endsWith('#sitemap-membership')) {
@@ -39,9 +40,16 @@ export function buildReport(audit, { previous = null, now = new Date(), mode = '
   for (const finding of audit.findings) {
     if (!ledger.some(item => item.id === finding.id)) ledger.push({ ...finding, firstSeenAt: audit.observedAt, lastSeenAt: audit.observedAt, status: 'observed' });
   }
-  const proposals = (previous?.proposals ?? []).map(p => expectedAccess.has(p.findingId)
-    ? { ...p, status: 'closed-expected-access', currentObservation: 'expected-access-control', resolutionEvidence: 'docs/showme-access-gate.md; access boundary verified 2026-11-27' }
-    : { ...p, currentObservation: currentIds.has(p.findingId) ? 'observed' : checkAvailable(p) ? 'not-observed' : 'unavailable' });
+  const proposals = (previous?.proposals ?? []).map(p => {
+    if (expectedAccess.has(p.findingId)) return { ...p, status: 'closed-expected-access', currentObservation: 'expected-access-control', resolutionEvidence: 'docs/showme-access-gate.md; access boundary verified 2026-11-27' };
+    const release = releasedManual.get(p.id);
+    if (release && release.target === p.target && release.findingId === p.findingId) {
+      const pageUrl = new URL(p.target);
+      pageUrl.hash = '';
+      return { ...p, status: 'released-verified', resolutionEvidence: release.resolutionEvidence, currentObservation: successfulTargets.has(pageUrl.toString()) ? 'public-page-responded' : 'unavailable' };
+    }
+    return { ...p, currentObservation: currentIds.has(p.findingId) ? 'observed' : checkAvailable(p) ? 'not-observed' : 'unavailable' };
+  });
   const cycle = reportingWeek(new Date(observed));
   const sameCycle = previous?.proposalBudget?.cycle === cycle;
   const limit = sameCycle ? previous.proposalBudget.limit : previous ? 2 : 3;
@@ -60,6 +68,7 @@ export function buildReport(audit, { previous = null, now = new Date(), mode = '
     currentObservation: 'observed'
   }));
   const previousAgeDays = previous ? (observed - Date.parse(previous.audit.observedAt)) / DAY : null;
+  const releasedContent = proposals.some(p => p.status === 'released-verified');
   return {
     schemaVersion: 1, kind: 'mathnexa-public-seo', publicDataOnly: true,
     generatedAt: now.toISOString(), mode, sourceCommit, runUrl, timezone: 'America/Chicago',
@@ -74,13 +83,13 @@ export function buildReport(audit, { previous = null, now = new Date(), mode = '
     },
     coverage: {
       publicTechnicalAudit: audit.complete ? 'Verified' : 'Partial',
-      searchConsole: 'Blocked: no verified cloud credentials or property',
+      searchConsole: 'Partial: GSC UI property known; no verified cloud API credentials or private report',
       ga4: 'Blocked: no verified cloud credentials or property',
       subscriptions: 'Blocked: no authorized private aggregate data source',
-      baseline28Days: 'Blocked: source data unavailable; missing is not zero',
+      baseline28Days: 'Blocked in public job: private source data deliberately excluded; missing is not zero',
       aiVisibility: 'Pending: no sampled AI answers collected',
-      backlinks: 'Pending: no verified external-link inventory',
-      contentChanges: 'Pending owner review; no production edits',
+      backlinks: 'Partial: UI snapshot only; no verified export or referral dataset',
+      contentChanges: releasedContent ? 'Verified public homework guidance release; search and business effects unmeasured' : 'Pending owner review; no production edits',
       aiExecutor: 'Not configured; this job executes deterministic checks, not a Codex or Claude session'
     },
     proposalBudget: { cycle, limit, used: alreadyUsed + manualAdditions.length + additions.length },
