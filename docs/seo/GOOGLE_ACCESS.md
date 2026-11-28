@@ -23,7 +23,10 @@ Tag Manager's account list was also empty for it. Repository source loads the
 Ads GTM container, not a verified GA4 measurement ID. A separate connected
 Google identity exists, but its Analytics access has not been tested. These
 findings do **not** prove that a GA4 property does not exist under another
-account. GSC counts and URL-level export data remain outside this public file.
+account. The current Analytics browser account switcher offers only the
+signed-in identity that sees onboarding, so checking an existing owner account
+requires an owner sign-in. GSC counts and URL-level export data remain outside
+this public file.
 
 ## Exact connection needed
 

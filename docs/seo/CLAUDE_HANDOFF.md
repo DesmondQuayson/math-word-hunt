@@ -14,8 +14,8 @@ state; this document does not transfer ownership to another assistant.
 | Monitoring [PR #48](https://github.com/DesmondQuayson/math-word-hunt/pull/48) | Merged 2026-11-28 07:37 UTC after its Vercel and public checks passed; main merge commit `4d8cbe1ec23ce55ccc561f012a8cf46bdb994ce0` |
 | Full-scope [PR #49](https://github.com/DesmondQuayson/math-word-hunt/pull/49) | Merged to `main` at `765047ff34c623bb1adc69409fabaa74bed6a0b4` after passing Vercel and Preview Comments checks. Its final branch head `4ac4cbb` included current main; the merged tree exactly matched that staging candidate. Only application diff against previous main was public `/homework-pdfs` copy. **Released and live-verified** |
 | One recurring SEO workflow | GitHub workflow ID `432326706`, `.github/workflows/mathnexa-seo.yml`, API state `active`, now present on default `main`. Monday **07:00 America/Chicago** using timezone-aware cron (13:00 UTC winter, 12:00 UTC summer). No second SEO scheduler or paid AI execution |
-| Hosted main run | [Manual run 46122127317](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46122127317), `workflow_dispatch`, main merge SHA above, successful tests, state restore, bounded public audit and remote publish |
-| Remote persistence | `seo-reports` latest report commit `121dcdd400f5402a611c6669a2d0cd0830bba991`; [latest.json](https://github.com/DesmondQuayson/math-word-hunt/blob/seo-reports/reports/latest.json) records the main SHA, run URL and observation `2026-11-28T07:38:39.217Z`. Fresh `contents` API returned the remote file |
+| Hosted main runs | [Manual run 46122127317](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46122127317) first proved hosted audit and remote publish after PR #48. [Manual run 46155642949](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46155642949) passed from `main` `0ea7d585e4c516a22b8ad090a78dfef77eacdf84` after PR #50 and verified the release-state report |
+| Remote persistence | `seo-reports` latest report commit `20db88bde5b59d2e8337f68398f88e7b4c05d6b7`; [latest.json](https://github.com/DesmondQuayson/math-word-hunt/blob/seo-reports/reports/latest.json) records run 46155642949, `released-verified` for the manual homework proposal, `public-page-responded`, and unchanged proposal budget 3/3. Search and business effects remain unmeasured |
 | First scheduled event | **Not yet observed.** Next nominal Monday is 2026-11-30 07:00 CST. A successful manual run establishes hosted execution and remote saving, not scheduled-event delivery |
 
 The GitHub job runs deterministic Node checks while owner devices are off. It
@@ -108,8 +108,11 @@ budget, access policy or second scheduler changed.
    were read-only inspected. The same identity reaches GA4 onboarding. Its Ads
    Data Manager has an Ads-only tag destination and no linked GA4 property;
    the GA4 linking panel lists no property it manages. Tag Manager likewise
-   lists no account for it. Another connected Google identity exists, but its
-   Analytics access is unverified. **Identify the existing GA4 account,
+   lists no account for it. Analytics' account switcher offers only this
+   signed-in identity in the current browser. Another connected Google
+   identity exists, but its Analytics access is unverified. **Sign into
+   Analytics with the identity that owns the existing MathNexa GA4 account,
+   then identify that account,
    property ID and MathNexa web stream before creating anything.** Then, if
    needed, owner grants the GSC identity property-level Viewer and completes
    a dedicated OAuth consent/client grant for
