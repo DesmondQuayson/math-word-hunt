@@ -125,11 +125,13 @@ budget, access policy or second scheduler changed.
    `webmasters.readonly` and `analytics.readonly`, then designates a private
    output folder outside Git. No token in chat, public repo, Actions log or
    report branch. The authenticated GSC UI rechecked the exact 28-day Web
-   comparison 2026-10-28–11-24 against 2026-09-30–10-27; site totals were
-   visible and are reported only in the private conversation, not public
-   files. Its latest date avoids the newest processing days, but final-data
-   status is not API-verified. GA4 sessions, conversion events and payments
-   remain unavailable, not zero.
+   comparison 2026-10-28–11-24 against 2026-09-30–10-27, then applied a
+   main-host Page regex and checked 2026-11-18–24 against 2026-11-11–17.
+   Counts are reported only in the private conversation, not public files.
+   Google's UI warns filtered totals may be partial; do not subtract filtered
+   figures from domain-wide totals. The latest date avoids the newest
+   processing days, but final-data status is not API-verified. GA4 sessions,
+   conversion events and payments remain unavailable, not zero.
    The `showme-math-lab` Cloud project's Google Auth overview has no configured
    consent screen/OAuth client; its TTS service account is unrelated.
    [GOOGLE_ACCESS](GOOGLE_ACCESS.md) has direct API commands. No direct API or

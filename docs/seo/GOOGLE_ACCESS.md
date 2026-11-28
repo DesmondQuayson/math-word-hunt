@@ -41,11 +41,16 @@ The available browser did not expose the GA4 owner identity, account, property
 ID, stream ID or stream hostname, so none of those can be truthfully verified.
 
 Search Console's domain property was rechecked in its authenticated UI. The
-Web report compared the exact, complete 28-day windows 2026-10-28–11-24 and
-2026-09-30–10-27; both totals were visible. Counts remain in the private
-conversation, outside this public repository. This is a dated **search
-visibility baseline only**, not GA4 traffic, conversions or payments. Its
-final-data status still needs API confirmation.
+Web report compared the exact 28-day windows 2026-10-28–11-24 and
+2026-09-30–10-27. It then used Page > Custom (regex) with
+`^https://mathnexa[.]com/` to isolate the main host, and compared complete
+seven-day windows 2026-11-18–24 and 2026-11-11–17 with the same filter.
+Visible page rows matched the main host. Counts remain in the private
+conversation, outside this public repository. Google's UI warns that filtered
+chart totals and table results can be partial. The domain-wide and page-filtered
+figures use different aggregation and must not be subtracted from one another.
+These are dated **Google Search visibility baselines only**, not GA4 sessions,
+conversions or payments. Final-data status still needs API confirmation.
 
 ## Exact connection needed
 
