@@ -19,9 +19,13 @@ GA4 UI showed setup/onboarding for this identity, so GA4 property access is not
 established. On 2026-11-28, read-only Google Ads Data Manager inspection under
 that identity showed an Ads-only tag destination and no linked GA4 property;
 the GA4 linking panel listed no unlinked property managed by this identity.
-Tag Manager's account list was also empty for it. Repository source loads the
-Ads GTM container, not a verified GA4 measurement ID. A separate connected
-Google identity exists, but its Analytics access has not been tested. These
+Tag Manager's generic account list was also empty for it. Subsequently, the
+Google Ads Data Manager's direct container link opened the authorized live
+`GTM-53VDQ6ZL` workspace: zero pending changes, exactly one tag (`Google Ads
+AW-18462869878`, Initialization — All Pages), and one Ads destination. No GA4
+tag or destination was listed. Repository source loads that container, not a
+verified GA4 measurement ID. A separate connected Google identity exists, but
+its Analytics access has not been tested. These
 findings do **not** prove that a GA4 property does not exist under another
 account. The current Analytics browser account switcher offers only the
 signed-in identity that sees onboarding, so checking an existing owner account
@@ -30,7 +34,9 @@ this public file.
 
 After the owner's November 28 sign-in handoff, Analytics still showed the
 "Start measuring" onboarding screen for the same sole browser identity.
-Tag Manager still listed no account. A fresh live `/homework-pdfs` DOM inspection
+Tag Manager's generic account list still listed no account; the direct Ads
+container link above did provide read-only configuration access. A fresh live
+`/homework-pdfs` DOM inspection
 found the root-layout GTM script but no direct GA4 measurement ID or Vercel
 Analytics script. The public, published `GTM-53VDQ6ZL` container response was
 read separately: it contained the Google Ads destination `AW-18462869878` and
@@ -54,20 +60,20 @@ conversions or payments. Final-data status still needs API confirmation.
 
 ## Exact connection needed
 
-First identify the **existing** MathNexa GA4 account and property under its
-actual owner identity. Do not create an Analytics account, property, data stream,
-tag, or new OAuth client merely because the currently signed-in identity sees
-the setup screen. The smallest owner step is to sign into Analytics in the
-handoff browser with the identity that already owns the MathNexa property, or
-ask that property's administrator to grant the GSC identity property-level
-**Viewer** access. The owner or administrator should also grant GTM container
-**Viewer** access if the published container configuration needs an authorized
-UI review. Then inspect the existing Analytics account/property selector,
-Property details for the numeric ID, and Data streams for the web stream and
-`mathnexa.com` hostname. Viewer supports reading reports and settings. A
-private GSC-only API grant can use `webmasters.readonly` now. Add
-`analytics.readonly` only after the existing GA4 property and account are
-verified. The full read-only OAuth scope set is:
+An existing MathNexa GA4 property is **unverified**. The limited account,
+Ads-link, GTM and repository discovery above found none under the currently
+authorized identity; it cannot rule out a property under another identity.
+Do not repeat a generic sign-in request. If the owner knows a specific other
+property/account, verify its account, property, stream, hostname and owner
+before any creation. Otherwise, use [the reviewed first-setup proposal](GA4_SETUP_PROPOSAL.md)
+under the owner identity named in the private conversation; account/property/stream creation and tag
+publication await their respective approvals. The currently authorized identity
+already has read-only GTM container access through the direct Ads link.
+
+GSC-only API authorization proceeds independently. A private grant needs only
+`webmasters.readonly`. Add `analytics.readonly` after a GA4 property exists
+and the correct identity has at least property Viewer. The full read-only OAuth
+scope set is:
 
 ```text
 https://www.googleapis.com/auth/webmasters.readonly
@@ -78,8 +84,8 @@ Use the Search Console API, Analytics Admin API and Analytics Data API. Obtain
 the token through an authorized OAuth client/credential manager, never chat or
 repository files. Supply it privately as `GOOGLE_OAUTH_ACCESS_TOKEN`. The helper
 does not create accounts, request wider scopes, rotate credentials or enable APIs.
-Enable the relevant APIs in the existing authorized Google project if they are
-disabled; that setup requires the project owner. Do not purchase a connector.
+Enable the relevant APIs only in an owner-approved Cloud project after reviewing
+its terms and data boundary. Do not purchase a connector.
 
 Run discovery first to identify actual permissions and exact property IDs. The
 GSC domain property `sc-domain:mathnexa.com` is visible in the authorized UI;
@@ -96,8 +102,17 @@ POSIX file modes alone are not a Windows ACL guarantee.
 
 The exact missing API grant is a dedicated Google OAuth desktop client in an
 authorized project, with a consenting Google identity that can read the
-verified MathNexa GSC property. Configure the consent screen and client in
-Google Auth Platform, and enable the Search Console API if disabled. Request
+verified MathNexa GSC property. On 2026-11-28, the current Cloud project list
+showed only Default Gemini Project and ShowMe Math Lab; the latter's Google
+Auth Platform was unconfigured and its Search Console API product page still
+showed **Enable**. The API page points to Google API terms. No API was enabled,
+OAuth client created, scope granted or token obtained. The unrelated TTS service
+account must not be reused. The owner must choose whether ShowMe Math Lab is an
+appropriate project for MathNexa read-only API access, or designate a dedicated
+MathNexa project; the API itself is [free of charge](https://developers.google.com/webmaster-tools/pricing)
+subject to [quotas](https://developers.google.com/webmaster-tools/limits).
+Configure the consent screen and client in that approved project, and enable
+the Search Console API after any required terms acceptance. Request
 **only** `webmasters.readonly` for GSC-only discovery/baseline. After GA4
 access is verified, enable the Analytics Admin and Data APIs if disabled and
 request `analytics.readonly` as well. The owner completes Google sign-in/consent and keeps the resulting client
