@@ -105,27 +105,39 @@ budget, access policy or second scheduler changed.
    improvement, not a ranking, conversion or AI citation effect.
 2. **Direct Google access:** the signed-in identity can open GSC's
    `sc-domain:mathnexa.com` property; its Links and beta generative AI reports
-   were read-only inspected. The same identity reaches GA4 onboarding. Its Ads
+   were read-only inspected. The owner's November 28 sign-in handoff still left
+   Analytics at "Start measuring" for that sole browser identity. Its Ads
    Data Manager has an Ads-only tag destination and no linked GA4 property;
    the GA4 linking panel lists no property it manages. Tag Manager likewise
-   lists no account for it. Analytics' account switcher offers only this
-   signed-in identity in the current browser. Another connected Google
-   identity exists, but its Analytics access is unverified. **Sign into
-   Analytics with the identity that owns the existing MathNexa GA4 account,
-   then identify that account,
-   property ID and MathNexa web stream before creating anything.** Then, if
-   needed, owner grants the GSC identity property-level Viewer and completes
+   lists no account for it. The released page's live DOM loads
+   `GTM-53VDQ6ZL`; its public published container contains
+   `AW-18462869878` and no `G-...` GA4 measurement ID. No direct GA4 tag or
+   enabled Vercel Analytics script was visible in that page's DOM. This does
+   not prove an existing GA4 property is absent in another account. The
+   Analytics account, numeric property ID, stream and stream hostname remain
+   **unverified**. Another connected Google identity exists, but its Analytics
+   access is untested. **Owner action: use the existing GA4 owner identity in
+   the handoff browser, or have its administrator grant this GSC identity
+   property-level Viewer.** Grant GTM container Viewer as well if its settings
+   need UI review. Identify the account, property and MathNexa web stream
+   before creating anything. Then the owner completes
    a dedicated OAuth consent/client grant for
    `webmasters.readonly` and `analytics.readonly`, then designates a private
    output folder outside Git. No token in chat, public repo, Actions log or
-   report branch. A read-only GSC UI comparison of 2026-10-28–11-24 against
-   2026-09-30–10-27 was captured in this private conversation; metrics and
-   page rows are omitted from public files. Its latest date was chosen to avoid
-   the newest processing days, but final-data status is not API-verified.
+   report branch. The authenticated GSC UI rechecked the exact 28-day Web
+   comparison 2026-10-28–11-24 against 2026-09-30–10-27, then applied a
+   main-host Page regex and checked 2026-11-18–24 against 2026-11-11–17.
+   Counts are reported only in the private conversation, not public files.
+   Google's UI warns filtered totals may be partial; do not subtract filtered
+   figures from domain-wide totals. The latest date avoids the newest
+   processing days, but final-data status is not API-verified. GA4 sessions,
+   conversion events and payments remain unavailable, not zero.
    The `showme-math-lab` Cloud project's Google Auth overview has no configured
    consent screen/OAuth client; its TTS service account is unrelated.
-   [GOOGLE_ACCESS](GOOGLE_ACCESS.md) has direct API commands. No direct API or
-   GA4 baseline or verified conversion event yet; no Windsor purchase.
+   [GOOGLE_ACCESS](GOOGLE_ACCESS.md) has direct API commands, including a
+   separately tested GSC-only baseline mode that needs no GA4 property. No
+   live direct API request, GA4 baseline or verified conversion event yet; no
+   Windsor purchase.
    Durable private cloud analytics needs separately approved credential
    hosting/storage within the **one** scheduler.
 3. **Payment baseline:** an authorized billing owner identifies a private

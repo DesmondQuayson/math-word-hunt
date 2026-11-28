@@ -38,3 +38,28 @@ test('baseline refuses a different site stream before acquiring analytics', asyn
   }), /STREAM_NOT_VERIFIED/);
   assert.equal(calls.length, 2);
 });
+test('GSC-only baseline stays on the main host without a GA4 property', async () => {
+  const calls = [];
+  const result = await collect({ mode: 'gsc-baseline', site: 'sc-domain:mathnexa.com', endDate: '2026-11-24', days: 7 }, async (url, body) => {
+    calls.push({ url, body });
+    return { rows: [] };
+  });
+  assert.equal(result.mode, 'gsc-baseline');
+  assert.equal(result.propertyTimeZone, undefined);
+  assert.equal(result.sources.current.ga4, undefined);
+  assert.deepEqual(result.windows.current, { startDate: '2026-11-18', endDate: '2026-11-24' });
+  assert.equal(calls.length, 10);
+  assert.ok(calls.every(({ url, body }) => url.startsWith('https://www.googleapis.com/webmasters/v3/sites/') &&
+    body.dimensionFilterGroups[0].filters[0].expression === '^https://mathnexa[.]com/'));
+  await assert.rejects(collect({ mode: 'gsc-baseline', site: 'sc-domain:elsewhere.example', endDate: '2026-11-24' }, async () => ({})), /VERIFIED_PROPERTY_SELECTION_REQUIRED/);
+});
+test('GSC-only discovery does not call Analytics', async () => {
+  const calls = [];
+  const result = await collect({ mode: 'gsc-discover' }, async url => {
+    calls.push(url);
+    return { siteEntry: [{ siteUrl: 'sc-domain:mathnexa.com', permissionLevel: 'siteOwner' }] };
+  });
+  assert.equal(result.status, 'available');
+  assert.deepEqual(calls, ['https://www.googleapis.com/webmasters/v3/sites']);
+  assert.equal(result.sources[0].data.siteEntry[0].siteUrl, 'sc-domain:mathnexa.com');
+});

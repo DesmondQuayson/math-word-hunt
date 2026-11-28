@@ -72,6 +72,9 @@ async function paged(read, url, key) {
 }
 
 export async function collect({ mode, site, property, endDate, days = 28 }, read) {
+  if (mode === 'gsc-discover') {
+    return { status: 'available', mode, sources: [{ source: 'GSC', data: await read('https://www.googleapis.com/webmasters/v3/sites') }] };
+  }
   if (mode === 'discover') {
     const results = await Promise.allSettled([
       read('https://www.googleapis.com/webmasters/v3/sites'),
@@ -79,17 +82,24 @@ export async function collect({ mode, site, property, endDate, days = 28 }, read
     ]);
     return { status: results.every(r => r.status === 'fulfilled') ? 'available' : 'partial', sources: results.map((r, i) => ({ source: i ? 'GA4' : 'GSC', ...(r.status === 'fulfilled' ? { data: r.value } : { unavailable: 'AUTHORIZATION_OR_API_ACCESS_FAILED' }) })) };
   }
-  if (mode !== 'baseline' || !['sc-domain:mathnexa.com', 'https://mathnexa.com/'].includes(site) || !/^\d+$/.test(property ?? '')) throw new Error('VERIFIED_PROPERTY_SELECTION_REQUIRED');
+  if (!['baseline', 'gsc-baseline'].includes(mode) ||
+      !['sc-domain:mathnexa.com', 'https://mathnexa.com/'].includes(site) ||
+      (mode === 'baseline' && !/^\d+$/.test(property ?? ''))) throw new Error('VERIFIED_PROPERTY_SELECTION_REQUIRED');
   const windows = periods(endDate, days);
-  const metadata = await read(`https://analyticsadmin.googleapis.com/v1beta/properties/${property}`);
-  const streams = await paged(read, `https://analyticsadmin.googleapis.com/v1beta/properties/${property}/dataStreams?pageSize=200`, 'dataStreams');
-  const matches = streams.items.some(s => {
-    try { return new URL(s.webStreamData?.defaultUri).hostname === 'mathnexa.com'; } catch { return false; }
-  });
-  if (!matches || streams.truncated) throw new Error('MATHNEXA_STREAM_NOT_VERIFIED');
-  const output = { status: 'available', windows, hostnameScope: 'mathnexa.com only; ShowMe cross-subdomain journey remains unverified', propertyTimeZone: metadata.timeZone, gscTimeZone: 'America/Los_Angeles', sources: {}, caveats: [
+  let propertyTimeZone;
+  if (mode === 'baseline') {
+    const metadata = await read(`https://analyticsadmin.googleapis.com/v1beta/properties/${property}`);
+    const streams = await paged(read, `https://analyticsadmin.googleapis.com/v1beta/properties/${property}/dataStreams?pageSize=200`, 'dataStreams');
+    const matches = streams.items.some(s => {
+      try { return new URL(s.webStreamData?.defaultUri).hostname === 'mathnexa.com'; } catch { return false; }
+    });
+    if (!matches || streams.truncated) throw new Error('MATHNEXA_STREAM_NOT_VERIFIED');
+    propertyTimeZone = metadata.timeZone;
+  }
+  const output = { status: 'available', mode, windows, hostnameScope: 'mathnexa.com only; ShowMe cross-subdomain journey remains unverified', ...(propertyTimeZone ? { propertyTimeZone } : {}), gscTimeZone: 'America/Los_Angeles', sources: {}, caveats: [
     'Owner selects the latest complete end date; GSC final data and GA4 processing can lag.',
     'GSC query rows are suppressed/truncated and are not the site total or backlink inventory.',
+    'GSC page filtering changes aggregation and may yield partial totals; compare like scopes only.',
     'GA4 organic attribution is session based. Events, subscriptions and revenue require separate verification.',
     'No customer, transaction, event-value or payment data is requested.',
   ] };
@@ -100,16 +110,18 @@ export async function collect({ mode, site, property, endDate, days = 28 }, read
       const data = await read(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, { ...base, dimensions });
       source[`gsc_${label}`] = { ...data, mayBeTruncated: (data.rows?.length ?? 0) >= 25000 };
     }
-    source.ga4 = await read(`https://analyticsdata.googleapis.com/v1beta/properties/${property}:runReport`, {
-      dateRanges: [dates], dimensions: [{ name: 'date' }, { name: 'landingPage' }],
-      metrics: [{ name: 'sessions' }, { name: 'engagedSessions' }, { name: 'totalUsers' }], limit: '10000',
-      dimensionFilter: { andGroup: { expressions: [
-        { filter: { fieldName: 'hostName', stringFilter: { matchType: 'EXACT', value: 'mathnexa.com' } } },
-        { filter: { fieldName: 'sessionDefaultChannelGroup', stringFilter: { matchType: 'EXACT', value: 'Organic Search' } } },
-      ] } },
-      returnPropertyQuota: true,
-    });
-    source.ga4.mayBeTruncated = (source.ga4.rowCount ?? 0) > 10000;
+    if (mode === 'baseline') {
+      source.ga4 = await read(`https://analyticsdata.googleapis.com/v1beta/properties/${property}:runReport`, {
+        dateRanges: [dates], dimensions: [{ name: 'date' }, { name: 'landingPage' }],
+        metrics: [{ name: 'sessions' }, { name: 'engagedSessions' }, { name: 'totalUsers' }], limit: '10000',
+        dimensionFilter: { andGroup: { expressions: [
+          { filter: { fieldName: 'hostName', stringFilter: { matchType: 'EXACT', value: 'mathnexa.com' } } },
+          { filter: { fieldName: 'sessionDefaultChannelGroup', stringFilter: { matchType: 'EXACT', value: 'Organic Search' } } },
+        ] } },
+        returnPropertyQuota: true,
+      });
+      source.ga4.mayBeTruncated = (source.ga4.rowCount ?? 0) > 10000;
+    }
     output.sources[name] = source;
   }
   return output;
