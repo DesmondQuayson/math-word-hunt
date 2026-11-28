@@ -24,6 +24,9 @@ describe("staging public GA4 boundary", () => {
     expect(doc).toContain('"allow_ad_personalization_signals":false');
     expect(doc).toContain('name="referrer" content="no-referrer"');
     expect(doc).not.toContain("AW-");
+    expect(doc).toContain("window.mathnexaPublicGa4");
+    expect(doc).toContain("&l=mathnexaPublicGa4");
+    expect(doc).not.toContain("window.dataLayer");
     expect(ga4PublicPage(path)?.page_location).toBe(`https://mathnexa.com${path}`);
   });
   it.each(["/sign-in", "/account", "/subscription", "/admin", "/join", "/games/one/play", "/teacher", "/homework-pdfs/download", "/?email=private", "/help#secret", "https://showme.mathnexa.com/", "/%61bout", "/about/"])("does not create a runtime for %s", (path) => {

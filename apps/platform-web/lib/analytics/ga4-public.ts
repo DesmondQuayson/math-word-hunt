@@ -57,5 +57,6 @@ export function ga4PublicDocument(pathname: string, settings: Ga4PublicSettings,
     cookie_path: "/", debug_mode: settings.debug
   }).replaceAll("<", "\\u003c");
   const event = JSON.stringify({ ...page, send_to: settings.measurementId, debug_mode: settings.debug });
-  return `<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Public measurement</title><script>${GOOGLE_TAG_INITIALIZATION}\ngtag('config','${settings.measurementId}',${config});\ngtag('event','page_view',${event});</script><script async src="https://www.googletagmanager.com/gtag/js?id=${settings.measurementId}"></script></head><body></body></html>`;
+  const initialization = GOOGLE_TAG_INITIALIZATION.replaceAll("dataLayer", "mathnexaPublicGa4");
+  return `<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Public measurement</title><script>${initialization}\ngtag('config','${settings.measurementId}',${config});\ngtag('event','page_view',${event});</script><script async src="https://www.googletagmanager.com/gtag/js?id=${settings.measurementId}&l=mathnexaPublicGa4"></script></head><body></body></html>`;
 }
