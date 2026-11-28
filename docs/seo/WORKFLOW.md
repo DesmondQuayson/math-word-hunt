@@ -22,7 +22,8 @@ schedule are verified. See [the current handoff](CLAUDE_HANDOFF.md) for status.
 - [Handoff](CLAUDE_HANDOFF.md): execution ownership, checks, and exact next task.
 - [Coverage](COVERAGE.md): original-brief requirements, evidence and next actions.
 - [PR review](PR48_REVIEW.md): permissions, deployment effect and approval state.
-- [Direct Google access](GOOGLE_ACCESS.md), [AEO proposal](AEO_CONTENT_REVIEW.md),
+- [Direct Google access](GOOGLE_ACCESS.md), [GA4 setup proposal](GA4_SETUP_PROPOSAL.md),
+  [AEO proposal](AEO_CONTENT_REVIEW.md),
   [AI measurement](GEO_MEASUREMENT.md), [backlink drafts](BACKLINKS.md), and
   [pinned upstream review](UPSTREAM_REVIEW.md): implementation and boundaries.
 

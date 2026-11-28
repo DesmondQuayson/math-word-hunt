@@ -14,6 +14,7 @@ state; this document does not transfer ownership to another assistant.
 | Monitoring [PR #48](https://github.com/DesmondQuayson/math-word-hunt/pull/48) | Merged 2026-11-28 07:37 UTC after its Vercel and public checks passed; main merge commit `4d8cbe1ec23ce55ccc561f012a8cf46bdb994ce0` |
 | Full-scope [PR #49](https://github.com/DesmondQuayson/math-word-hunt/pull/49) | Merged to `main` at `765047ff34c623bb1adc69409fabaa74bed6a0b4` after passing Vercel and Preview Comments checks. Its final branch head `4ac4cbb` included current main; the merged tree exactly matched that staging candidate. Only application diff against previous main was public `/homework-pdfs` copy. **Released and live-verified** |
 | Google access [PR #52](https://github.com/DesmondQuayson/math-word-hunt/pull/52) | `codex/seo-google-access` merged to `main` at `d26414f9403b6d3089d512b7285d2abef3d885db` after both Vercel checks passed. It documents the verified access gap and main-host 28/28 and 7/7 GSC UI comparisons without publishing counts. It adds private GSC-only discovery/baseline modes; seven targeted tests passed. No live Google API request, production website change or new scheduler |
+| Handoff [PR #53](https://github.com/DesmondQuayson/math-word-hunt/pull/53) | Merged to `main` at `53b3370b8fadeb400d73ad627c61e2ceb09fbda6`; current discovery/proposal work uses isolated `codex/seo-ga4-discovery` from that main head. Root worktree's unrelated authentication and owner-review edits are untouched |
 | One recurring SEO workflow | GitHub workflow ID `432326706`, `.github/workflows/mathnexa-seo.yml`, API state `active`, now present on default `main`. Monday **07:00 America/Chicago** using timezone-aware cron (13:00 UTC winter, 12:00 UTC summer). No second SEO scheduler or paid AI execution |
 | Hosted main runs | [Manual run 46122127317](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46122127317) first proved hosted audit and remote publish after PR #48. [Manual run 46155642949](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46155642949) passed from `main` `0ea7d585e4c516a22b8ad090a78dfef77eacdf84` after PR #50 and verified the release-state report |
 | Remote persistence | `seo-reports` latest report commit `20db88bde5b59d2e8337f68398f88e7b4c05d6b7`; [latest.json](https://github.com/DesmondQuayson/math-word-hunt/blob/seo-reports/reports/latest.json) records run 46155642949, `released-verified` for the manual homework proposal, `public-page-responded`, and unchanged proposal budget 3/3. Search and business effects remain unmeasured |
@@ -104,28 +105,25 @@ budget, access policy or second scheduler changed.
 1. **Observe the released page:** recheck Search Console indexing and complete
    28-day windows after recrawl. The release establishes the actual website
    improvement, not a ranking, conversion or AI citation effect.
-2. **Direct Google access:** the signed-in identity can open GSC's
-   `sc-domain:mathnexa.com` property; its Links and beta generative AI reports
-   were read-only inspected. The owner's November 28 sign-in handoff still left
-   Analytics at "Start measuring" for that sole browser identity. Its Ads
-   Data Manager has an Ads-only tag destination and no linked GA4 property;
-   the GA4 linking panel lists no property it manages. Tag Manager likewise
-   lists no account for it. The released page's live DOM loads
-   `GTM-53VDQ6ZL`; its public published container contains
-   `AW-18462869878` and no `G-...` GA4 measurement ID. No direct GA4 tag or
-   enabled Vercel Analytics script was visible in that page's DOM. This does
-   not prove an existing GA4 property is absent in another account. The
-   Analytics account, numeric property ID, stream and stream hostname remain
-   **unverified**. Another connected Google identity exists, but its Analytics
-   access is untested. **Owner action: use the existing GA4 owner identity in
-   the handoff browser, or have its administrator grant this GSC identity
-   property-level Viewer.** Grant GTM container Viewer as well if its settings
-   need UI review. Identify the account, property and MathNexa web stream
-   before creating anything. Then the owner completes
-   a dedicated OAuth consent/client grant for
-   `webmasters.readonly` and `analytics.readonly`, then designates a private
-   output folder outside Git. No token in chat, public repo, Actions log or
-   report branch. The authenticated GSC UI rechecked the exact 28-day Web
+2. **Direct Google access and limited GA4 discovery:** the owner identity named
+   in the private conversation can open GSC's `sc-domain:mathnexa.com`
+   property; its Links and beta generative AI reports were read-only inspected.
+   Analytics still shows “Start measuring” for this identity. Its Google Ads
+   Data Manager has no linked GA4 property, and the GA4 link panel lists no
+   unlinked property it manages. The Ads Data Manager's direct link **does**
+   open the authorized `GTM-53VDQ6ZL` workspace, although Tag Manager's generic
+   account list was empty. That workspace has zero pending changes and exactly
+   one tag (`Google Ads AW-18462869878`, Initialization — All Pages) and one Ads
+   destination. The live page, published container and repository evidence have
+   no `G-...` GA4 ID. This does **not** prove a property is absent under another
+   account. No GA4 account/property/stream, traffic, conversion or owner has
+   been verified. Do not repeat a generic sign-in request. The reviewable
+   [first-setup proposal](GA4_SETUP_PROPOSAL.md) under the current identity
+   specifies `MathNexa` / `MathNexa Website`, main-host public-page coverage,
+   `America/Chicago`, USD and safe tag/consent checks. Account/property/stream
+   creation awaits owner approval and any terms acceptance; GTM/application
+   publication awaits a separate staged review. The authenticated GSC UI
+   rechecked the exact 28-day Web
    comparison 2026-10-28–11-24 against 2026-09-30–10-27, then applied a
    main-host Page regex and checked 2026-11-18–24 against 2026-11-11–17.
    Counts are reported only in the private conversation, not public files.
@@ -133,8 +131,17 @@ budget, access policy or second scheduler changed.
    figures from domain-wide totals. The latest date avoids the newest
    processing days, but final-data status is not API-verified. GA4 sessions,
    conversion events and payments remain unavailable, not zero.
-   The `showme-math-lab` Cloud project's Google Auth overview has no configured
-   consent screen/OAuth client; its TTS service account is unrelated.
+   GSC-only API authorization is independent of GA4. The accessible Cloud
+   projects are Default Gemini Project and ShowMe Math Lab; the latter's Google
+   Auth overview has no configured consent screen/OAuth client and the Search
+   Console API still shows **Enable**. Its TTS service account is unrelated.
+   **Owner action:** designate an appropriate Cloud project (whether the
+   existing ShowMe Math Lab project is acceptable or a dedicated MathNexa
+   project), accept any required Google terms, and complete consent for only
+   `webmasters.readonly` under the GSC-authorized identity. Keep the OAuth
+   client/token in a private credential manager and designate private output
+   outside Git; no token in chat, public repo, Actions log or report branch.
+   Add `analytics.readonly` only after a GA4 property exists with Viewer access.
    [GOOGLE_ACCESS](GOOGLE_ACCESS.md) has direct API commands, including a
    separately tested GSC-only baseline mode that needs no GA4 property. No
    live direct API request, GA4 baseline or verified conversion event yet; no
