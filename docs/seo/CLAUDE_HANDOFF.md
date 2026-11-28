@@ -17,9 +17,14 @@ conversation, not here. Enhanced measurement is off, connected site tags count
 is zero, and UI says collection is inactive. These are configuration observations;
 the initial zeros are not a historical traffic baseline. No Google tag was
 connected/published by the owner. `codex/seo-google-setup` now prepares a
-preview-only disposable-frame implementation; production remains disabled even
-if its staging variables are accidentally copied there. Actual Google network
-and hosted staging verification remain pending; do not request publication yet.
+preview-only disposable-frame implementation in draft PR #56; production remains
+disabled even if its staging variables are accidentally copied there.
+[GA4_TRACKING_REVIEW](GA4_TRACKING_REVIEW.md) records the READY protected review
+deployment, 24 new/221 existing passing tests, typecheck/lint, all eight direct
+page checks, query redaction, protected-route frame teardown and mobile/desktop
+overflow checks. Application candidate is `0a35143`. Actual Google network
+payloads/consent variants/receipt remain unverified: DebugView has no test device.
+Do not request publication yet. No GTM destination was published or modified.
 
 The owner approved the proposed first GA4 account/property/stream under the
 identity in the private conversation, Chicago reporting time, USD and eight

@@ -1,5 +1,15 @@
 # Direct Google access and private baseline
 
+**Latest checkpoint:** owner completed the approved first GA4 setup. Authorized
+UI verifies MathNexa / MathNexa Website / MathNexa Main Website, main-host stream,
+Chicago time and USD. Enhanced measurement is off. IDs stay in private
+conversation/deployment configuration. No historical baseline exists. Draft
+PR #56 has an explicitly enabled protected staging implementation; production
+is disabled. See GA4_TRACKING_REVIEW.md for bounded tests and the unresolved
+Google receipt/consent validation. No reporting OAuth grant exists yet. The
+earlier discovery notes below are historical; do not create another property or
+repeat setup approval. GSC-only authorization remains independent.
+
 2026-11-27 discovery found no authorized GSC/GA4 environment connection, gcloud
 installation, ADC file, or upstream Google OAuth profile at the documented local
 paths. The available Supermetrics connector returned NOT_AUTHENTICATED for both
