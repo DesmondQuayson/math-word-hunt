@@ -1,6 +1,6 @@
 # MathNexa public SEO check
 
-Observed: 2026-11-28T07:38:39.217Z. Generated: 2026-11-28T07:38:43.694Z. Mode: live.
+Observed: 2026-11-28T14:37:57.626Z. Generated: 2026-11-28T14:38:01.534Z. Mode: live.
 Technical check: **Verified**. Requests: 12/30.
 Scope: anonymous public HTML and crawl metadata. No private analytics, customer data, model calls, or production changes.
 
@@ -30,18 +30,18 @@ No issues detected by the implemented checks. This is not proof of indexing or S
 
 - P1 / closed-expected-access / expected-access-control — https://showme.mathnexa.com/: Public request returned HTTP 401. Review after 2026-12-04.
 - P1 / closed-expected-access / expected-access-control — https://showme.mathnexa.com/sitemap.xml: Public request returned HTTP 401. Review after 2026-12-04.
-- P2 / prepared-awaiting-owner-review / unavailable — https://mathnexa.com/homework-pdfs#practice-example: 2026-11-27 source inspection: product features/catalog but no worked example; docs/seo/AEO_CONTENT_REVIEW.md Review after 2026-12-25.
+- P2 / released-verified / public-page-responded — https://mathnexa.com/homework-pdfs#practice-example: 2026-11-27 source inspection: product features/catalog but no worked example; docs/seo/AEO_CONTENT_REVIEW.md Review after 2026-12-25.
 
 ## Coverage limits
 
 - publicTechnicalAudit: Verified
-- searchConsole: Blocked: no verified cloud credentials or property
+- searchConsole: Partial: GSC UI property known; no verified cloud API credentials or private report
 - ga4: Blocked: no verified cloud credentials or property
 - subscriptions: Blocked: no authorized private aggregate data source
-- baseline28Days: Blocked: source data unavailable; missing is not zero
+- baseline28Days: Blocked in public job: private source data deliberately excluded; missing is not zero
 - aiVisibility: Pending: no sampled AI answers collected
-- backlinks: Pending: no verified external-link inventory
-- contentChanges: Pending owner review; no production edits
+- backlinks: Partial: UI snapshot only; no verified export or referral dataset
+- contentChanges: Verified public homework guidance release; search and business effects unmeasured
 - aiExecutor: Not configured; this job executes deterministic checks, not a Codex or Claude session
 
 Point-in-time public checks only. This is not a seven-day traffic or revenue comparison.
