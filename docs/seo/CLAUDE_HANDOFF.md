@@ -8,6 +8,35 @@ state; this document does not transfer ownership to another assistant.
 
 ## Current branches and execution
 
+### Approved Google setup in progress
+
+The owner approved the proposed first GA4 account/property/stream under the
+identity in the private conversation, Chicago reporting time, USD and eight
+public pages. A final same-identity Analytics reload still showed onboarding;
+the approved account/property names, timezone and currency are entered, but
+creation has not completed. Google requires business category/employee count;
+leave unknown business facts and terms acceptance to the owner.
+
+The owner explicitly chose a **dedicated MathNexa SEO Cloud project**; it was
+created and selected successfully. No new billing attachment or paid service
+was added and ShowMe Math Lab was not changed. The new project's Search Console
+API still shows Enable with Google API terms; leave terms acceptance to the
+owner. OAuth client/consent and token storage remain unconfigured. This
+supersedes the project-choice/GA4-creation approval dependencies below. Do not
+ask for those approvals again. Branch `codex/seo-google-setup` starts at main
+`91e596d`; next continue from the prepared Analytics/Cloud handoff tabs.
+
+Tracking is still a proposal with no live GA4 destination. Implementation must
+validate all eight direct visits and public-to-protected navigation, sanitized
+URLs/referrers, denied consent/GPC/opt-out, preview exclusion, duplicate page
+views, Ads preservation and paid gates before publication review. A pure route
+test alone is not proof of actual network exclusion.
+
+For unattended reporting, obtain offline consent and verify refresh after access
+token expiry, private storage ACLs and a real hosted run with private persisted
+output. External OAuth apps in Testing can receive seven-day refresh tokens for
+these scopes; do not call that durable weekly access. See GOOGLE_ACCESS.md.
+
 | Item | Verified state |
 | --- | --- |
 | Public repository | `DesmondQuayson/math-word-hunt` |

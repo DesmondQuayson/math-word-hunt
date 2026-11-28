@@ -1,5 +1,14 @@
 # GA4 discovery and proposed first setup — 2026-11-28
 
+**Owner approval received:** create the proposed standard account/property/stream
+after a final same-account duplicate check; Chicago reporting time and USD are
+approved. The refreshed same-identity UI still showed onboarding. Names,
+timezone and currency are entered; required business details and owner terms
+acceptance are pending. No property/stream has yet been created. The owner also
+approved a dedicated MathNexa SEO Cloud project, which has now been created.
+Tracking publication remains subject to tested staging review. Approval requests
+later in this historical proposal are satisfied for setup only.
+
 ## Discovery result
 
 GA4's existence remains **unverified**, not disproved. Under the currently
