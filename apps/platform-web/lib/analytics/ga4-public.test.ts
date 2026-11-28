@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { GA4_PUBLIC_PAGES, ga4PublicDocument, ga4PublicPage, ga4PublicSettings } from "./ga4-public";
+import { GA4_PUBLIC_PAGES, ga4PublicDocument, ga4PublicPage, ga4PublicReferrer, ga4PublicSettings } from "./ga4-public";
 
 const settings = { measurementId: "G-TEST123456", debug: true };
 describe("staging public GA4 boundary", () => {
+  it("keeps a recognized search origin and drops all paths, queries, fragments and other referrers", () => {
+    expect(ga4PublicReferrer("https://www.google.com/search?q=private#code")).toBe("https://www.google.com/");
+    for (const source of ["https://mathnexa.com/auth?token=secret", "https://private.example/customer", "https://www.google.com.evil.test/?q=secret", "invalid"]) expect(ga4PublicReferrer(source)).toBe("");
+  });
   it("requires the staging switch, preview environment and a valid ID", () => {
     expect(ga4PublicSettings({})).toBeNull();
     for (const VERCEL_ENV of ["production", "development", ""]) {

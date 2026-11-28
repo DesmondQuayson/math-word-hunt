@@ -25,18 +25,27 @@ export function ga4PublicPage(pathname: string) {
   return { page_location: `https://mathnexa.com${pathname}`, page_title: GA4_PUBLIC_PAGES[pathname as keyof typeof GA4_PUBLIC_PAGES], page_referrer: "" };
 }
 
+/** Retain only recognized search origins; never pass a referrer query/path. */
+export function ga4PublicReferrer(referrer: string): string {
+  try {
+    const origin = new URL(referrer).origin;
+    return ["https://www.google.com", "https://www.bing.com", "https://duckduckgo.com", "https://search.yahoo.com"].includes(origin) ? `${origin}/` : "";
+  } catch { return ""; }
+}
+
 /**
  * A disposable same-origin srcdoc frame contains the GA runtime. Its document
  * never navigates to a protected URL and has no parent URL/referrer/title data.
  * Removing the frame also removes GA timers/listeners on protected navigation.
  * It has a separate dataLayer; the parent's existing Ads setup is untouched.
  */
-export function ga4PublicDocument(pathname: string, settings: Ga4PublicSettings): string | null {
-  const page = ga4PublicPage(pathname);
-  if (!page || !/^G-[A-Z0-9]{6,20}$/.test(settings.measurementId)) return null;
+export function ga4PublicDocument(pathname: string, settings: Ga4PublicSettings, referrer = ""): string | null {
+  const publicPage = ga4PublicPage(pathname);
+  if (!publicPage || !/^G-[A-Z0-9]{6,20}$/.test(settings.measurementId)) return null;
+  const page = { ...publicPage, page_referrer: ga4PublicReferrer(referrer) };
   const config = JSON.stringify({
     ...page, send_page_view: false, allow_google_signals: false,
-    allow_ad_personalization_signals: false, cookie_domain: "mathnexa.com",
+    allow_ad_personalization_signals: false, cookie_domain: "none",
     cookie_path: "/", debug_mode: settings.debug
   }).replaceAll("<", "\\u003c");
   const event = JSON.stringify({ ...page, send_to: settings.measurementId, debug_mode: settings.debug });
