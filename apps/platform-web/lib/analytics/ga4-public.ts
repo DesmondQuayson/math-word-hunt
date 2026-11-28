@@ -1,0 +1,44 @@
+import { GOOGLE_TAG_INITIALIZATION } from "./google-tag";
+
+export const GA4_PUBLIC_PAGES = {
+  "/": "MathNexa",
+  "/about": "About MathNexa",
+  "/online-math-prep": "Online math preparation",
+  "/math-games": "Math games",
+  "/math-games/math-tug-of-war": "Math Tug of War",
+  "/homework-pdfs": "Math homework PDFs",
+  "/quiz-pdfs": "Math quiz PDFs",
+  "/help": "MathNexa help"
+} as const;
+
+export type Ga4PublicSettings = Readonly<{ measurementId: string; debug: boolean }>;
+
+/** Staging only until publication review; an unset switch emits no GA4 frame. */
+export function ga4PublicSettings(source: Readonly<Record<string, string | undefined>> = process.env): Ga4PublicSettings | null {
+  const measurementId = source.MVH_GA4_MEASUREMENT_ID?.trim() ?? "";
+  if (source.MVH_GA4_PUBLIC !== "staging" || source.VERCEL_ENV !== "preview" || !/^G-[A-Z0-9]{6,20}$/.test(measurementId)) return null;
+  return { measurementId, debug: true };
+}
+
+export function ga4PublicPage(pathname: string) {
+  if (!Object.hasOwn(GA4_PUBLIC_PAGES, pathname)) return null;
+  return { page_location: `https://mathnexa.com${pathname}`, page_title: GA4_PUBLIC_PAGES[pathname as keyof typeof GA4_PUBLIC_PAGES], page_referrer: "" };
+}
+
+/**
+ * A disposable same-origin srcdoc frame contains the GA runtime. Its document
+ * never navigates to a protected URL and has no parent URL/referrer/title data.
+ * Removing the frame also removes GA timers/listeners on protected navigation.
+ * It has a separate dataLayer; the parent's existing Ads setup is untouched.
+ */
+export function ga4PublicDocument(pathname: string, settings: Ga4PublicSettings): string | null {
+  const page = ga4PublicPage(pathname);
+  if (!page || !/^G-[A-Z0-9]{6,20}$/.test(settings.measurementId)) return null;
+  const config = JSON.stringify({
+    ...page, send_page_view: false, allow_google_signals: false,
+    allow_ad_personalization_signals: false, cookie_domain: "mathnexa.com",
+    cookie_path: "/", debug_mode: settings.debug
+  }).replaceAll("<", "\\u003c");
+  const event = JSON.stringify({ ...page, send_to: settings.measurementId, debug_mode: settings.debug });
+  return `<!doctype html><html><head><meta name="referrer" content="no-referrer"><title>Public measurement</title></head><body><script>${GOOGLE_TAG_INITIALIZATION}\ngtag('config','${settings.measurementId}',${config});\ngtag('event','page_view',${event});</script><script async src="https://www.googletagmanager.com/gtag/js?id=${settings.measurementId}"></script></body></html>`;
+}

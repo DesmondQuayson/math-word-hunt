@@ -74,6 +74,8 @@ export const GOOGLE_TAG_SOURCES = Object.freeze({
 });
 
 export function buildContentSecurityPolicy(source = process.env, { developmentServer = false } = {}) {
+  const ga4Staging = source.MVH_GA4_PUBLIC === "staging" && source.VERCEL_ENV === "preview";
+  const ga4Sources = ga4Staging ? " https://www.google-analytics.com https://region1.google-analytics.com" : "";
   const supabaseUrl = (source.NEXT_PUBLIC_SUPABASE_URL ?? "").trim();
   let supabaseOrigin = "";
   try {
@@ -90,11 +92,11 @@ export function buildContentSecurityPolicy(source = process.env, { developmentSe
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline'${developmentServer === true ? " 'unsafe-eval'" : ""} ${GOOGLE_TAG_SOURCES.script.join(" ")}`,
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' data: blob: ${GOOGLE_TAG_SOURCES.img.join(" ")}`,
+    `img-src 'self' data: blob: ${GOOGLE_TAG_SOURCES.img.join(" ")}${ga4Sources}`,
     "font-src 'self' data:",
     // Game audio and generated clips are served same-origin or as blobs.
     "media-src 'self' data: blob:",
-    `connect-src 'self'${supabaseOrigin ? ` ${supabaseOrigin}` : ""} ${GOOGLE_TAG_SOURCES.connect.join(" ")}`,
+    `connect-src 'self'${supabaseOrigin ? ` ${supabaseOrigin}` : ""} ${GOOGLE_TAG_SOURCES.connect.join(" ")}${ga4Sources}`,
     "worker-src 'self' blob:",
     // Games are framed same-origin inside a sandboxed iframe.
     "frame-src 'self'",

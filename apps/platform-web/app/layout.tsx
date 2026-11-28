@@ -3,9 +3,11 @@ import type { ReactNode } from "react";
 
 import { AdClickCapture } from "@/components/analytics/ad-click-capture";
 import { GoogleTag } from "@/components/analytics/google-tag";
+import { Ga4PublicAnalytics } from "@/components/analytics/ga4-public-analytics";
 import { SiteAnalytics } from "@/components/analytics/site-analytics";
 import { AppShell } from "@/components/layout/app-shell";
 import { isGoogleTagEnabled } from "@/lib/analytics/google-tag";
+import { ga4PublicSettings } from "@/lib/analytics/ga4-public";
 import { isWebAnalyticsEnabled } from "@/lib/analytics/web-analytics-config";
 import { isProductionPlatformMode } from "@/lib/environment/production-platform";
 import { isProductionPublicMode } from "@/lib/environment/production-public";
@@ -18,6 +20,7 @@ const publicProduction = isProductionPublicMode();
 const productionPlatform = isProductionPlatformMode();
 const mathNexa = publicProduction || productionPlatform;
 const googleTag = isGoogleTagEnabled(mathNexa);
+const ga4Settings = mathNexa ? ga4PublicSettings() : null;
 // Off unless the deployment sets MVH_WEB_ANALYTICS=enabled (after Web Analytics is enabled for the Vercel project).
 const webAnalytics = productionPlatform && isWebAnalyticsEnabled();
 
@@ -51,6 +54,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Accounts exist only on the platform, so only there is an ad click kept. */}
         {productionPlatform ? <AdClickCapture /> : null}
         <AppShell>{children}</AppShell>
+        {ga4Settings ? <Ga4PublicAnalytics settings={ga4Settings} /> : null}
         {webAnalytics ? <SiteAnalytics /> : null}
       </body>
     </html>

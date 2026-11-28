@@ -10,6 +10,17 @@ state; this document does not transfer ownership to another assistant.
 
 ### Approved Google setup in progress
 
+Latest: owner completed stream creation. Authorized UI verifies MathNexa account,
+MathNexa Website property, and MathNexa Main Website web stream for
+`https://mathnexa.com`. Numeric IDs/measurement ID are retained in the private
+conversation, not here. Enhanced measurement is off, connected site tags count
+is zero, and UI says collection is inactive. These are configuration observations;
+the initial zeros are not a historical traffic baseline. No Google tag was
+connected/published by the owner. `codex/seo-google-setup` now prepares a
+preview-only disposable-frame implementation; production remains disabled even
+if its staging variables are accidentally copied there. Actual Google network
+and hosted staging verification remain pending; do not request publication yet.
+
 The owner approved the proposed first GA4 account/property/stream under the
 identity in the private conversation, Chicago reporting time, USD and eight
 public pages. A final same-identity Analytics reload still showed onboarding;
