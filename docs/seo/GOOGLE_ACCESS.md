@@ -28,17 +28,40 @@ signed-in identity that sees onboarding, so checking an existing owner account
 requires an owner sign-in. GSC counts and URL-level export data remain outside
 this public file.
 
+After the owner's November 28 sign-in handoff, Analytics still showed the
+"Start measuring" onboarding screen for the same sole browser identity.
+Tag Manager still listed no account. A fresh live `/homework-pdfs` DOM inspection
+found the root-layout GTM script but no direct GA4 measurement ID or Vercel
+Analytics script. The public, published `GTM-53VDQ6ZL` container response was
+read separately: it contained the Google Ads destination `AW-18462869878` and
+no `G-...` measurement ID. This is evidence about the currently published
+container, not proof that no GA4 property exists elsewhere or that every
+visitor's consent-dependent network activity is absent. No tag was changed.
+The available browser did not expose the GA4 owner identity, account, property
+ID, stream ID or stream hostname, so none of those can be truthfully verified.
+
+Search Console's domain property was rechecked in its authenticated UI. The
+Web report compared the exact, complete 28-day windows 2026-10-28–11-24 and
+2026-09-30–10-27; both totals were visible. Counts remain in the private
+conversation, outside this public repository. This is a dated **search
+visibility baseline only**, not GA4 traffic, conversions or payments. Its
+final-data status still needs API confirmation.
+
 ## Exact connection needed
 
 First identify the **existing** MathNexa GA4 account and property under its
 actual owner identity. Do not create an Analytics account, property, data stream,
 tag, or new OAuth client merely because the currently signed-in identity sees
-the setup screen. The owner signs into Analytics with the identity that owns
-the property, selects the account/property, checks Property details for its
-numeric ID and Data streams for the MathNexa web stream/hostname, then grants
-the GSC identity property-level **Viewer** access if needed. Viewer supports
-reading reports and settings. Only after the existing property and account are
-verified should the owner authorize a private direct API credential with these
+the setup screen. The smallest owner step is to sign into Analytics in the
+handoff browser with the identity that already owns the MathNexa property, or
+ask that property's administrator to grant the GSC identity property-level
+**Viewer** access. The owner or administrator should also grant GTM container
+**Viewer** access if the published container configuration needs an authorized
+UI review. Then inspect the existing Analytics account/property selector,
+Property details for the numeric ID, and Data streams for the web stream and
+`mathnexa.com` hostname. Viewer supports reading reports and settings. Only
+after the existing property and account are verified should the owner authorize
+a private direct API credential with these
 read-only OAuth scopes:
 
 ```text
