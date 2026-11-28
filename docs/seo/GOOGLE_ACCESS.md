@@ -64,10 +64,10 @@ ask that property's administrator to grant the GSC identity property-level
 **Viewer** access if the published container configuration needs an authorized
 UI review. Then inspect the existing Analytics account/property selector,
 Property details for the numeric ID, and Data streams for the web stream and
-`mathnexa.com` hostname. Viewer supports reading reports and settings. Only
-after the existing property and account are verified should the owner authorize
-a private direct API credential with these
-read-only OAuth scopes:
+`mathnexa.com` hostname. Viewer supports reading reports and settings. A
+private GSC-only API grant can use `webmasters.readonly` now. Add
+`analytics.readonly` only after the existing GA4 property and account are
+verified. The full read-only OAuth scope set is:
 
 ```text
 https://www.googleapis.com/auth/webmasters.readonly
@@ -96,10 +96,11 @@ POSIX file modes alone are not a Windows ACL guarantee.
 
 The exact missing API grant is a dedicated Google OAuth desktop client in an
 authorized project, with a consenting Google identity that can read the
-verified MathNexa GSC and existing GA4 properties. Configure the consent screen and client
-in Google Auth Platform, and enable Search Console API, Google Analytics Admin
-API and Google Analytics Data API if disabled. Request **only** the two scopes
-above. The owner completes Google sign-in/consent and keeps the resulting client
+verified MathNexa GSC property. Configure the consent screen and client in
+Google Auth Platform, and enable the Search Console API if disabled. Request
+**only** `webmasters.readonly` for GSC-only discovery/baseline. After GA4
+access is verified, enable the Analytics Admin and Data APIs if disabled and
+request `analytics.readonly` as well. The owner completes Google sign-in/consent and keeps the resulting client
 identifier/token in a private credential manager; do not paste either into chat
 or this public repository. If the current Cloud project is not the approved
 project for this access, use the approved project instead. A Cloud project alone
@@ -109,16 +110,20 @@ sign-in itself, so a trusted credential manager must supply its short-lived
 access token privately before the commands below run.
 
 ```text
+node scripts/seo/google-readonly.mjs --mode gsc-discover --output ABSOLUTE_PRIVATE_FOLDER
 node scripts/seo/google-readonly.mjs --mode discover --output ABSOLUTE_PRIVATE_FOLDER
+node scripts/seo/google-readonly.mjs --mode gsc-baseline --site sc-domain:mathnexa.com --end YYYY-MM-DD --days 28 --output ABSOLUTE_PRIVATE_FOLDER
 node scripts/seo/google-readonly.mjs --mode baseline --site sc-domain:mathnexa.com --property VERIFIED_NUMERIC_ID --end YYYY-MM-DD --days 28 --output ABSOLUTE_PRIVATE_FOLDER
 ```
 
 Use the latest verified complete date, accounting for GSC final-data delay and
-GA4 processing/property timezone. The helper makes a real read-only request only
-after credentials exist. Discovery can save a working source when the other
-fails; an unavailable source does not become a zero. No raw provider errors or
-data print to stdout. Files contain private data and must never be attached to
-public issues, PRs, report history or Actions artifacts.
+GA4 processing/property timezone. `gsc-discover` and `gsc-baseline` need only
+the GSC grant; neither requests GA4 data or requires its property ID. Full
+`baseline` first verifies the GA4 web stream's default hostname. The helper makes a real
+read-only request only after credentials exist. Discovery can save a working
+source when the other fails; an unavailable source does not become a zero.
+No raw provider errors or data print to stdout. Files contain private data and
+must never be attached to public issues, PRs, report history or Actions artifacts.
 
 ## Comparison and interpretation
 

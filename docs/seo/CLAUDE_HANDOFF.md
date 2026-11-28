@@ -134,8 +134,10 @@ budget, access policy or second scheduler changed.
    conversion events and payments remain unavailable, not zero.
    The `showme-math-lab` Cloud project's Google Auth overview has no configured
    consent screen/OAuth client; its TTS service account is unrelated.
-   [GOOGLE_ACCESS](GOOGLE_ACCESS.md) has direct API commands. No direct API or
-   GA4 baseline or verified conversion event yet; no Windsor purchase.
+   [GOOGLE_ACCESS](GOOGLE_ACCESS.md) has direct API commands, including a
+   separately tested GSC-only baseline mode that needs no GA4 property. No
+   live direct API request, GA4 baseline or verified conversion event yet; no
+   Windsor purchase.
    Durable private cloud analytics needs separately approved credential
    hosting/storage within the **one** scheduler.
 3. **Payment baseline:** an authorized billing owner identifies a private
