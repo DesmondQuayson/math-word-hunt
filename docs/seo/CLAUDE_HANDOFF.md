@@ -76,6 +76,8 @@ reference periods end November 24 until API freshness is checked.
 Its former tab was absent and its receiver ended AUTHORIZATION_WINDOW_EXPIRED;
 this does not establish provider-side denial or missing property permission. Only
 Analytics was renewed and its unverified-app notice is prepared for owner control.
+Noninteractive consent reuse was attempted once; Google returned
+`interaction_required` without an authorization code. No silent grant was available.
 **Current owner step:** finish Analytics-only approval, then verify actual
 Admin/Data API access, refresh and private saving. Do not repeat GSC or download
 credentials again. Completed callbacks now redirect to a clean completion URL;

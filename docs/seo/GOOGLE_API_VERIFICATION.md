@@ -41,6 +41,10 @@ owner denial or missing property access, but no usable local grant exists.
 Only Analytics was restarted with fresh PKCE/state/loopback, requesting
 `analytics.readonly`. The approved account is selected and Google's unverified-app
 notice awaits owner approval. Do not repeat GSC or download another credential.
+One noninteractive `prompt=none` attempt tested reuse of any provider-side grant.
+Google returned **interaction_required**, with no authorization code. The request
+did not approve or broaden access; its receiver remains available for the manual
+Analytics flow. This is the exact remaining Google-side interaction requirement.
 After callback, require actual property/stream/Chicago/USD validation, Data API
 response, fresh-client refresh and private saving. The pre-instrumentation probe
 is diagnostic, not a zero business baseline.
