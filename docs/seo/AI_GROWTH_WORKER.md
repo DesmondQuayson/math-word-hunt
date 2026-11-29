@@ -25,6 +25,14 @@ worker, report config, analytics, financial data, customer record or credential
 is copied into this public repository. Public changes are shared-capacity code,
 tests, a protocol contract and documentation only.
 
+Review [public DRAFT PR #71](https://github.com/DesmondQuayson/math-word-hunt/pull/71)
+and [private DRAFT PR #1](https://github.com/DesmondQuayson/mathnexa-private-reports/pull/1).
+Private implementation head is 574d9a381ce39b20f9c6da452277ff893ea1747c; public
+coordinator implementation is ba60f4288a88a5a48fce6db1f27e77681de952e5.
+Synthetic private state/draft commit 339700410a44185345b77126c8bfd89187eb4361 was
+retrieved and hash-checked in a fresh process. Its source/fact/date fixtures are
+not prospect verification or business evidence. No production state was seeded.
+
 ## Cost contract
 
 USD 5 is 5,000,000 integer microUSD. Reserve the full reviewed maximum input and
