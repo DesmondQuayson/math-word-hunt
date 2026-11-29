@@ -54,7 +54,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Accounts exist only on the platform, so only there is an ad click kept. */}
         {productionPlatform ? <AdClickCapture /> : null}
         <AppShell>{children}</AppShell>
-        {ga4Settings ? <Ga4PublicAnalytics /> : null}
+        {ga4Settings ? <Ga4PublicAnalytics live={!ga4Settings.debug} /> : null}
         {webAnalytics ? <SiteAnalytics /> : null}
       </body>
     </html>

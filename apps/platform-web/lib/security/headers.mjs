@@ -75,7 +75,8 @@ export const GOOGLE_TAG_SOURCES = Object.freeze({
 
 export function buildContentSecurityPolicy(source = process.env, { developmentServer = false } = {}) {
   const ga4Staging = source.MVH_GA4_PUBLIC === "staging" && source.VERCEL_ENV === "preview";
-  const ga4Sources = ga4Staging ? " https://www.google-analytics.com https://region1.google-analytics.com" : "";
+  const ga4Live = source.MVH_GA4_PUBLIC === "production-reviewed" && source.VERCEL_ENV === "production";
+  const ga4Sources = (ga4Staging || ga4Live) && /^G-[A-Z0-9]{6,20}$/.test(source.MVH_GA4_MEASUREMENT_ID ?? "") ? " https://www.google-analytics.com https://region1.google-analytics.com" : "";
   const supabaseUrl = (source.NEXT_PUBLIC_SUPABASE_URL ?? "").trim();
   let supabaseOrigin = "";
   try {

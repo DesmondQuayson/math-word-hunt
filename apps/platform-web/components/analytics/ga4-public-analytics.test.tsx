@@ -6,6 +6,11 @@ const route = vi.hoisted(() => ({ pathname: "/" }));
 vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
 afterEach(cleanup);
 describe("GA4 navigation isolation", () => {
+  it("does not render live measurement on a candidate or preview hostname", () => {
+    route.pathname = "/help";
+    const view = render(createElement(Ga4PublicAnalytics, { live: true }));
+    expect(view.container.querySelector("iframe")).toBeNull();
+  });
   it("destroys the public runtime when navigating to a protected page and creates a fresh one on return", () => {
     route.pathname = "/homework-pdfs";
     const view = render(createElement(Ga4PublicAnalytics));

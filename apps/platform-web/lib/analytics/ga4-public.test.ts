@@ -3,6 +3,12 @@ import { GA4_PUBLIC_PAGES, ga4PublicDocument, ga4PublicPage, ga4PublicReferrer, 
 
 const settings = { measurementId: "G-TEST123456", debug: true };
 describe("staging public GA4 boundary", () => {
+  it("requires a separate reviewed production switch and omits debug fields", () => {
+    const live = ga4PublicSettings({ VERCEL_ENV: "production", MVH_GA4_PUBLIC: "production-reviewed", MVH_GA4_MEASUREMENT_ID: settings.measurementId });
+    expect(live).toEqual({ ...settings, debug: false });
+    expect(ga4PublicDocument("/help", live!)!).not.toContain("debug_mode");
+    expect(ga4PublicSettings({ VERCEL_ENV: "preview", MVH_GA4_PUBLIC: "production-reviewed", MVH_GA4_MEASUREMENT_ID: settings.measurementId })).toBeNull();
+  });
   it("keeps a recognized search origin and drops all paths, queries, fragments and other referrers", () => {
     expect(ga4PublicReferrer("https://www.google.com/search?q=private#code")).toBe("https://www.google.com/");
     for (const source of ["https://mathnexa.com/auth?token=secret", "https://private.example/customer", "https://www.google.com.evil.test/?q=secret", "invalid"]) expect(ga4PublicReferrer(source)).toBe("");
