@@ -70,6 +70,9 @@ and remote report persistence under a saved $0 Actions hard stop; see
 [PRIVATE_CLOUD_VERIFICATION](PRIVATE_CLOUD_VERIFICATION.md). Its separate reader
 has restricted property access and does not use local OAuth. The earlier Google
 no-billing-link assertion was inaccurate: an existing link was discovered and
-owner-approved for free APIs only. Recurring dispatch remains disabled pending its
-narrow GitHub credential. No new billing attachment, second cron or paid AI was enabled.
+owner-approved for free APIs only. Recurring dispatch is now enabled after verified
+credential scope/placement and full manual coordinated proof; see
+[COORDINATED_REPORTING](COORDINATED_REPORTING.md) for actual runs, retrieval/log
+checks and February 27 renewal. The first actual schedule event remains pending.
+No new billing attachment, second cron or paid AI was enabled.
 Production tracking, Ads/CSP, consent and paid gates remain unchanged.

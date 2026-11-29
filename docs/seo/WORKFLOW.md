@@ -130,6 +130,15 @@ has no cron, validates the successful parent, records provenance and deduplicate
 parent IDs. A failed private dispatch does not stop public monitoring. An explicit
 manual coordinated test and the first real schedule remain separate proof gates.
 
+**Current checkpoint (November 29):** the owner credential is saved and its scopes,
+placement and February 27, 2027 expiration verified without reading the value.
+The enabled variable is true, the real negative contents-read check passed, and
+the complete coordinated test including independent private retrieval passed.
+See [COORDINATED_REPORTING](COORDINATED_REPORTING.md) for actual run/source evidence,
+renewal and failure handling. The first real November 30 schedule remains pending.
+GA4 eligible dated history is separate from complete comparison pairs; no eligible
+post-QA day currently exists. Private results never enter the public job/report.
+
 ## Analytics, AEO, GEO, and backlinks
 
 Live Search Console, GA4, subscription, and revenue connections are separate

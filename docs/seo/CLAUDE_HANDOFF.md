@@ -1,6 +1,6 @@
 # MathNexa SEO / AEO / GEO / backlinks handoff
 
-Checkpoint: **2026-11-28** (America/Chicago reporting zone).
+Checkpoint: **2026-11-29** (America/Chicago reporting zone).
 The owner wants the original full scope and cloud execution while their devices
 are off. [Coverage](COVERAGE.md) records each original requirement. Read this
 file and [WORKFLOW](WORKFLOW.md) before changing the executor. Reconcile live
@@ -8,7 +8,43 @@ state; this document does not transfer ownership to another assistant.
 
 ## Current branches and execution
 
-### Private keyless cloud proof passed; coordinator credential pending
+### Coordinated private reporting enabled; first scheduled event pending
+
+The owner created/stored the dispatch secret. Metadata verified the exact public
+Actions secret name/placement, only the approved private repository, Actions
+read/write + Metadata read, no Contents/user permissions, and actual expiration
+**February 27, 2027**. The value/clipboard was not read. The real dispatcher also
+failed the private README read as intended before dispatching.
+
+The connection is now enabled under the unchanged $0 stopping budget. Public
+run **46249715391** and private run **46249768500** passed the complete chain;
+public source `49925a3`, private source `fa6687663bd4b00a4d0aa625f79d954ee610fb97`.
+That private source passed six boundary/date tests and adds eligible dated GA4
+history separately from unavailable comparison pairs. Public tests: 56 pass.
+Private reports/provenance are independently retrieved/reopened; public/private
+logs scanned for private identifiers, credential patterns and measurement payloads.
+No artifacts/caches or Google Actions secrets. See [coordinated proof and renewal](COORDINATED_REPORTING.md).
+
+The first acknowledgement check mistakenly expected legacy 204; private execution
+already succeeded. PR #64 corrected the current 200-with-run-details response,
+validated fixed-repository URLs without printing them, and merged after normal
+checks at `49925a3f7236e109a0e311869c8e0e50b104d390`. Later corrected tests passed
+both public jobs and the private worker. This is manual proof, not the first
+scheduled-event observation (nominally November 30, 07:00 CST).
+
+Additional independent work: eight public URLs returned real cached-index API
+responses saved privately; freshness metadata omitted first_incomplete_date, so
+latest complete cutoff/UI numeric parity remain unverified. GSC backlink sample
+CSV and classified inventory are now saved privately. Existing public fraction
+resource is released; drafts remain unsent. Claude Code 2.1.257 local manifest
+validation passed on the clean pinned source, with a root-CLAUDE.md loading warning;
+no SEO plugin listed, hooks installed or paid model call made.
+
+Paid subscriptions remain unavailable. Read-only Stripe aggregate source was
+identified in existing Admin Subscriber funnel source; current browser gets its
+concealing not-found response. [Exact aggregate-source requirement](PRIVATE_BILLING_SOURCE.md).
+
+### Earlier standalone proof and preserved production evidence
 
 Latest owner approval covers the new private repository and keyless reader. A
 repository-scoped $0 Actions product budget was saved/reopened with Stop usage
@@ -32,14 +68,10 @@ repository IDs, private visibility, main and the exact private workflow. The
 original subject binding did not match the issued subject and was removed;
 the immutable repository-ID attribute binding passed actual impersonation.
 
-**Remaining connection:** prepared public-coordinator dispatch is disabled. It
-needs an owner-created fine-grained GitHub credential scoped only to the private
-repository, Actions read/write and mandatory Metadata read, no Contents. Proposed
-expiry 90 days; store only as the encrypted public Actions dispatch secret, never
-in chat/files. The public GITHUB_TOKEN cannot cross repositories. Once scope and
-negative contents-read checks pass, enable the variable and run a manual coordinated
-proof. Only then check the first real Monday event separately. No second cron was
-added; standalone private manual proof does not establish recurring integration.
+**Connection update:** the owner credential step and manual coordinated proof are
+complete as recorded above. The ordinary public GITHUB_TOKEN is still not used
+across repositories. Keep the narrow dispatch secret, private-only Google identity,
+exact trust conditions and February 27 renewal procedure. No second cron was added.
 
 The owner completed the approved first GA4 setup. Authorized UI verifies
 MathNexa / MathNexa Website / MathNexa Main Website, `https://mathnexa.com`,
@@ -117,24 +149,25 @@ hit a local cleanup error because server.address() was null after close. The
 helper now snapshots its bound host before handling requests. Latest focused
 tests/syntax pass; no production runtime or grant was changed for this fix.
 
-**Current owner step:** create/store the narrowly scoped GitHub dispatch credential
-described above. The private repository, $0 stopping budget and keyless identity
-are now created/verified; no private recurring connection is active yet. Local
-Testing/DPAPI limitations remain for personal OAuth, while the successful hosted
-proof independently uses OIDC/STS/impersonation. Paid subscriptions remain unavailable.
+**Current owner input:** authorized live Stripe aggregate access/export for verified
+payments; no further Google/GitHub sign-in or consent is currently needed. Private
+dispatch is enabled and manually verified. Local Testing/DPAPI limits remain only
+for personal OAuth; cloud execution independently uses OIDC/STS/impersonation.
 
 [Ads assessment](ADS_CSP_ASSESSMENT.md) separates the inherited denied-storage
 image block, unknown quantitative impact and an **unapplied** one-origin staging
 proposal. Production CSP/consent/GTM remain unchanged. Current follow-up branch
-is `codex/seo-cloud-proof-receipts` in `.seo-output/pr49-candidate`; root concurrent
+is `codex/seo-reporting-active` in `.seo-output/pr49-candidate`; root concurrent
 work is untouched. Check remote branch/PR state before resuming.
 
 | Item | Verified state |
 | --- | --- |
 | Public repository | `DesmondQuayson/math-word-hunt` |
+| Current documentation checkpoint [PR #65](https://github.com/DesmondQuayson/math-word-hunt/pull/65) | `codex/seo-reporting-active` records the coordinated proof, private measurement gaps, coverage and renewal. Documentation only; check the live PR state before resuming |
+| Current coordinated reporting | Public 46249715391 → private 46249768500, both successful. Public source `49925a3`, private source `fa668766`; enabled variable true, private no cron. See COORDINATED_REPORTING for independent retrieval, log/permission checks and renewal |
 | API verification [PR #61](https://github.com/DesmondQuayson/math-word-hunt/pull/61) | Merged after normal checks at `5ba23e7899c988821f59bc10ad2ea05e5d800773`; both local read-only grants and cleanup fix documented. Current cloud follow-up is separate |
 | Private cloud follow-up [PR #62](https://github.com/DesmondQuayson/math-word-hunt/pull/62) | Merged after both normal checks at `7290b8b12a5c189be0f86e4134890362f8705cee`; sanitized proof, coverage and disabled coordinator dispatch. No production application change |
-| Private manual cloud proof | Run 46223338022, exact source `4cd786fd782c3a094250978e511609f83a15e3c2`; APIs, natural expiry/renewal and private persistence independently verified. Later private main adds tested coordinator-parent checks; coordinated dispatch remains untested/pending credential |
+| Private standalone cloud proof | Run 46223338022, exact source `4cd786fd782c3a094250978e511609f83a15e3c2`; APIs, natural expiry/renewal and private persistence independently verified. Later coordinated execution is verified above, not inferred from this standalone run |
 | Monitoring [PR #48](https://github.com/DesmondQuayson/math-word-hunt/pull/48) | Merged 2026-11-28 07:37 UTC after its Vercel and public checks passed; main merge commit `4d8cbe1ec23ce55ccc561f012a8cf46bdb994ce0` |
 | Full-scope [PR #49](https://github.com/DesmondQuayson/math-word-hunt/pull/49) | Merged to `main` at `765047ff34c623bb1adc69409fabaa74bed6a0b4` after passing Vercel and Preview Comments checks. Its final branch head `4ac4cbb` included current main; the merged tree exactly matched that staging candidate. Only application diff against previous main was public `/homework-pdfs` copy. **Released and live-verified** |
 | Google access [PR #52](https://github.com/DesmondQuayson/math-word-hunt/pull/52) | `codex/seo-google-access` merged to `main` at `d26414f9403b6d3089d512b7285d2abef3d885db` after both Vercel checks passed. It documents the verified access gap and main-host 28/28 and 7/7 GSC UI comparisons without publishing counts. It adds private GSC-only discovery/baseline modes; seven targeted tests passed. No live Google API request, production website change or new scheduler |
@@ -142,13 +175,14 @@ work is untouched. Check remote branch/PR state before resuming.
 | GA4 discovery [PR #54](https://github.com/DesmondQuayson/math-word-hunt/pull/54) | Documentation-only proposal and access correction merged to `main` at `d78efaf06407a201e3c8fa7436177902dd0accbc` after Vercel and Preview Comments passed. No Analytics or GTM state, production site, API credentials or scheduler changed. Root worktree's unrelated authentication and owner-review edits remain untouched |
 | Reviewed GA4 [PR #56](https://github.com/DesmondQuayson/math-word-hunt/pull/56) | Merged `528d9eb` after owner approval and both normal Vercel checks; manually released as `dpl_9jdJHv9ENyrHs9K3t98TNCj86CDf`. Eight-page Google receipt, consent/exclusions and 22 live groups verified; no GTM publication. Prior production retained for rollback |
 | One recurring SEO workflow | GitHub workflow ID `432326706`, `.github/workflows/mathnexa-seo.yml`, API state `active`, now present on default `main`. Monday **07:00 America/Chicago** using timezone-aware cron (13:00 UTC winter, 12:00 UTC summer). No second SEO scheduler or paid AI execution |
-| Hosted main runs | Runs 46122127317 and 46155642949 established public cloud execution and release-state reporting. Latest [manual run 46227028922](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46227028922) succeeded on main `7290b8b`; public-checks passed and the unconfigured private dispatch job was correctly skipped. This is not a coordinated private or scheduled-event proof |
-| Remote persistence | Latest `seo-reports` commit `d18910ca6655b94cbce943c80fb9e154e86f285e`; remote [latest.json](https://github.com/DesmondQuayson/math-word-hunt/blob/seo-reports/reports/latest.json) was independently decoded and verified to contain run 46227028922 and exact main source `7290b8b12a5c189be0f86e4134890362f8705cee`. Earlier release/budget observations remain historical evidence; no business effect inferred |
+| Hosted main runs | Earlier runs proved public persistence and disabled-gate behavior. Latest [manual coordinated run 46249715391](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46249715391) passed public-checks and private-report-dispatch on main `49925a3`; private run 46249768500 also succeeded. This is not first scheduled-event proof |
+| Remote persistence | Public `seo-reports` commit `04e0b936858e11dbad083d86ca3e4ef1b7a57aa0` and private `reports` commit `8ecba5e92180e4d4afca993fcf837c67af358a42` independently retrieved and matched exact parent/private run and source provenance. No private payload or measured business result is public |
 | First scheduled event | **Not yet observed.** Next nominal Monday is 2026-11-30 07:00 CST. A successful manual run establishes hosted execution and remote saving, not scheduled-event delivery |
 
-The GitHub job runs deterministic Node checks while owner devices are off. It
-does not run Codex or Claude, edit the site, collect private analytics, observe
-AI consumer answers, or send outreach. Schedule events can be delayed or missed;
+The public audit job runs deterministic Node checks while owner devices are off.
+It does not run Codex or Claude, edit the site, collect private analytics, observe
+AI consumer answers, or send outreach. The separate private worker reads Google
+APIs and saves only private reports. Schedule events can be delayed or missed;
 check the actual event and report after the first Monday. The job has scoped
 `contents:write` permission and code restricts report writes to `seo-reports`;
 the token itself remains repository-scoped. Report publication uses a previous-
@@ -228,8 +262,8 @@ budget, access policy or second scheduler changed.
 
 ## Remaining dependencies and owner action
 
-1. **Observe the released page:** recheck Search Console indexing and complete
-   28-day windows after recrawl. The release establishes the actual website
+1. **Observe the released page:** review the private cached-index observations
+   against last crawl/live state and complete 28-day windows after recrawl. The release establishes the actual website
    improvement, not a ranking, conversion or AI citation effect.
 2. **Direct Google reporting:** the authorized identity can read the GSC domain
    property and the new GA4 account/property/stream. Production GA4 receipt is
@@ -260,28 +294,33 @@ budget, access policy or second scheduler changed.
    GSC and Analytics API data are privately saved; no GA4 business baseline or verified conversion yet; no
    Windsor purchase.
    The owner approved private hosting/keyless identity and its manual cloud proof
-   now passed. Recurring integration still needs the separate narrow GitHub
-   dispatch credential within the **one** scheduler; see the latest checkpoint.
-3. **Payment baseline:** an authorized billing owner identifies a private
-   aggregate source/storage for genuine new payments, renewals, refunds, access
-   codes and test-account exclusions. No billing values or customer data may
-   enter the public workflow.
+   now passed, including the complete coordinated chain. Its narrow GitHub
+   credential is saved and enabled within the **one** scheduler. Actual first
+   scheduled delivery remains pending; see the latest checkpoint.
+3. **Payment baseline:** the existing read-only Stripe Subscriber funnel source
+   is identified, but the current browser receives the protected concealing 404.
+   Owner makes an authorized live aggregate view/export available privately; see
+   PRIVATE_BILLING_SOURCE for exact counting/source boundaries. No billing values,
+   customer rows or Stripe credential may enter the public workflow.
 4. **AI visibility:** GSC's beta generative AI report showed nonzero impressions
    for an authenticated 28-day UI range. Those are **not** AI answer mentions,
    citations or referrals. [GEO_MEASUREMENT](GEO_MEASUREMENT.md) and the fixed
    panel can account for real consumer-surface answers; zero such answers have
    been observed and mention/citation rates remain unavailable. No paid
    provider fallback is configured.
-5. **Backlinks:** GSC Links UI gave a partial external-link snapshot; one public
-   linking article was independently opened. No export or referral dataset has
-   been saved, and feed/social entries need separate classification.
+5. **Backlinks:** GSC sample CSV/private hashed inventory is now saved outside
+   Git/OneDrive with restricted permissions. Article/source, feed-duplicate
+   candidates and social URLs are classified; this is not exhaustive or proof of
+   editorial terms. No referral dataset is connected. One public article was verified.
    [BACKLINKS](BACKLINKS.md) has three additional researched channels and unsent
    individualized drafts. Verify the live public asset and truthful affiliation
    before seeking recipient-specific approval for any outreach.
 6. **Upstream and future host:** `AgriciDaniel/claude-seo` is pinned/reviewed at
    `c067311b497eff49110b73d4be33bdd3d7e6b40d`, with a narrow hash-checked
    native Codex adapter. Full Claude commands/hooks and fresh native Claude
-   loading remain unverified. Do not claim an assistant handoff or spend credits.
+   loading remain unverified. Installed CLI 2.1.257 validates the clean pinned
+   marketplace/plugin manifests with one root-context warning; no SEO plugin is
+   listed or installed. Do not claim runtime integration or spend credits.
 
 Current working tree also contains unrelated concurrent authentication and
 owner-review files. Do not stage, commit, discard or overwrite them as part of

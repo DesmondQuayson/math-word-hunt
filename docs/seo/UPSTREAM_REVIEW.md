@@ -1,5 +1,22 @@
 # Reviewed Claude SEO adaptation
 
+## November 29 host validation checkpoint
+
+The local installed **Claude Code 2.1.257** CLI is available. Read-only plugin
+inventory lists no SEO toolkit. Before validation, the complete upstream checkout
+was rechecked at the immutable commit below with a clean working tree. The CLI's
+local marketplace manifest validator passed; explicit plugin manifest validation
+passed with one warning: root CLAUDE.md is not loaded as project context. Use the
+existing shared skill/wrapper instructions rather than assuming root plugin
+context is loaded. The project Codex skill is present in this session's catalog
+and was applied for the current work.
+
+These are manifest/discovery checks, not proof of Claude command execution,
+native plugin loading or full hook compatibility. No installer/global settings,
+hooks, provider credentials, paid model call or quota/credit bypass was used.
+
+## Original source review
+
 Reviewed 2026-11-27. Source: [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo/tree/c067311b497eff49110b73d4be33bdd3d7e6b40d).
 Release v2.6.3; immutable commit `c067311b497eff49110b73d4be33bdd3d7e6b40d`.
 MIT license, copyright 2026 agricidaniel. The complete checkout, including its
