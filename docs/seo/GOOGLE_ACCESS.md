@@ -5,8 +5,9 @@ UI verifies MathNexa / MathNexa Website / MathNexa Main Website, main-host strea
 Chicago time and USD. Enhanced measurement is off. IDs stay in private
 conversation/deployment configuration. No historical baseline exists. Draft
 PR #56 has an explicitly enabled protected staging implementation; production
-is disabled. See GA4_TRACKING_REVIEW.md for bounded tests and the unresolved
-Google receipt/consent validation. No reporting OAuth grant exists yet. The
+is disabled. GA4_PUBLICATION_REVIEW.md records actual collector/DebugView
+receipt, consent withdrawal and excluded-route validation, plus the pending
+production approval gate and limitations. No reporting OAuth grant exists yet. The
 earlier discovery notes below are historical; do not create another property or
 repeat setup approval. GSC-only authorization remains independent.
 

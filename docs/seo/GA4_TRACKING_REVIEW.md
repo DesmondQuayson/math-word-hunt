@@ -1,5 +1,10 @@
 # GA4 staging review — 2026-11-28
 
+**Superseded checkpoint:** see [GA4_PUBLICATION_REVIEW](GA4_PUBLICATION_REVIEW.md)
+for the completed collector/DebugView investigation, HTTPS-frame correction,
+consent/excluded-route results and exact approval-gated rollout/rollback.
+The earlier srcdoc candidate and unverified-receipt notes below are historical.
+
 Draft [PR #56](https://github.com/DesmondQuayson/math-word-hunt/pull/56), branch
 `codex/seo-google-setup`; application candidate `0a35143`.
 
