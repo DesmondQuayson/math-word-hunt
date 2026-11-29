@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { capacity, reserveSlots } from './proposal-reservations.mjs';
+import { capacity, reserveSlots, reserveAiPlan, assertLeasesAppendOnly } from './proposal-reservations.mjs';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 const old = { proposalBudget: { cycle: '2026-11-23', used: 3, limit: 3 } };
@@ -24,4 +24,21 @@ test('malformed or duplicate lease identities fail closed', () => {
   const a = reserveSlots(old, null, request).ledger;
   assert.throws(() => reserveSlots(old, a, { ...request, slots: 1 }));
   assert.throws(() => capacity(old, { ...a, leases: [...a.leases, a.leases[0]] }, request.cycle));
+});
+test('clock rollback, non-Monday cycles, noninteger budgets and public private-data fields fail closed',()=>{
+  assert.throws(()=>capacity({...old,proposalBudget:{...old.proposalBudget,cycle:'2026-12-07'}},null,request.cycle));
+  assert.throws(()=>capacity({...old,proposalBudget:{...old.proposalBudget,used:NaN}},null,request.cycle));
+  assert.throws(()=>reserveSlots(old,null,{...request,cycle:'2026-12-07'}));
+  const ledger=reserveSlots(old,null,request).ledger;
+  assert.throws(()=>capacity(old,{...ledger,privateDraft:'secret'},request.cycle));
+  assert.throws(()=>capacity(old,{...ledger,leases:[{...ledger.leases[0],cost:1}]},request.cycle));
+});
+test('one monitor lease is shared, deduplicated across weeks and cannot be deleted',()=>{
+  assert.equal(reserveAiPlan(old,null,new Date('2026-11-29T18:00:00Z')),null);
+  const ledger=reserveAiPlan(old,null,new Date(request.now));
+  assert.equal(ledger.leases.length,1);
+  assert.deepEqual(reserveAiPlan(old,ledger,new Date('2026-12-07T13:00:00Z')),ledger);
+  assert.throws(()=>assertLeasesAppendOnly(ledger,null));
+  assert.throws(()=>assertLeasesAppendOnly(ledger,{...ledger,leases:[{...ledger.leases[0],slots:1}]}));
+  assertLeasesAppendOnly(ledger,ledger);
 });

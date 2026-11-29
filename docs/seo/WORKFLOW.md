@@ -224,6 +224,16 @@ register an AI-held proposal as a new manual proposal and double count it.
 Public lease then private atomic cost/proposal receipt is fail-closed sequential
 coordination, not a cross-repository transaction. CAS rejects concurrent writes.
 
+Review correction: the **public monitor** owns lease creation, atomically with
+its report using the existing report token. aiDraftReservationsEnabled defaults
+false. Private AI uses anonymous public GET, so no public-edit token is needed;
+never broaden the dispatch token. Both private enable gates remain off. Shared
+leases and cost receipts are append-only; no rollback of week/time/counters.
+Before each provider phase a remote one-use attempt is committed and the held
+month/lifetime/config/evidence rechecked. The draft-PR CLI requires authentic
+owner approval tied to a private artifact commit, captures and actual lease;
+booleans/model-issued approval fail. See [readiness review](AI_WORKER_READINESS_REVIEW.md).
+
 Model text has no authority to run commands, control credentials, publish or send.
 Only externally reviewed text packets can enter the two-target deterministic
 draft-PR path; actual staging and production approvals remain separate. The

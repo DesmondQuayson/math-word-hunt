@@ -50,6 +50,7 @@ test('existing history is preserved and reference updates never force', async ()
   const api = async (path, options = {}) => {
     if (path === '/git/ref/heads/seo-reports') return { object: { sha: updated ? 'new' : 'old' } };
     if (path === '/git/commits/old') return { tree: { sha: 'old-tree' } };
+    if (path === '/contents/reports/proposal-reservations.json?ref=old') return null;
     if (path === '/git/trees') { assert.equal(options.body.base_tree, 'old-tree'); return { sha: 'tree' }; }
     if (path === '/git/commits') { assert.deepEqual(options.body.parents, ['old']); return { sha: 'new' }; }
     if (path === '/git/refs/heads/seo-reports') { assert.equal(options.body.force, false); updated = true; return {}; }
@@ -71,4 +72,22 @@ test('restore pins previous content to the exact remote commit', async () => {
   };
   assert.equal(await restoreState(api, dir), true);
   assert.equal((await readFile(join(dir, 'parent.txt'), 'utf8')).trim(), 'old');
+});
+test('report and AI lease publish in one CAS commit; lost historical lease cannot be overwritten',async()=>{
+  const lease={schemaVersion:1,leases:[{requestId:'a'.repeat(64),cycle:'2026-11-30',slots:2,status:'held',reservedAt:'2026-11-30T13:00:00Z'}]};
+  const dir=await output();let updated=false;let treeWrites=0;
+  const encode=v=>({encoding:'base64',size:200,content:Buffer.from(JSON.stringify(v)).toString('base64')});
+  const api=async(path,options={})=>{
+    if(path==='/git/ref/heads/seo-reports')return{object:{sha:updated?'new':'old'}};
+    if(path==='/git/commits/old')return{tree:{sha:'base'}};
+    if(path==='/contents/reports/proposal-reservations.json?ref=old')return encode(lease);
+    if(path==='/git/trees'){treeWrites++;assert.ok(options.body.tree.some(f=>f.path==='reports/latest.json'));assert.ok(options.body.tree.some(f=>f.path==='reports/proposal-reservations.json'));return{sha:'tree'}};
+    if(path==='/git/commits')return{sha:'new'};
+    if(path==='/git/refs/heads/seo-reports'){assert.equal(options.body.force,false);updated=true;return{}};
+    throw Error('Unexpected endpoint');
+  };
+  await assert.rejects(publishState(api,{output:dir,runId:'1',attempt:'1',expectedParent:'old'}),/lease deletion/);assert.equal(treeWrites,0);
+  await writeFile(join(dir,'proposal-reservations.json'),JSON.stringify(lease));
+  await writeFile(join(dir,'report.json'),JSON.stringify({...report,proposalBudget:{cycle:'2026-11-30',limit:2,used:2},proposalReservations:{used:2}}));
+  assert.equal(await publishState(api,{output:dir,runId:'1',attempt:'1',expectedParent:'old'}),'new');assert.equal(treeWrites,1);
 });

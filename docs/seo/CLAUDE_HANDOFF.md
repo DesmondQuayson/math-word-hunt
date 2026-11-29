@@ -1,5 +1,85 @@
 # MathNexa SEO / AEO / GEO / backlinks handoff
 
+## Newest checkpoint — implementation readiness review, November 29
+
+Read [AI_WORKER_READINESS_REVIEW](AI_WORKER_READINESS_REVIEW.md) first: one
+concrete report covers inspected heads, corrected behavior, merge order, actual
+control blocker, minimal credentials, hosted test/rollback and mock limitations.
+This checkpoint supersedes the earlier development design below, including its
+proposed public-write token. Preserve the original brief and completed evidence.
+
+Previous editing turn stopped. Agent inventory showed only this executor; no
+matching worker process and both isolated worktrees clean before this review.
+Codex owns these fixes through its final response, then stops. Claude must
+reconcile refs and confirm no competing editor before continuing; no automatic
+transfer or quota/ledger reset when consumer usage returns.
+
+| Source / scope | Reviewed and resulting state |
+| --- | --- |
+| Public PR #71 | Incoming 8d7f3027b6afa4e34c070b54ff53fb1ee449591f inspected against main 01d8329931524ecfe3c9524099f61dfd7b703b47; corrections remain on codex/seo-ai-worker-development, isolated .seo-output/pr49-candidate. Final correction commit recorded below. |
+| Private PR #1 | Incoming 574d9a381ce39b20f9c6da452277ff893ea1747c inspected against main fa6687663bd4b00a4d0aa625f79d954ee610fb97; corrected head 1638ce42a9997294cee68918b3f81f307eeef10c on codex/ai-growth-worker. Source-only clone .seo-output/private-ai-worker. |
+| Merge order | Public #71 first, private #1 second, normal checks and explicit approval, ALL enable flags false. Neither merge is authorized/performed yet. |
+| Existing reporting | worker.mjs/report-config.json unchanged; complete existing report job matches main. Latest private manual run 46249768500 still successful on fa66876. No new hosted run invoked, no scheduled event observed. |
+| Tests / implementation | 65 public / 36 private tests pass; actual source reviewed. Tests now cover authentic-review protocol, source provenance, saved captures, per-phase remote attempt reservations, clock/month expiry, CAS reset and append-only shared leases. Git/check/PR and approval service effects remain mocked. |
+| Provider | Current docs verify claude-haiku-5-5 and standard USD 0.10/0.50 per MTok for <=100k prompts. Prepared adapter restricts that model/rate/API version with disabled thinking/low effort. Actual account access and USD 5 enforced limit NOT verified; checked-in model/prices still null and live execution disabled. |
+
+Key corrections: public monitor now atomically saves lease+report with its
+existing report token; private AI reads public state anonymously. **Do NOT create
+MATHNEXA_PUBLIC_DRAFT_TOKEN or expand the dispatch token.** Cost plus proposal
+receipt stays atomic privately. Before each count/Message, reread state, commit
+one-use phase counter and verify held UTC month, five-minute lifetime, exact
+config and approved evidence. Read prior immutable remote state rather than a
+caller-mutated snapshot before CAS. Initial 3/3 and shared weekly two preserved;
+leases, holds and completed/uncertain requests cannot be deleted/refunded/reset.
+
+Exact reviewed public source captures and minimal fact attestation are now saved
+privately before model use. Provider verifies hashes/manifest/freshness itself;
+no raw Google/Stripe/customer/credential data enters model payloads. Model output
+has no tools, approval, command/path/patch, publish or send authority. Real remote
+owner approval on exact private artifact commit (or precise owner comment receipt
+for an owner-authored PR), substantive assessments, saved draft/fact/capture
+binding, original/current lease and fresh public GETs gate the public draft-PR
+CLI. Merely filling review booleans fails. CLI adds build/offline cached lockfile
+preparation, removes credentials from public checks, and rechecks content/paths
+and remote main before push. It remains disconnected from hosted AI.
+
+### Actual next owner step and exact resume point
+
+The Claude Console Spend limits page was opened but shows sign-in/Commercial
+Terms, not an authenticated organization. **Owner signs into the correct
+existing Console account and handles any required terms, then returns control.**
+No key creation, credit purchase, limit change or activation is requested now.
+The prepared tab is https://platform.claude.com/settings/spend-limits.
+
+After control returns, inspect correct organization/dedicated workspace, actual
+USD 5 enforced monthly stop and reset, auto-reload off, existing balance and
+model capability/access READ-ONLY. Do not assume documentation proves account
+configuration, use Default Workspace exceptions, alter unrelated limits or buy
+credits. If USD 5/balance blocks, report actual reason/cost. No live calls until
+separate controlled-test approval. Future owner-only key generation/secure entry
+is ANTHROPIC_API_KEY in PRIVATE repo Actions secrets, never chat or Pro/browser
+credentials. No additional public-write secret is needed. Dispatch token stays
+private Actions RW/Metadata read, no Contents; expiry February 27, 2027.
+
+For code continuation after confirming this executor has stopped: fetch both
+repos, inspect current PR/main refs, then private `node --test worker.test.mjs
+ai/*.test.mjs` and `node ai/worker.mjs` (must exit disabled); public
+`node --test scripts/seo/*.test.mjs`. No live key needed. Normal merge approval
+and fresh GitHub USD 0 Stop usage verification precede any new hosted test.
+Read the readiness report's precise disabled regression/one-attempt test and
+rollback plan; do not independently dispatch now.
+
+Keep the one Monday 07:00 America/Chicago scheduler and reporting active. Public
+aiDraftReservationsEnabled=false; private config.enabled=false and private enable
+variable absent. No new secret/variable names provisioned. Preserve ordinary
+private report storage, prior synthetic component proof 3397004, dated Stripe
+baseline, accepted GEO sample/citation unknowns, deferred two content candidates
+and November 28 QA exclusion. Actual scheduled delivery/eligible GA4 periods
+remain future evidence, not new measurements from these tests. No production,
+Ads, consent, tracking, access, outreach or unrelated root edits.
+
+---
+
 ## Newest checkpoint — disabled AI development, November 29, 2026
 
 Read [AI_GROWTH_WORKER](AI_GROWTH_WORKER.md), [WORKFLOW](WORKFLOW.md) and

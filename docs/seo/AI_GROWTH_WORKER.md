@@ -1,5 +1,16 @@
 # AI growth worker — disabled development, November 29, 2026
 
+**Current review supersedes the initial design below:**
+[AI_WORKER_READINESS_REVIEW](AI_WORKER_READINESS_REVIEW.md) records actual code
+findings and fixes. Public monitor now commits lease+report atomically using its
+existing token; private AI reads public state anonymously. Do NOT create the
+previously proposed MATHNEXA_PUBLIC_DRAFT_TOKEN. No dispatch-token expansion.
+Real remote owner approval/source/cost/attempt guards replace boolean-only review.
+65 public / 36 private tests pass. Live execution and all flags remain disabled;
+account-specific USD 5 controls are blocked on Claude Console sign-in, not verified.
+The initial-design activation checklist below is historical where it conflicts
+with the current readiness review and newest handoff checkpoint.
+
 The owner approved **eventual Claude API workload up to USD 5/month**, while
 requiring fixture/mock development with **live execution disabled**. GitHub
 Actions overage remains **USD 0 Stop usage**. Claude Pro and API funding are

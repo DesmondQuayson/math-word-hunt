@@ -1,4 +1,4 @@
-import { reservedSlots } from './proposal-reservations.mjs';
+import { reservedSlots, capacity, proposalWeek } from './proposal-reservations.mjs';
 const DAY = 86_400_000;
 
 export function publicMarkdown(value) {
@@ -6,11 +6,7 @@ export function publicMarkdown(value) {
 }
 
 export function reportingWeek(date) {
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date);
-  const part = type => parts.find(p => p.type === type).value;
-  const localDay = new Date(`${part('year')}-${part('month')}-${part('day')}T12:00:00Z`);
-  localDay.setUTCDate(localDay.getUTCDate() - (localDay.getUTCDay() + 6) % 7);
-  return localDay.toISOString().slice(0, 10);
+  return proposalWeek(date);
 }
 
 export function buildReport(audit, { previous = null, now = new Date(), mode = 'live', sourceCommit = null, runUrl = null, manualProposals = [], proposalReservations = null } = {}) {
@@ -52,12 +48,10 @@ export function buildReport(audit, { previous = null, now = new Date(), mode = '
     return { ...p, currentObservation: currentIds.has(p.findingId) ? 'observed' : checkAvailable(p) ? 'not-observed' : 'unavailable' };
   });
   const cycle = reportingWeek(new Date(observed));
-  const sameCycle = previous?.proposalBudget?.cycle === cycle;
-  const limit = sameCycle ? previous.proposalBudget.limit : previous ? 2 : 3;
   const externalUsed = reservedSlots(proposalReservations, cycle);
-  const priorExternal = sameCycle ? previous.proposalReservations?.used ?? 0 : 0;
-  if (externalUsed < priorExternal) throw new Error('Proposal reservation rollback');
-  const alreadyUsed = (sameCycle ? previous.proposalBudget.used - priorExternal : 0) + externalUsed;
+  const available = previous ? capacity(previous, proposalReservations, cycle) : { limit: 3, used: externalUsed };
+  const limit = available.limit;
+  const alreadyUsed = available.used;
   if (alreadyUsed < 0 || alreadyUsed > limit) throw new Error('Shared proposal reservations exceed capacity');
   const manualAdditions = mode === 'live' ? manualProposals.filter(p => !proposals.some(old => old.id === p.id)) : [];
   if (manualAdditions.some(p => !p.id?.startsWith('proposal:manual:') || !p.findingId?.startsWith('manual:')) || new Set(manualAdditions.map(p => p.id)).size !== manualAdditions.length) throw new Error('Invalid manual proposal registry');

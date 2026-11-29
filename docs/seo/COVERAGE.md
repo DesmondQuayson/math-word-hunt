@@ -1,5 +1,22 @@
 # Original brief coverage — 2026-11-29
 
+## Latest review checkpoint
+
+[Concrete readiness review](AI_WORKER_READINESS_REVIEW.md) supersedes initial AI
+design details below. Actual public/private PR source was inspected and fixed;
+65 public / 36 private tests pass. Google worker/config and existing report job
+match main. Public monitor now commits shared lease+report with its existing
+token; private AI has anonymous public read only, no new public-write credential.
+Remote one-use attempts, append-only budget/lease checks, evidence provenance,
+private source captures and actual owner approval receipts are implemented and
+tested with fixtures. Actual account model access/USD 5 stop, live Claude,
+hosted AI and a real reviewed artifact remain **blocked/unverified**. Console
+sign-in is the next owner-only step; no merge/activation approval yet.
+No schedule, production, data-source setup, accepted GEO sample or cost control
+changed. Earlier synthetic remote proof stays dated component evidence.
+
+## Preserved implementation checkpoint
+
 Latest extension: [AI_GROWTH_WORKER](AI_GROWTH_WORKER.md). Owner approved an
 eventual USD 5/month Claude API workload with **live AI disabled** during mock
 development; GitHub overage remains USD 0 Stop usage. Earlier no-paid-model
