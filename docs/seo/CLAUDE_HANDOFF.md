@@ -126,14 +126,14 @@ proof independently uses OIDC/STS/impersonation. Paid subscriptions remain unava
 [Ads assessment](ADS_CSP_ASSESSMENT.md) separates the inherited denied-storage
 image block, unknown quantitative impact and an **unapplied** one-origin staging
 proposal. Production CSP/consent/GTM remain unchanged. Current follow-up branch
-is `codex/seo-private-cloud-guards` in `.seo-output/pr49-candidate`; root concurrent
+is `codex/seo-cloud-proof-receipts` in `.seo-output/pr49-candidate`; root concurrent
 work is untouched. Check remote branch/PR state before resuming.
 
 | Item | Verified state |
 | --- | --- |
 | Public repository | `DesmondQuayson/math-word-hunt` |
 | API verification [PR #61](https://github.com/DesmondQuayson/math-word-hunt/pull/61) | Merged after normal checks at `5ba23e7899c988821f59bc10ad2ea05e5d800773`; both local read-only grants and cleanup fix documented. Current cloud follow-up is separate |
-| Private cloud follow-up [PR #62](https://github.com/DesmondQuayson/math-word-hunt/pull/62) | Branch `codex/seo-private-cloud-guards`; sanitized proof, coverage and disabled coordinator dispatch. Reconcile normal checks/merge state before resuming; no production application change |
+| Private cloud follow-up [PR #62](https://github.com/DesmondQuayson/math-word-hunt/pull/62) | Merged after both normal checks at `7290b8b12a5c189be0f86e4134890362f8705cee`; sanitized proof, coverage and disabled coordinator dispatch. No production application change |
 | Private manual cloud proof | Run 46223338022, exact source `4cd786fd782c3a094250978e511609f83a15e3c2`; APIs, natural expiry/renewal and private persistence independently verified. Later private main adds tested coordinator-parent checks; coordinated dispatch remains untested/pending credential |
 | Monitoring [PR #48](https://github.com/DesmondQuayson/math-word-hunt/pull/48) | Merged 2026-11-28 07:37 UTC after its Vercel and public checks passed; main merge commit `4d8cbe1ec23ce55ccc561f012a8cf46bdb994ce0` |
 | Full-scope [PR #49](https://github.com/DesmondQuayson/math-word-hunt/pull/49) | Merged to `main` at `765047ff34c623bb1adc69409fabaa74bed6a0b4` after passing Vercel and Preview Comments checks. Its final branch head `4ac4cbb` included current main; the merged tree exactly matched that staging candidate. Only application diff against previous main was public `/homework-pdfs` copy. **Released and live-verified** |
@@ -142,8 +142,8 @@ work is untouched. Check remote branch/PR state before resuming.
 | GA4 discovery [PR #54](https://github.com/DesmondQuayson/math-word-hunt/pull/54) | Documentation-only proposal and access correction merged to `main` at `d78efaf06407a201e3c8fa7436177902dd0accbc` after Vercel and Preview Comments passed. No Analytics or GTM state, production site, API credentials or scheduler changed. Root worktree's unrelated authentication and owner-review edits remain untouched |
 | Reviewed GA4 [PR #56](https://github.com/DesmondQuayson/math-word-hunt/pull/56) | Merged `528d9eb` after owner approval and both normal Vercel checks; manually released as `dpl_9jdJHv9ENyrHs9K3t98TNCj86CDf`. Eight-page Google receipt, consent/exclusions and 22 live groups verified; no GTM publication. Prior production retained for rollback |
 | One recurring SEO workflow | GitHub workflow ID `432326706`, `.github/workflows/mathnexa-seo.yml`, API state `active`, now present on default `main`. Monday **07:00 America/Chicago** using timezone-aware cron (13:00 UTC winter, 12:00 UTC summer). No second SEO scheduler or paid AI execution |
-| Hosted main runs | [Manual run 46122127317](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46122127317) first proved hosted audit and remote publish after PR #48. [Manual run 46155642949](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46155642949) passed from `main` `0ea7d585e4c516a22b8ad090a78dfef77eacdf84` after PR #50 and verified the release-state report |
-| Remote persistence | `seo-reports` latest report commit `20db88bde5b59d2e8337f68398f88e7b4c05d6b7`; [latest.json](https://github.com/DesmondQuayson/math-word-hunt/blob/seo-reports/reports/latest.json) records run 46155642949, `released-verified` for the manual homework proposal, `public-page-responded`, and unchanged proposal budget 3/3. Search and business effects remain unmeasured |
+| Hosted main runs | Runs 46122127317 and 46155642949 established public cloud execution and release-state reporting. Latest [manual run 46227028922](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46227028922) succeeded on main `7290b8b`; public-checks passed and the unconfigured private dispatch job was correctly skipped. This is not a coordinated private or scheduled-event proof |
+| Remote persistence | Latest `seo-reports` commit `d18910ca6655b94cbce943c80fb9e154e86f285e`; remote [latest.json](https://github.com/DesmondQuayson/math-word-hunt/blob/seo-reports/reports/latest.json) was independently decoded and verified to contain run 46227028922 and exact main source `7290b8b12a5c189be0f86e4134890362f8705cee`. Earlier release/budget observations remain historical evidence; no business effect inferred |
 | First scheduled event | **Not yet observed.** Next nominal Monday is 2026-11-30 07:00 CST. A successful manual run establishes hosted execution and remote saving, not scheduled-event delivery |
 
 The GitHub job runs deterministic Node checks while owner devices are off. It

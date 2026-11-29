@@ -111,6 +111,12 @@ dispatch has not yet run. Five private boundary tests pass; public dispatch test
 and all 55 public SEO tests pass. A fresh bounded public audit used 12 requests
 with zero findings. No website/Ads/consent/GTM/access change was made.
 
+Public PR #62 merged after both normal checks at `7290b8b`. Main manual run
+46227028922 then passed public-checks and correctly skipped private dispatch.
+Its public remote report commit `d18910ca6655b94cbce943c80fb9e154e86f285e` was
+independently retrieved and matched that exact run/source. This establishes the
+updated coordinator's public path and disabled gate, not full coordinated delivery.
+
 ## One schedule and exact remaining connection
 
 The existing public workflow remains the only cron: Monday **07:00 America/Chicago**.
