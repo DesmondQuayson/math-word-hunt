@@ -32,7 +32,12 @@ export async function dispatchPrivate({ env = process.env, fetchImpl = fetch } =
   const workflow = (await request(PRIVATE, '/actions/workflows/private-report.yml')).value;
   if (workflow.path !== '.github/workflows/private-report.yml' || workflow.state !== 'active') throw new Error('FIXED_PRIVATE_WORKFLOW_REQUIRED');
   const sent = await request(PRIVATE, '/actions/workflows/private-report.yml/dispatches', { body: { ref: 'main', inputs: { mode: 'scheduled', public_run_id: env.GITHUB_RUN_ID } } });
-  if (sent.status !== 204) throw new Error('PRIVATE_DISPATCH_NOT_ACCEPTED');
+  // REST 2026-03-10 returns 200 with run details; older versions returned 204.
+  // Validate those details but never print private run IDs or URLs publicly.
+  if (sent.status === 200) {
+    const id = sent.value.workflow_run_id;
+    if (!Number.isSafeInteger(id) || id <= 0 || sent.value.run_url !== `https://api.github.com/repos/${PRIVATE}/actions/runs/${id}` || sent.value.html_url !== `https://github.com/${PRIVATE}/actions/runs/${id}`) throw new Error('PRIVATE_DISPATCH_ACK_INVALID');
+  } else if (sent.status !== 204) throw new Error('PRIVATE_DISPATCH_NOT_ACCEPTED');
   return { status: 'PRIVATE_REPORT_REQUEST_ACCEPTED' };
 }
 
