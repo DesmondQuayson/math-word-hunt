@@ -20,6 +20,12 @@ paid usage; the included-usage table covers compute and Actions storage.
 Sources: [budget enforcement](https://docs.github.com/en/billing/how-tos/set-up-budgets),
 [included compute/storage](https://docs.github.com/en/billing/reference/product-usage-included).
 
+Post-proof UI recheck still showed $0 spent / $0 budget and **Usage blocked**;
+the saved edit form again showed amount 0 and Stop usage checked. No setting was
+changed during that recheck. Future jobs may be blocked by the cost guard; do not
+raise it to keep reporting running. Successful included execution does not waive
+the stopping condition.
+
 Only standard Ubuntu runners, five-minute private jobs, pinned checkout/setup-node,
 no npm installation, no artifacts/cache/LFS/Packages/custom images or paid storage
 are used. Reports are capped at 2 MB and stored on the private Git `reports`
