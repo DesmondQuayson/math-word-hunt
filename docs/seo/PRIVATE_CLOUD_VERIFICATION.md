@@ -1,4 +1,9 @@
-# Private cloud reporting — verified manual proof
+# Private cloud reporting — original standalone proof
+
+**November 29 update:** the owner credential step and full coordinated flow are
+now verified and enabled. See [current coordinated execution](COORDINATED_REPORTING.md)
+for actual run/source/report evidence, expiration and renewal. The standalone
+proof below remains dated historical evidence, not the current connection blocker.
 
 November 28, 2026, America/Chicago. This is sanitized connection/execution
 evidence. Measurements, Google identifiers and the retrieved report remain private.
@@ -106,9 +111,9 @@ Local External/Testing OAuth still has its usual seven-day risk; this keyless
 cloud proof does not use those local grants and is independent of that expiry.
 
 Private main `41ff68b8dc80d3d351cac35f9ccd7463bf110f76` subsequently adds tested coordinator-parent validation.
-The auth/report proof remains tied to the exact source above; full coordinated
-dispatch has not yet run. Five private boundary tests pass; public dispatch tests
-and all 55 public SEO tests pass. A fresh bounded public audit used 12 requests
+The original auth/report proof remains tied to that source. At this earlier
+checkpoint full coordinated dispatch had not run. Five private boundary tests
+and all 55 public SEO tests, including dispatch tests, passed. A fresh bounded public audit used 12 requests
 with zero findings. No website/Ads/consent/GTM/access change was made.
 
 Public PR #62 merged after both normal checks at `7290b8b`. Main manual run
@@ -117,7 +122,7 @@ Its public remote report commit `d18910ca6655b94cbce943c80fb9e154e86f285e` was
 independently retrieved and matched that exact run/source. This establishes the
 updated coordinator's public path and disabled gate, not full coordinated delivery.
 
-## One schedule and exact remaining connection
+## One schedule and completed connection
 
 The existing public workflow remains the only cron: Monday **07:00 America/Chicago**.
 Its prepared extra job waits for the successful public audit/persistence, then
@@ -127,23 +132,20 @@ only and validates the real recent successful parent, is idempotent by parent ID
 and records manual versus scheduled provenance. It briefly waits for the dispatching
 parent to finish. A private failure cannot stop the public audit/report persistence.
 
-**This connection is disabled:** no dispatch token or enabled variable exists.
-The ordinary public GITHUB_TOKEN cannot access the private repository. The next
-owner step is a dedicated **fine-grained GitHub token**, only this private
-repository, **Actions read/write + mandatory Metadata read**, no Contents or other
-permissions, proposed 90-day expiry. Store it only in the public coordinator's
-encrypted `MATHNEXA_PRIVATE_DISPATCH_TOKEN` Actions secret. Do not paste it in chat
-or a file/commit. Actions access includes workflow/log management; private logs
+**This connection is now enabled:** owner-created secret placement and metadata
+were verified, including only this private repository, **Actions read/write +
+mandatory Metadata read**, no Contents/user permissions, and actual February 27,
+2027 expiration. The ordinary public GITHUB_TOKEN is not used across repositories.
+Keep the value only in encrypted `MATHNEXA_PRIVATE_DISPATCH_TOKEN`; it was not read
+or displayed by the agent. Actions access includes workflow/log management; private logs
 must continue to contain no analytics or credentials. The dispatcher tests that
 it cannot read the known private README and rejects an overbroad credential.
 Source: [fine-grained token permissions](https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens).
 
-After owner credential creation/storage, verify its lack of contents access,
-enable `MATHNEXA_PRIVATE_REPORTING_ENABLED=true`, run one explicit manual
-coordinator test, then inspect the first actual schedule event separately.
-Token expiry/revocation must stop private reporting safely; renew deliberately,
-or review a dedicated GitHub App in a later decision. No GitHub credential was
-created or silently borrowed from the broad owner CLI grant for recurring use.
+The real negative contents-read check and complete manual coordinated test passed;
+the enabled variable is true. Inspect the first actual schedule event separately.
+Token expiry/revocation must stop private reporting safely. Renew as recorded in
+COORDINATED_REPORTING; no broad owner CLI grant was silently borrowed for recurring use.
 
 November 28 QA remains excluded. GA4's November 27 access probe is diagnostic;
 business comparisons have no complete post-QA history yet. Paid subscriptions

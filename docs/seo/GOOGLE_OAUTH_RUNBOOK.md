@@ -2,7 +2,7 @@
 
 **Verified connection update:** Both GSC and Analytics now have separate encrypted read-only tokens, successful live API reports and independent fresh-process refresh-only verification. Analytics account/property/stream/measurement configuration, Chicago/USD and private file access restrictions were independently checked. GSC was successfully rechecked after Analytics. No further Google OAuth consent is needed. Business GA4 sessions and verified payments remain unavailable; exclude November 28 QA. See [API verification](GOOGLE_API_VERIFICATION.md).
 
-**Later cloud checkpoint:** the separately approved keyless reader now passed hosted APIs, natural token expiry/renewal and private remote saving/retrieval. It uses the existing billing link approved for free APIs, not desktop OAuth or an unbilled-federation workaround. See [cloud verification](PRIVATE_CLOUD_VERIFICATION.md). Local Testing expiry remains separate. Current owner action is the narrow GitHub dispatch credential, not renewed Google consent.
+**November 29 cloud checkpoint:** the full coordinated keyless chain is enabled and passed real APIs, private saving and independent retrieval/log checks. Its owner-saved dispatch secret has verified minimal scopes and February 27, 2027 expiry; see [coordinated reporting](COORDINATED_REPORTING.md). It uses the existing approved billing link for free APIs, not desktop OAuth or an unbilled-federation workaround. Local Testing expiry remains separate. No further Google/GitHub consent is currently needed; live Stripe aggregates remain unavailable.
 
 **Earlier setup/procedure notes below are historical where they describe absent grants, hosting or billing status.**
 

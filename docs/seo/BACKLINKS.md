@@ -7,8 +7,12 @@ outreach. Recheck the editorial channel and eligibility immediately before sendi
 
 ## Inventory and evidence limits
 
-An authenticated GSC Links UI snapshot was read on 2026-11-28, but no export,
-Bing backlink data or referral dataset has been saved. One [public homeschool
+The authorized GSC **More sample links** CSV was exported on 2026-11-29, moved
+from Downloads to restricted private AppData outside Git/OneDrive, reopened and
+hashed. A private inventory classifies article/source pages, feed-duplicate
+candidates and social sources without treating all as editorial endorsements.
+The sample is not exhaustive. No Bing backlink or referral dataset is connected.
+One [public homeschool
 card-game article](https://reallyfungameslp.com/homeschool-card-games-playful-learning-beyond-worksheets/)
 was independently opened and contains a MathNexa homepage link. The site also
 has unrelated commercial cross-links; placement terms and editorial independence
@@ -18,7 +22,8 @@ social link needs separate classification. Search Analytics is not a backlink
 inventory. A limited public search for MathNexa on the three prospective
 editorial domains returned no results; this does **not** establish absence of
 links elsewhere. No exhaustive total, domain-authority score, paid conversion
-or existing partner relationship is invented. Export/referral impact remains open.
+or existing partner relationship is invented. Remaining current-link verification,
+editorial terms and referral/payment impact remain open. No raw export/counts are public.
 
 ## Prospects
 
@@ -28,10 +33,11 @@ or existing partner relationship is invented. Export/referral impact remains ope
 | [We Are Teachers writing form](https://www.weareteachers.com/write-for-weareteachers/) | Practical teacher-facing piece: turn a worksheet answer into an explanation; outline for roughly 500–700 words | Actual form confirmed. Disclose MathNexa affiliation and truthful role. No invented classroom experience or teacher credentials. They pay guest writers; this is not buying placement. Owner must confirm eligibility/bio. |
 | [TeachersFirst contact form](https://teachersfirst.org/contact.cfm) | Grade/subject resource discovery; ask whether the free public fraction example is suitable for independent editorial review | teachersfirst.com redirects to .org. General contact form confirmed, but no guaranteed resource-submission program. Paid library must be disclosed; submit only if editors accept this type of resource. |
 
-Candidate asset: the original public fraction practice proposed for
+Released asset: the original public fraction practice at
 `https://mathnexa.com/homework-pdfs#practice-example`.
-**This new section is not live yet.** Hold drafts until owner-reviewed release
-and live verification, or explicitly offer the unpublished text for review.
+**The section was owner-reviewed, released and live-verified through PR #49.**
+That release is not recipient-specific outreach approval. Recheck the live asset,
+truthful affiliation/bio and editor channel before any future authorized send.
 Do not represent the entire subscription library as free.
 
 ## Draft 1 — TeachThought editorial inquiry
@@ -49,7 +55,7 @@ explain 6/8 − 1/8, addresses subtracting denominators, then offers three pract
 questions with reasoning and a short parent/teacher discussion prompt. The aim
 is a useful self-contained lesson idea, with no claimed learning results.
 
-We have prepared a public example for MathNexa's homework page. I can provide
+We have published a public example on MathNexa's homework page. I can provide
 the full draft for your assessment. I would disclose my affiliation; any resource
 reference would be entirely at your editorial discretion.
 
@@ -78,7 +84,7 @@ Subject: Is an openly accessible fraction example suitable for resource review?
 
 Hello TeachersFirst team,
 
-I work on MathNexa. We have prepared an openly accessible fraction-subtraction
+I work on MathNexa. We have published an openly accessible fraction-subtraction
 example with equal-part reasoning, a misconception prompt and three questions
 with explanations. Would your editors consider this type of resource, and is
 there a preferred review channel?
