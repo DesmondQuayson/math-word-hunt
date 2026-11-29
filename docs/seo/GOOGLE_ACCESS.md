@@ -15,11 +15,13 @@ repeat setup approval. GSC-only authorization remains independent.
 **Current authorization checkpoint:** the owner completed agreements. Search
 Console, Analytics Data and Analytics Admin APIs are verified Enabled in MathNexa
 SEO, without billing. The dedicated desktop reporting client exists; External /
-Testing contains only the approved owner. Save its credential JSON directly in
-the private destination and personally complete the separately prepared GSC and
-GA4 read-only grants. Download JSON did not complete through the tool; do not
-close that original dialog until safely saved. No duplicate client or repeated
-sign-in is needed. No token or actual API report exists yet. See the exact helper,
+Testing contains only the approved owner. The owner's downloaded JSON was matched
+locally to the approved project/client and moved to the requested private path.
+No destination existed; source removal, restricted file ACLs and a DPAPI client
+copy/recovery comparison were verified without displaying credentials. Both
+source tabs remain at Google's unverified-app notice and no token exists yet.
+Personally complete the prepared separate GSC/GA4 read-only grants. No duplicate
+client, download or repeated sign-in is needed. See the exact helper,
 private storage evidence and remaining steps in GOOGLE_OAUTH_RUNBOOK.md.
 
 The private destination has been created under the owner's real local
@@ -28,7 +30,9 @@ and only owner, SYSTEM and local administrators have full control. Recheck ACLs
 before writing credentials; do not confuse this local folder with private cloud
 storage. Windows CurrentUser DPAPI canary encryption/decryption and private
 configuration/status writes now pass with PowerShell 7; real tokens/refresh/API
-results remain pending consent. Use an absolute path at execution; the sandbox's
+results remain pending consent. PRIVATE_CLOUD_PLAN.md records the hosting/cost
+and durable-identity proposal, not an activated private executor. Use an absolute
+path at execution; the sandbox's
 LOCALAPPDATA variable can point at a different, ephemeral directory.
 
 Exclude all November 28 setup/staging/production QA from business reports. The

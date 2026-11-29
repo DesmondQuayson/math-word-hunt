@@ -51,9 +51,13 @@ The owner completed Google agreements. **MathNexa SEO** now shows Search Console
 Analytics Data and Analytics Admin APIs Enabled; no billing was attached and
 ShowMe Math Lab is unchanged. Dedicated desktop client **MathNexa SEO Read-only
 Reports** exists. External/Testing audience contains only the approved owner.
-The credential Download JSON action did not complete through the tool and its
-expected Downloads file was absent; the original dialog is retained for owner
-private saving. Do not create a duplicate client/property or ask for sign-in again.
+The owner downloaded the JSON. A local contents-only match found exactly one
+approved project/client file in Downloads without printing any JSON or secret.
+It was moved to the requested private `google-client.json`; the destination did
+not previously exist. The source is gone, file ACLs are protected for owner,
+SYSTEM/admin, and a separately stored Windows CurrentUser DPAPI client copy
+passed recovery comparison. No existing credentials were overwritten. The saved
+credential dialog was closed. Do not download or create another client/property.
 
 [OAuth runbook](GOOGLE_OAUTH_RUNBOOK.md): official auth library 11.3.4 is pinned
 and installed privately with scripts disabled. The loopback PKCE/state helper
@@ -67,19 +71,24 @@ The baseline helper refuses pre-November-29 GA4 windows rather than treating QA
 or absent history as zeros. November 28 remains excluded. GSC's conservative
 reference periods end November 24 until API freshness is checked.
 
-**Current owner step:** save the client JSON directly in the prepared private
-folder, then personally complete the two narrow source consent screens. After
+**Current owner step:** personally complete the two narrow source consent screens.
+Both remain at Google's unverified-app notice; downloading/importing the client
+did not grant either source. Existing receivers were checked still running. After
 callback, verify actual property access, private saved results and a fresh-client
 refresh-token-only exchange. Check the running local authorization sessions and
 restart only if expired. External Testing can expire refresh tokens after seven
 days. Windows DPAPI/local refresh does not establish private hosted execution;
 durable publishing status, private cloud credentials/output and billing aggregate
 access remain unresolved. No second scheduler or paid service was enabled.
+[Private cloud plan](PRIVATE_CLOUD_PLAN.md) documents the bounded hosting inventory,
+unavailable plan/billing usage (HTTP 404), conservative runner/storage proposal,
+one-scheduler dispatch design and keyless identity alternative. No suitable
+private repository is designated and no private cloud executor is activated.
 
 [Ads assessment](ADS_CSP_ASSESSMENT.md) separates the inherited denied-storage
 image block, unknown quantitative impact and an **unapplied** one-origin staging
 proposal. Production CSP/consent/GTM remain unchanged. Current follow-up branch
-is `codex/seo-private-reporting` in `.seo-output/pr49-candidate`; root concurrent
+is `codex/seo-google-client-import` in `.seo-output/pr49-candidate`; root concurrent
 work is untouched. Check remote branch/PR state before resuming.
 
 | Item | Verified state |
@@ -197,8 +206,8 @@ budget, access policy or second scheduler changed.
    project for reporting is the already approved/created **MathNexa SEO**.
    Keep ShowMe Math Lab and its unrelated TTS service account unchanged.
    Google agreements are complete and all three reporting APIs/client are ready.
-   **Current owner step:** privately save the new client JSON and complete the
-   separately prepared source consent screens, initially only
+   The verified client is now moved and protected privately. **Current owner
+   step:** complete the separately prepared source consent screens, initially only
    `webmasters.readonly` under the GSC-authorized identity. Keep the OAuth
    client/token in a private credential manager and designate private output
    outside Git; no token in chat, public repo, Actions log or report branch.
