@@ -1,5 +1,10 @@
 # Repeatable AI-visibility measurement
 
+**Owner acceptance:** the November 29 baseline is accepted as a dated, limited
+sample. Retain its private evidence and unresolved citations as unknown. Do not
+repeat the twelve questions merely to improve results or replace the baseline.
+Apply the improved capture procedure to the next eligible monthly measurement.
+
 **November 29 ChatGPT sample captured:** after the owner returned from sign-in,
 all twelve exact questions completed once in fresh temporary conversations.
 Web search and Unpersonalized were selected; the UI said memory/plugins/custom
