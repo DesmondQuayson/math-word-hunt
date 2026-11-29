@@ -8,49 +8,63 @@ state; this document does not transfer ownership to another assistant.
 
 ## Current branches and execution
 
-### GA4 staged validation complete; publication approval pending
+### GA4 released and production-verified; reporting consent pending
 
 The owner completed the approved first GA4 setup. Authorized UI verifies
 MathNexa / MathNexa Website / MathNexa Main Website, `https://mathnexa.com`,
 Chicago reporting time and USD. Enhanced measurement is off. IDs stay in the
 private conversation/configuration; no duplicate property was created.
 
-PR #56, branch `codex/seo-google-setup` from main `91e596d`, now has certified
-application candidate `ee0126c2078b65a0bc5c9a1955ad47bdcdf11991`. Its protected
-tracking-enabled preview is READY:
-https://mathnexa-platform-staging-qav68w12p-bright-path-ed-tech.vercel.app/privacy#privacy-ga4
-Deployment `dpl_3mDdBKWF1RHrF6CGzxSVbgQxwoTG`, preview target, no production alias.
-The final candidate's Google request returned 204; MathNexa Website DebugView
-showed its page_view around 19:17 CST on November 28. Opened received parameters
-confirmed the canonical Homework URL without the test query/fragment. The
-privacy disclosure renders and Privacy itself has no GA4 frame.
+The owner approved merge/publication. PR #56 merged with both required checks
+passing and no bypass at `528d9ebc794e8d76404df20bd6f4812543169e20`, November 28
+19:32 CST. Its application tree exactly matches certified staging commit
+`ee0126c2078b65a0bc5c9a1955ad47bdcdf11991`. The existing manual production pipeline
+passed preflight, built a non-aliased candidate, passed seven candidate groups,
+promoted it around 19:39 CST, and passed all **22 current live groups**.
+Live deployment is `dpl_9jdJHv9ENyrHs9K3t98TNCj86CDf`; retain prior production
+`dpl_2HX4ZnQ3N1qksrnr2Kgcqhoq2VGZ` for rollback. Only the approved Production
+GA4 mode and stream settings were added. No GTM publication, migration,
+Ads destination/conversion change, billing change or second scheduler occurred.
 
-[GA4_PUBLICATION_REVIEW](GA4_PUBLICATION_REVIEW.md) records the investigation:
-srcdoc emitted no collector request; HTTPS exposed an unwanted default view;
-sanitized defaults before initialization and an update config fixed it. The
-controlled network checks cover all eight approved paths under persisted
-opt-out, naturally granted US defaults, actual withdrawal, six excluded routes,
-Help-to-Subscription access gating and return to Help. Live GPC/non-US signals
-were not spoofed; existing policy tests cover those branches. No real signup,
-subscription, payment, access-code redemption or conversion was submitted.
+[Production verification](GA4_PRODUCTION_VERIFICATION.md) records actual Google
+204 responses from an anonymous production browser for all eight intended public
+pageviews, canonical URL/title, stripped queries/fragments, and no debug flag.
+Natural US defaults produced G111; the existing Privacy control produced
+persisted G100/pscdl=denied cookieless pings. Six excluded direct routes loaded no
+GA4 library/collector; actual Help → Subscription → Back retained the gate,
+omitted protected events and restored only public Help measurement. Google's
+Realtime Homework row overlaps staged QA; it is not an isolated production
+count. Earlier DebugView remains staged evidence. Physical GPC/non-US sessions
+remain untested. No real signup, code redemption, conversion or payment occurred.
 
-Affected validation: 242 tests, typecheck and targeted lint passed. Earlier
-Ads/consent tests are retained. Existing Ads code/conversion imports are intact.
-No GTM destination, production variable/alias, billing setting or scheduler was
-changed. Production stays disabled until the separate `production-reviewed`
-switch is approved/set and a reviewed deployment is promoted. Staging variables
-cannot activate production; candidate hostnames are excluded in live mode.
-The review document has exact rollout/rollback and measurement limitations.
+The prior 242 affected tests, typecheck/lint and Ads/consent suites were reused;
+no application change followed certification. Ads granted-consent collector
+returned 200 before and after release. An opt-out Ads image ping was blocked by
+the inherited CSP; no permission was broadened. See the production evidence for
+this limit and exact rollback. Exclude November 28 QA from business reports;
+first eligible complete Chicago day is November 29 after processing. No preceding
+GA4 baseline exists; unavailable history is not zero. The original srcdoc/HTTPS
+investigation and protected final-candidate DebugView receipt are retained in
+[the publication review](GA4_PUBLICATION_REVIEW.md).
 
 The dedicated **MathNexa SEO** Cloud project exists, without new billing or paid
-services; ShowMe Math Lab is unchanged. Search Console API terms/activation,
-OAuth client/consent and private credential storage remain unfinished. Do not
+services; ShowMe Math Lab is unchanged. The correct signed-in account/project
+was rechecked. Search Console still shows Enable and its API Terms notice.
+The prepared MathNexa SEO Reports app form is at its unchecked user-data-policy
+agreement (External/Testing, personal account contact); nothing was submitted.
+Owner must accept these agreements personally. OAuth client/consent remain
+unfinished. An empty private local folder outside Git/OneDrive now has protected
+Windows ACLs for owner, SYSTEM and local administrators. No credential or report
+exists there yet. Do not
 repeat GA4 setup or Cloud-project-choice approval. Request only GSC read-only
 scope initially; Analytics read-only separately. Interactive Google receipt is
 not API reporting or unattended execution. Durable private reporting still
 needs approved offline credentials, expiry/refresh checks, ACLs and real hosted
 private persistence within the one scheduler. External OAuth Testing can issue
-seven-day refresh tokens. See GOOGLE_ACCESS.md.
+seven-day refresh tokens. Local ACLs do not establish cloud execution. See
+GOOGLE_ACCESS.md. Current follow-up branch is `codex/seo-ga4-production-evidence`
+in the clean isolated `.seo-output/pr49-candidate` worktree; root concurrent work
+must remain untouched. Check the remote branch/PR before resuming.
 
 | Item | Verified state |
 | --- | --- |
@@ -60,6 +74,7 @@ seven-day refresh tokens. See GOOGLE_ACCESS.md.
 | Google access [PR #52](https://github.com/DesmondQuayson/math-word-hunt/pull/52) | `codex/seo-google-access` merged to `main` at `d26414f9403b6d3089d512b7285d2abef3d885db` after both Vercel checks passed. It documents the verified access gap and main-host 28/28 and 7/7 GSC UI comparisons without publishing counts. It adds private GSC-only discovery/baseline modes; seven targeted tests passed. No live Google API request, production website change or new scheduler |
 | Handoff [PR #53](https://github.com/DesmondQuayson/math-word-hunt/pull/53) | Merged to `main` at `53b3370b8fadeb400d73ad627c61e2ceb09fbda6` |
 | GA4 discovery [PR #54](https://github.com/DesmondQuayson/math-word-hunt/pull/54) | Documentation-only proposal and access correction merged to `main` at `d78efaf06407a201e3c8fa7436177902dd0accbc` after Vercel and Preview Comments passed. No Analytics or GTM state, production site, API credentials or scheduler changed. Root worktree's unrelated authentication and owner-review edits remain untouched |
+| Reviewed GA4 [PR #56](https://github.com/DesmondQuayson/math-word-hunt/pull/56) | Merged `528d9eb` after owner approval and both normal Vercel checks; manually released as `dpl_9jdJHv9ENyrHs9K3t98TNCj86CDf`. Eight-page Google receipt, consent/exclusions and 22 live groups verified; no GTM publication. Prior production retained for rollback |
 | One recurring SEO workflow | GitHub workflow ID `432326706`, `.github/workflows/mathnexa-seo.yml`, API state `active`, now present on default `main`. Monday **07:00 America/Chicago** using timezone-aware cron (13:00 UTC winter, 12:00 UTC summer). No second SEO scheduler or paid AI execution |
 | Hosted main runs | [Manual run 46122127317](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46122127317) first proved hosted audit and remote publish after PR #48. [Manual run 46155642949](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46155642949) passed from `main` `0ea7d585e4c516a22b8ad090a78dfef77eacdf84` after PR #50 and verified the release-state report |
 | Remote persistence | `seo-reports` latest report commit `20db88bde5b59d2e8337f68398f88e7b4c05d6b7`; [latest.json](https://github.com/DesmondQuayson/math-word-hunt/blob/seo-reports/reports/latest.json) records run 46155642949, `released-verified` for the manual homework proposal, `public-page-responded`, and unchanged proposal budget 3/3. Search and business effects remain unmeasured |
@@ -151,7 +166,7 @@ budget, access policy or second scheduler changed.
    28-day windows after recrawl. The release establishes the actual website
    improvement, not a ranking, conversion or AI citation effect.
 2. **Direct Google reporting:** the authorized identity can read the GSC domain
-   property and the new GA4 account/property/stream. Staged GA4 receipt is
+   property and the new GA4 account/property/stream. Production GA4 receipt is
    verified above; a business baseline and read-only API grant are not. The
    existing GTM Ads destination was not modified or connected to GA4. The
    authenticated GSC UI rechecked the exact 28-day Web
@@ -165,8 +180,9 @@ budget, access policy or second scheduler changed.
    GSC-only API authorization is independent of GA4. The accessible Cloud
    project for reporting is the already approved/created **MathNexa SEO**.
    Keep ShowMe Math Lab and its unrelated TTS service account unchanged.
-   **Remaining owner step when the exact Google screen is prepared:** accept
-   required Google terms and complete consent for only
+   **Current owner step, screens now prepared:** personally finish the reporting
+   app's user-data-policy agreement and enable Search Console after reviewing
+   its API Terms. Then prepare the desktop client and complete consent for only
    `webmasters.readonly` under the GSC-authorized identity. Keep the OAuth
    client/token in a private credential manager and designate private output
    outside Git; no token in chat, public repo, Actions log or report branch.

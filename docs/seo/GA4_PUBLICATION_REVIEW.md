@@ -1,7 +1,11 @@
 # GA4 publication review — 2026-11-28 (America/Chicago)
 
-PR #56 remains unmerged. No production variable, alias, GTM destination,
-conversion, billing setting or scheduler has changed.
+**Released after owner approval.** PR #56 merged as `528d9eb` on November 28
+at 19:32 CST. The approved candidate was promoted at approximately 19:39 CST.
+See [production verification](GA4_PRODUCTION_VERIFICATION.md) for the current
+deployment, receipt, exclusions, limitations and retained rollback target.
+No GTM version, Ads destination, conversion, billing setting or scheduler changed.
+The review and staging evidence below are retained as release history.
 
 ## Receipt and investigation evidence
 
@@ -52,8 +56,8 @@ physical testing from every region/browser.
 
 ## Release controls prepared for approval
 
-The release candidate adds a separate `production-reviewed` switch. It remains
-unset in production. Staging variables cannot enable production. A live client
+The release candidate adds a separate `production-reviewed` switch. It was
+unset until the owner-approved release described above. Staging variables cannot enable production. A live client
 and the frame endpoint additionally require `https://mathnexa.com`, so a
 non-aliased production candidate cannot collect. Production omits `debug_mode`
 entirely, rather than sending false. The staged Privacy addition explains the
