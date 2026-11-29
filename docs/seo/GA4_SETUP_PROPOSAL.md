@@ -1,5 +1,21 @@
 # GA4 discovery and proposed first setup — 2026-11-28
 
+**Completed setup checkpoint:** owner created the approved first web stream.
+Authorized UI verifies account/property/stream, main-site URL, Chicago reporting
+time and USD. Enhanced measurement is off. Do not create a duplicate. Draft PR
+#56 and GA4_TRACKING_REVIEW.md contain the prepared staging-only implementation
+and explicit remaining receipt/consent validation. Production publication is
+still unapproved and disabled.
+
+**Owner approval received:** create the proposed standard account/property/stream
+after a final same-account duplicate check; Chicago reporting time and USD are
+approved. The refreshed same-identity UI still showed onboarding. Names,
+timezone and currency are entered; required business details and owner terms
+acceptance are pending. No property/stream has yet been created. The owner also
+approved a dedicated MathNexa SEO Cloud project, which has now been created.
+Tracking publication remains subject to tested staging review. Approval requests
+later in this historical proposal are satisfied for setup only.
+
 ## Discovery result
 
 GA4's existence remains **unverified**, not disproved. Under the currently

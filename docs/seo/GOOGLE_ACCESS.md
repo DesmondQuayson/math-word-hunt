@@ -1,5 +1,16 @@
 # Direct Google access and private baseline
 
+**Latest checkpoint:** owner completed the approved first GA4 setup. Authorized
+UI verifies MathNexa / MathNexa Website / MathNexa Main Website, main-host stream,
+Chicago time and USD. Enhanced measurement is off. IDs stay in private
+conversation/deployment configuration. No historical baseline exists. Draft
+PR #56 has an explicitly enabled protected staging implementation; production
+is disabled. GA4_PUBLICATION_REVIEW.md records actual collector/DebugView
+receipt, consent withdrawal and excluded-route validation, plus the pending
+production approval gate and limitations. No reporting OAuth grant exists yet. The
+earlier discovery notes below are historical; do not create another property or
+repeat setup approval. GSC-only authorization remains independent.
+
 2026-11-27 discovery found no authorized GSC/GA4 environment connection, gcloud
 installation, ADC file, or upstream Google OAuth profile at the documented local
 paths. The available Supermetrics connector returned NOT_AUTHENTICATED for both
@@ -166,6 +177,22 @@ Billing access/storage has not been tested for this SEO workflow; do not duplica
 the unrelated operations monitor or export customer records for SEO.
 
 ## Cloud boundary
+
+The owner approved and the browser created the dedicated **MathNexa SEO**
+project; do not use ShowMe Math Lab. No billing was attached or paid service
+enabled. Search Console API activation and Google Auth Platform client setup
+await owner terms/consent. Request only `webmasters.readonly` initially.
+
+Recurring access needs offline consent, a refresh token stored in a private
+credential manager, verified token refresh after initial access-token expiry,
+revocation/error handling and private hosted output. Google's [OAuth token
+expiration guidance](https://developers.google.com/identity/protocols/oauth2#expiration)
+states that external apps in Testing normally receive seven-day refresh tokens
+for scopes beyond basic identity. Inspect actual publishing status and grant
+duration before claiming durable access. Do not broaden scopes to solve expiry.
+The owner must personally complete consent. Keep client JSON, access/refresh
+tokens and reports outside every Git checkout; verify Windows ACLs and sharing
+before saving. No credentials or private report have been created or stored yet.
 
 This helper is a prepared direct-API path, **not a configured private cloud job**.
 An access token is short lived. Reliable unattended analytics needs owner-approved

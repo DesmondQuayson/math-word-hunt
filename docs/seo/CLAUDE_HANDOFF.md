@@ -8,6 +8,50 @@ state; this document does not transfer ownership to another assistant.
 
 ## Current branches and execution
 
+### GA4 staged validation complete; publication approval pending
+
+The owner completed the approved first GA4 setup. Authorized UI verifies
+MathNexa / MathNexa Website / MathNexa Main Website, `https://mathnexa.com`,
+Chicago reporting time and USD. Enhanced measurement is off. IDs stay in the
+private conversation/configuration; no duplicate property was created.
+
+PR #56, branch `codex/seo-google-setup` from main `91e596d`, now has certified
+application candidate `ee0126c2078b65a0bc5c9a1955ad47bdcdf11991`. Its protected
+tracking-enabled preview is READY:
+https://mathnexa-platform-staging-qav68w12p-bright-path-ed-tech.vercel.app/privacy#privacy-ga4
+Deployment `dpl_3mDdBKWF1RHrF6CGzxSVbgQxwoTG`, preview target, no production alias.
+The final candidate's Google request returned 204; MathNexa Website DebugView
+showed its page_view around 19:17 CST on November 28. Opened received parameters
+confirmed the canonical Homework URL without the test query/fragment. The
+privacy disclosure renders and Privacy itself has no GA4 frame.
+
+[GA4_PUBLICATION_REVIEW](GA4_PUBLICATION_REVIEW.md) records the investigation:
+srcdoc emitted no collector request; HTTPS exposed an unwanted default view;
+sanitized defaults before initialization and an update config fixed it. The
+controlled network checks cover all eight approved paths under persisted
+opt-out, naturally granted US defaults, actual withdrawal, six excluded routes,
+Help-to-Subscription access gating and return to Help. Live GPC/non-US signals
+were not spoofed; existing policy tests cover those branches. No real signup,
+subscription, payment, access-code redemption or conversion was submitted.
+
+Affected validation: 242 tests, typecheck and targeted lint passed. Earlier
+Ads/consent tests are retained. Existing Ads code/conversion imports are intact.
+No GTM destination, production variable/alias, billing setting or scheduler was
+changed. Production stays disabled until the separate `production-reviewed`
+switch is approved/set and a reviewed deployment is promoted. Staging variables
+cannot activate production; candidate hostnames are excluded in live mode.
+The review document has exact rollout/rollback and measurement limitations.
+
+The dedicated **MathNexa SEO** Cloud project exists, without new billing or paid
+services; ShowMe Math Lab is unchanged. Search Console API terms/activation,
+OAuth client/consent and private credential storage remain unfinished. Do not
+repeat GA4 setup or Cloud-project-choice approval. Request only GSC read-only
+scope initially; Analytics read-only separately. Interactive Google receipt is
+not API reporting or unattended execution. Durable private reporting still
+needs approved offline credentials, expiry/refresh checks, ACLs and real hosted
+private persistence within the one scheduler. External OAuth Testing can issue
+seven-day refresh tokens. See GOOGLE_ACCESS.md.
+
 | Item | Verified state |
 | --- | --- |
 | Public repository | `DesmondQuayson/math-word-hunt` |
@@ -106,25 +150,11 @@ budget, access policy or second scheduler changed.
 1. **Observe the released page:** recheck Search Console indexing and complete
    28-day windows after recrawl. The release establishes the actual website
    improvement, not a ranking, conversion or AI citation effect.
-2. **Direct Google access and limited GA4 discovery:** the owner identity named
-   in the private conversation can open GSC's `sc-domain:mathnexa.com`
-   property; its Links and beta generative AI reports were read-only inspected.
-   Analytics still shows “Start measuring” for this identity. Its Google Ads
-   Data Manager has no linked GA4 property, and the GA4 link panel lists no
-   unlinked property it manages. The Ads Data Manager's direct link **does**
-   open the authorized `GTM-53VDQ6ZL` workspace, although Tag Manager's generic
-   account list was empty. That workspace has zero pending changes and exactly
-   one tag (`Google Ads AW-18462869878`, Initialization — All Pages) and one Ads
-   destination. The live page, published container and repository evidence have
-   no `G-...` GA4 ID. This does **not** prove a property is absent under another
-   account. No GA4 account/property/stream, traffic, conversion or owner has
-   been verified. Do not repeat a generic sign-in request. The reviewable
-   [first-setup proposal](GA4_SETUP_PROPOSAL.md) under the current identity
-   specifies `MathNexa` / `MathNexa Website`, main-host public-page coverage,
-   `America/Chicago`, USD and safe tag/consent checks. Account/property/stream
-   creation awaits owner approval and any terms acceptance; GTM/application
-   publication awaits a separate staged review. The authenticated GSC UI
-   rechecked the exact 28-day Web
+2. **Direct Google reporting:** the authorized identity can read the GSC domain
+   property and the new GA4 account/property/stream. Staged GA4 receipt is
+   verified above; a business baseline and read-only API grant are not. The
+   existing GTM Ads destination was not modified or connected to GA4. The
+   authenticated GSC UI rechecked the exact 28-day Web
    comparison 2026-10-28–11-24 against 2026-09-30–10-27, then applied a
    main-host Page regex and checked 2026-11-18–24 against 2026-11-11–17.
    Counts are reported only in the private conversation, not public files.
@@ -133,16 +163,14 @@ budget, access policy or second scheduler changed.
    processing days, but final-data status is not API-verified. GA4 sessions,
    conversion events and payments remain unavailable, not zero.
    GSC-only API authorization is independent of GA4. The accessible Cloud
-   projects are Default Gemini Project and ShowMe Math Lab; the latter's Google
-   Auth overview has no configured consent screen/OAuth client and the Search
-   Console API still shows **Enable**. Its TTS service account is unrelated.
-   **Owner action:** designate an appropriate Cloud project (whether the
-   existing ShowMe Math Lab project is acceptable or a dedicated MathNexa
-   project), accept any required Google terms, and complete consent for only
+   project for reporting is the already approved/created **MathNexa SEO**.
+   Keep ShowMe Math Lab and its unrelated TTS service account unchanged.
+   **Remaining owner step when the exact Google screen is prepared:** accept
+   required Google terms and complete consent for only
    `webmasters.readonly` under the GSC-authorized identity. Keep the OAuth
    client/token in a private credential manager and designate private output
    outside Git; no token in chat, public repo, Actions log or report branch.
-   Add `analytics.readonly` only after a GA4 property exists with Viewer access.
+   Request `analytics.readonly` separately for the now-verified GA4 property.
    [GOOGLE_ACCESS](GOOGLE_ACCESS.md) has direct API commands, including a
    separately tested GSC-only baseline mode that needs no GA4 property. No
    live direct API request, GA4 baseline or verified conversion event yet; no
