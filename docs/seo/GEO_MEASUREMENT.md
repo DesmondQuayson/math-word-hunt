@@ -1,5 +1,15 @@
 # Repeatable AI-visibility measurement
 
+**November 29 actual access check:** geo-01 was submitted exactly once in a fresh
+signed-out Perplexity consumer Search session, with Computer off and no paid model
+selected. The UI returned “Sign up and repeat your request.” This is one
+**unavailable** attempt, eleven untested questions and zero completed answers;
+mention/citation rates remain unavailable. Minimal UI evidence and observation
+records are private; the accounting validator passed. The recording timestamp is
+actual evidence-save time, not a claimed generation timestamp. Locale is en-US;
+US/Missouri geolocation and model version were not verified. No new account,
+terms acceptance, paid execution or additional scheduler was introduced.
+
 Status on 2026-11-27: **not measured**. Twelve fixed prompts exist in
 geo-panel.json. No consumer AI answers have been captured with verified evidence;
 there is no mention/citation percentage, referral baseline or ranking claim.
