@@ -5,6 +5,17 @@ Updated November 26, 2026, against refreshed source commit
 not a verified live product catalog. Recheck production before using any claim
 in public copy.
 
+**November 29 production-availability addendum:** active ShowMe v1.2.28 was
+checked against its certified artifact and live served fingerprints. Authorized
+static reads of all eight deployed grade pages match their certified bytes and
+published release entries; anonymous protection remains 401/noindex. Online Math
+Prep Grades 1–8 is therefore verified deployed availability, not just marketing
+text or development navigation. Private aggregate proof and source hashes are
+remotely saved/retrieved; see the current handoff. This does not verify every
+question, device, customer journey or future grade. Homework/quiz/game coverage
+still comes from each resource's own live catalog. Proposed scope/relationship
+clarifications are deferred in [the next-cycle brief](NEXT_WEEK_IMPLEMENTATION_BRIEF.md).
+
 | Item | Evidence | Current confidence |
 | --- | --- | --- |
 | Main brand/domain | `apps/platform-web/app/sitemap.ts` uses `https://mathnexa.com` | Verified in source; live delivery checked separately |

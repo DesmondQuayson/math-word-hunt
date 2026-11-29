@@ -8,6 +8,55 @@ state; this document does not transfer ownership to another assistant.
 
 ## Current branches and execution
 
+### November 29 latest — accepted baseline and deferred implementation brief
+
+The owner accepted the dated GEO sample. Preserve its original private evidence
+and unknown citation captures; do not rerun the twelve questions to obtain better
+results. PR #69 merged at `c02de17`; its five accounting tests remain valid.
+
+[Next-cycle implementation brief](NEXT_WEEK_IMPLEMENTATION_BRIEF.md) contains
+exact proposed copy for resource-specific grade scope and the MathNexa/ShowMe
+relationship on existing `/about` and `/online-math-prep` pages, with evidence,
+validation and release gates. These are **two deferred candidates for the week
+starting November 30**, not a fourth initial proposal or active registry additions.
+Initial allowance remains 3/3. Reconcile the remote weekly ledger before activating
+either; automatic/manual findings share the same maximum two. No application
+diff, protected staging candidate or production release is claimed by the brief.
+
+Production availability was verified before drafting grade claims: the current
+ShowMe alias matches certified v1.2.28; its complete frozen artifact digest and
+five open fingerprints match. All eight grade pages returned authorized 200 with
+matching certified bytes and published release entries. Anonymous root/grade
+checks remain 401/noindex. An existing encrypted owner review credential was
+reused in memory for static GETs, without displaying/saving it, minting passes,
+opening trials or invoking paid generation. Grades 9–12 development and designed
+future ranges are not live availability. Other resource catalogs retain their
+own grade scope; correct homepage/metadata and MAP-style Grades 3–8 stay intact.
+
+Private `reports` commit `1d9cbe5d5bd64d6879917999aba0b607645cfe2b`, folder
+`private-baselines/2026-11-29/next-week-brief/`, preserves availability proof,
+pending schedule status and two read-only helper sources. All four files were
+independently retrieved in a fresh process, hash-compared and the grade proof
+reopened. No paid content, credential values or private metrics are public.
+Branch: `codex/seo-weekly-implementation-brief`, based on main `c02de17`.
+
+**Exact next resume:** after November 30 07:00 America/Chicago, from the workspace
+root run `node .seo-output/private-cloud-prep/verify-first-scheduled-delivery.mjs`.
+Recover its source from the private evidence if necessary. It reads the actual
+schedule run, both public jobs, immutable public report, matching private child
+and independently retrieved private report. Today it correctly reports pending;
+manual-run rejection was checked, but the future hosted success path is not yet
+observed. Do not use the older manual-run-pinned verifier as scheduled evidence.
+Then reconcile proposal capacity and prepare eligible content/staging work from
+the brief. Keep the single cloud executor and $0 stopping budget unchanged.
+
+GA4 still has no eligible complete post-QA business day on November 29. Earliest
+conservative retrieval is December 2, subject to processing, starting November 29
+and excluding all November 28 QA; full comparison pairs need more history. The
+accepted GEO baseline and dated Stripe capture are not refreshed or attributed
+to payments. Outreach stays unsent. No owner action is needed now; production
+approval comes only after an actual candidate, relevant checks and preview review.
+
 ### November 29 current checkpoint — consumer GEO panel captured privately
 
 The owner completed existing-account ChatGPT sign-in. All twelve fixed questions
