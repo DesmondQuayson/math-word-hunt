@@ -8,7 +8,38 @@ state; this document does not transfer ownership to another assistant.
 
 ## Current branches and execution
 
-### Both Google APIs verified; private cloud setup review pending
+### Private keyless cloud proof passed; coordinator credential pending
+
+Latest owner approval covers the new private repository and keyless reader. A
+repository-scoped $0 Actions product budget was saved/reopened with Stop usage
+checked; unrelated settings were preserved. Private run **46223338022** passed
+real GSC/Admin/Data access, correct property/stream, wrong-audience rejection,
+natural 60-second credential expiry/401 and new minting, without local OAuth.
+Report captured November 28 22:07 CST was saved on the private Git report branch
+and independently retrieved/reopened; local copy permissions are owner/SYSTEM/admin.
+See [private cloud verification](PRIVATE_CLOUD_VERIFICATION.md) for exact source,
+private report commit, limitations, safe rollback and the failed attempts.
+
+**Billing correction:** Google account management lists MathNexa SEO already linked
+to billing. The earlier no-link statement was inaccurate. This work did not
+attach/change billing; the owner explicitly approved the existing link for free
+IAM/reporting APIs only. The proof used that existing link, not an unbilled project.
+ShowMe and paid services remain unchanged.
+
+The reader has GSC Restricted and property-only GA4 Viewer with No Cost/Revenue
+Metrics, no project role or downloadable keys. Federation trusts immutable owner/
+repository IDs, private visibility, main and the exact private workflow. The
+original subject binding did not match the issued subject and was removed;
+the immutable repository-ID attribute binding passed actual impersonation.
+
+**Remaining connection:** prepared public-coordinator dispatch is disabled. It
+needs an owner-created fine-grained GitHub credential scoped only to the private
+repository, Actions read/write and mandatory Metadata read, no Contents. Proposed
+expiry 90 days; store only as the encrypted public Actions dispatch secret, never
+in chat/files. The public GITHUB_TOKEN cannot cross repositories. Once scope and
+negative contents-read checks pass, enable the variable and run a manual coordinated
+proof. Only then check the first real Monday event separately. No second cron was
+added; standalone private manual proof does not establish recurring integration.
 
 The owner completed the approved first GA4 setup. Authorized UI verifies
 MathNexa / MathNexa Website / MathNexa Main Website, `https://mathnexa.com`,
@@ -48,7 +79,7 @@ investigation and protected final-candidate DebugView receipt are retained in
 [the publication review](GA4_PUBLICATION_REVIEW.md).
 
 The owner completed Google agreements. **MathNexa SEO** now shows Search Console,
-Analytics Data and Analytics Admin APIs Enabled; no billing was attached and
+Analytics Data and Analytics Admin APIs Enabled; no new billing was attached by this work and
 ShowMe Math Lab is unchanged. Dedicated desktop client **MathNexa SEO Read-only
 Reports** exists. External/Testing audience contains only the approved owner.
 The owner downloaded the JSON. A local contents-only match found exactly one
@@ -86,23 +117,24 @@ hit a local cleanup error because server.address() was null after close. The
 helper now snapshots its bound host before handling requests. Latest focused
 tests/syntax pass; no production runtime or grant was changed for this fix.
 
-**Current owner decision:** review the private repository and new keyless
-read-only identity proposal in PRIVATE_CLOUD_PLAN.md. Authorized GitHub billing
-UI now confirms existing allowance headroom; existing limits were not changed.
-A repository-specific zero-overage guard still needs actual verification before
-any private run. No private repository/identity/cost was created or enabled.
-External Testing's seven-day risk and local-only DPAPI remain; initial refresh
-does not establish durable hosted access. Paid subscriptions remain unavailable.
+**Current owner step:** create/store the narrowly scoped GitHub dispatch credential
+described above. The private repository, $0 stopping budget and keyless identity
+are now created/verified; no private recurring connection is active yet. Local
+Testing/DPAPI limitations remain for personal OAuth, while the successful hosted
+proof independently uses OIDC/STS/impersonation. Paid subscriptions remain unavailable.
 
 [Ads assessment](ADS_CSP_ASSESSMENT.md) separates the inherited denied-storage
 image block, unknown quantitative impact and an **unapplied** one-origin staging
 proposal. Production CSP/consent/GTM remain unchanged. Current follow-up branch
-is `codex/seo-ga4-api-verified` in `.seo-output/pr49-candidate`; root concurrent
+is `codex/seo-private-cloud-guards` in `.seo-output/pr49-candidate`; root concurrent
 work is untouched. Check remote branch/PR state before resuming.
 
 | Item | Verified state |
 | --- | --- |
 | Public repository | `DesmondQuayson/math-word-hunt` |
+| API verification [PR #61](https://github.com/DesmondQuayson/math-word-hunt/pull/61) | Merged after normal checks at `5ba23e7899c988821f59bc10ad2ea05e5d800773`; both local read-only grants and cleanup fix documented. Current cloud follow-up is separate |
+| Private cloud follow-up [PR #62](https://github.com/DesmondQuayson/math-word-hunt/pull/62) | Branch `codex/seo-private-cloud-guards`; sanitized proof, coverage and disabled coordinator dispatch. Reconcile normal checks/merge state before resuming; no production application change |
+| Private manual cloud proof | Run 46223338022, exact source `4cd786fd782c3a094250978e511609f83a15e3c2`; APIs, natural expiry/renewal and private persistence independently verified. Later private main adds tested coordinator-parent checks; coordinated dispatch remains untested/pending credential |
 | Monitoring [PR #48](https://github.com/DesmondQuayson/math-word-hunt/pull/48) | Merged 2026-11-28 07:37 UTC after its Vercel and public checks passed; main merge commit `4d8cbe1ec23ce55ccc561f012a8cf46bdb994ce0` |
 | Full-scope [PR #49](https://github.com/DesmondQuayson/math-word-hunt/pull/49) | Merged to `main` at `765047ff34c623bb1adc69409fabaa74bed6a0b4` after passing Vercel and Preview Comments checks. Its final branch head `4ac4cbb` included current main; the merged tree exactly matched that staging candidate. Only application diff against previous main was public `/homework-pdfs` copy. **Released and live-verified** |
 | Google access [PR #52](https://github.com/DesmondQuayson/math-word-hunt/pull/52) | `codex/seo-google-access` merged to `main` at `d26414f9403b6d3089d512b7285d2abef3d885db` after both Vercel checks passed. It documents the verified access gap and main-host 28/28 and 7/7 GSC UI comparisons without publishing counts. It adds private GSC-only discovery/baseline modes; seven targeted tests passed. No live Google API request, production website change or new scheduler |
@@ -227,8 +259,9 @@ budget, access policy or second scheduler changed.
    separately tested GSC-only baseline mode that needs no GA4 property. Live
    GSC and Analytics API data are privately saved; no GA4 business baseline or verified conversion yet; no
    Windsor purchase.
-   Durable private cloud analytics needs separately approved credential
-   hosting/storage within the **one** scheduler.
+   The owner approved private hosting/keyless identity and its manual cloud proof
+   now passed. Recurring integration still needs the separate narrow GitHub
+   dispatch credential within the **one** scheduler; see the latest checkpoint.
 3. **Payment baseline:** an authorized billing owner identifies a private
    aggregate source/storage for genuine new payments, renewals, refunds, access
    codes and test-account exclusions. No billing values or customer data may

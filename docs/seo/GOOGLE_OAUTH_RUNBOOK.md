@@ -2,7 +2,9 @@
 
 **Verified connection update:** Both GSC and Analytics now have separate encrypted read-only tokens, successful live API reports and independent fresh-process refresh-only verification. Analytics account/property/stream/measurement configuration, Chicago/USD and private file access restrictions were independently checked. GSC was successfully rechecked after Analytics. No further Google OAuth consent is needed. Business GA4 sessions and verified payments remain unavailable; exclude November 28 QA. See [API verification](GOOGLE_API_VERIFICATION.md).
 
-**Earlier setup/procedure notes below are history where they describe absent grants. Current owner decision is the private host and new durable identity, not renewed Google consent.**
+**Later cloud checkpoint:** the separately approved keyless reader now passed hosted APIs, natural token expiry/renewal and private remote saving/retrieval. It uses the existing billing link approved for free APIs, not desktop OAuth or an unbilled-federation workaround. See [cloud verification](PRIVATE_CLOUD_VERIFICATION.md). Local Testing expiry remains separate. Current owner action is the narrow GitHub dispatch credential, not renewed Google consent.
+
+**Earlier setup/procedure notes below are historical where they describe absent grants, hosting or billing status.**
 
 Checkpoint November 28, 2026. The owner completed Google agreements. The approved
 MathNexa SEO project now shows Search Console, Analytics Data and Analytics Admin
