@@ -129,9 +129,17 @@ async function main() {
   await save(root, `${kind}-authorization-request.json`, { url, expiresAt: new Date(Date.now() + 30 * 60_000).toISOString(), source: kind });
   console.log(`OWNER_${kind.toUpperCase()}_CONSENT_REQUIRED http://127.0.0.1:${server.address().port}/start`);
   let used = false;
+  let finished = false;
+  let completionOk = false;
+  let completionTimeout;
   const timeout = setTimeout(() => { server.close(); console.error('AUTHORIZATION_WINDOW_EXPIRED'); process.exitCode = 1; }, 30 * 60_000);
   server.on('request', async (req, res) => {
     res.setHeader('Cache-Control', 'no-store'); res.setHeader('Referrer-Policy', 'no-referrer');
+    if (req.method === 'GET' && req.headers.host === `127.0.0.1:${server.address().port}` && req.url === '/complete' && finished) {
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      res.end(completionOk ? 'Read-only authorization and private verification completed. Return control to Codex.' : 'Private verification incomplete. Return control to Codex; do not paste credentials.');
+      clearTimeout(completionTimeout); server.close(); return;
+    }
     if (req.method === 'GET' && req.headers.host === `127.0.0.1:${server.address().port}` && req.url === '/start' && !used) { res.writeHead(302, { Location: url }); res.end(); return; }
     if (req.method !== 'GET' || req.headers.host !== `127.0.0.1:${server.address().port}` || used || !validCallback(req.url, state)) { res.writeHead(400);res.end('Invalid authorization callback.');return; }
     used = true; clearTimeout(timeout);
@@ -145,12 +153,16 @@ async function main() {
       validateGrant(kind, info.scopes);
       await save(root, `${kind}-tokens.dpapi`, dpapi('Protect', JSON.stringify(result.tokens)));
       await verifyAndReport(root, kind, OAuth2Client);
-      res.end('Read-only authorization and private verification completed. Return control to Codex.');
+      completionOk = true;
     } catch (error) {
-      res.writeHead(500); res.end('Private verification incomplete. Return control to Codex; do not paste credentials.');
       await save(root, `${kind}-connection-error.json`, { observedAt: new Date().toISOString(), errorCode: /^[A-Z_0-9]+$/.test(error.message ?? '') ? error.message : 'PRIVATE_AUTHORIZATION_OR_VERIFICATION_FAILED' });
       console.error('PRIVATE_AUTHORIZATION_OR_VERIFICATION_FAILED'); process.exitCode = 1;
-    } finally { server.close(); }
+    } finally {
+      finished = true;
+      // Keep one-time OAuth codes out of the completed tab's address/title.
+      res.writeHead(303, { Location: '/complete' }); res.end();
+      completionTimeout = setTimeout(() => server.close(), 30_000);
+    }
   });
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main().catch(error => { console.error(/^[A-Z_0-9]+$/.test(error.message ?? '') ? error.message : 'PRIVATE_GOOGLE_SETUP_FAILED'); process.exitCode = 1; });
