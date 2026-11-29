@@ -89,3 +89,16 @@ No second content proposal is queued until the initial cap and owner review
 are reconciled. Recheck indexing and comparable complete reporting windows
 after recrawl. Rollback only this page's added sections if a concrete problem
 appears.
+
+## November 29 follow-up — preserve the released proposal
+
+The shared November 23 Chicago-cycle ledger remains 3/3; closing the access
+investigations does not refund slots. No fourth initial website proposal or new
+staging candidate is prepared. A fresh private GSC source/page/query analysis
+now ends at the verified November 27 complete cutoff; that is before this
+resource's release and cannot measure its effect. The existing public game page
+already explains free-account access, modes, rules and skill ranges, so do not
+duplicate those facts as a supposed new improvement. Use the private analysis
+when the next weekly cycle opens November 30 (maximum two combined proposals),
+then prepare a justified exact diff, protected staging checks and manual
+production review. The prior released example checks above remain valid.

@@ -1,5 +1,18 @@
 # Repeatable AI-visibility measurement
 
+**November 29 ChatGPT continuation:** the owner selected their existing ChatGPT
+consumer account. The prepared browser currently shows its sign-in dialog.
+No question was submitted; all twelve ChatGPT questions are untested. This is
+an access dependency, not twelve unavailable answers or a visibility result.
+Exact owner step: sign into that existing account and return control. Do not
+assume the SEO Google identity is their ChatGPT identity or create a new account.
+After return, check the visible model/search controls and fresh-chat/temporary
+options without inspecting unrelated history. Record actual personalization
+limits, not an assumed neutral session. Use exact panel prompts without extra
+MathNexa context, preserve citations separately from mentions, save minimal
+private evidence, and stop/report any real usage limit. No paid API/mode fallback.
+This provider sample will remain separate from the prior checks below.
+
 **November 29 actual access check:** geo-01 was submitted exactly once in a fresh
 signed-out Perplexity consumer Search session, with Computer off and no paid model
 selected. The UI returned “Sign up and repeat your request.” This is one

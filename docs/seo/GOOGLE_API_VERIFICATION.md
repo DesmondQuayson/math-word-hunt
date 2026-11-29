@@ -1,5 +1,19 @@
 # Google API verification — November 28, 2026
 
+**November 29 finalized-data update:** fresh read-only domain/main-host queries
+using `all` and `final`, grouped by date, verify November 27 as the newest complete
+date and November 28 as incomplete (America/Los_Angeles). Google's actual REST
+response uses `metadata.firstIncompleteDate`; the earlier diagnostic checked
+only the reference prose's `first_incomplete_date`. Both spellings are now
+accepted in the private diagnostic and checked against the latest final-date row.
+The existing cloud worker and its conservative processing policy are unchanged.
+Current/prior comparisons now end November 27: October 31–November 27 vs October
+3–30, and November 21–27 vs November 14–20. Exact-page query review, readable
+private analysis and fresh-process remote retrieval passed. No new numeric UI
+parity check is claimed for these fresh windows. Historical parity below remains
+valid. No complete processed post-QA GA4 day is eligible on November 29; earliest
+conservative retrieval remains December 2, subject to processing.
+
 **November 29 historical UI cross-check:** exact Web/main-host current/prior
 28-day references (October 28–November 24 vs September 30–October 27) and seven-day
 references (November 18–24 vs November 11–17) were rechecked in the authorized UI.
@@ -36,8 +50,8 @@ and confirmed paid subscriptions. Conservative final-data comparisons are:
 | 7 days | November 18–24 | November 11–17 |
 
 Queries use Web and a main-host page filter; dates are Pacific. Latest complete
-GSC date and numeric parity with the earlier matching UI windows are not newly
-verified. Query suppression/filter aggregation caveats remain. No measurements,
+GSC cutoff was subsequently verified in the update above; historical UI parity
+is also verified as stated above. Query suppression/filter aggregation caveats remain. No measurements,
 queries, browser identifiers, customer records or report contents are public.
 
 ## Analytics: verified and independently refreshed

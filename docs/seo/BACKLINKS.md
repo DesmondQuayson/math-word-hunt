@@ -1,9 +1,19 @@
 # Earned-link research and unsent drafts
 
-Researched 2026-11-27. Three prospects, below the maximum of ten. No messages
+Researched 2026-11-27; official channels rechecked 2026-11-29. Three prospects, below the maximum of ten. No messages
 sent, forms submitted, links bought, accounts created or rankings promised.
 All are **Drafted / awaiting recipient-specific owner approval**, not approved
 outreach. Recheck the editorial channel and eligibility immediately before sending.
+
+November 29 primary-source recheck: TeachThought still invites an outline/resource
+with a name and bio through its listed email link; the retrieved address remains
+obfuscated, so the final email destination is not verified. We Are Teachers still
+offers its writing form and recommends roughly 500–700 words; this is an editorial
+pitch, not paid placement. TeachersFirst's contact form remains available, and its
+[resource guidance](https://teachersfirst.org/about/tips-for-using.cfm) describes
+subject/grade discovery and practical classroom-use reviews. Its general contact
+form is not proof that an unsolicited commercial-resource submission is eligible.
+These checks verify channels/fit, not editorial acceptance or backlinks.
 
 ## Inventory and evidence limits
 
@@ -65,7 +75,8 @@ explain 6/8 − 1/8, addresses subtracting denominators, then offers three pract
 questions with reasoning and a short parent/teacher discussion prompt. The aim
 is a useful self-contained lesson idea, with no claimed learning results.
 
-We have published a public example on MathNexa's homework page. I can provide
+Your submission page welcomes outlines and resources. Our public example is at
+https://mathnexa.com/homework-pdfs#practice-example. I can provide
 the full draft for your assessment. I would disclose my affiliation; any resource
 reference would be entirely at your editorial discretion.
 
@@ -83,7 +94,8 @@ three follow-up questions with explanations. It could be developed into a
 
 This is a proposed teaching resource, not a report of classroom results. My
 MathNexa affiliation would be explicit, and the article could stand on its own
-without a promotional link. Please let me know whether this approach and my
+without a promotional link. This practical outline follows your writing page's
+suggested length; it does not claim first-hand classroom experience. Please let me know whether this approach and my
 background meet your contributor requirements.
 
 [Owner's truthful job title and verified bio; do not fill with inferred credentials]
@@ -100,10 +112,13 @@ with explanations. Would your editors consider this type of resource, and is
 there a preferred review channel?
 
 The example itself can be read without signing in after its reviewed release.
+Its URL is https://mathnexa.com/homework-pdfs#practice-example. Your resource
+guidance emphasizes subject/grade discovery and practical classroom uses; the
+example can support a brief discussion of equal parts and checking by addition.
 MathNexa's larger homework PDF library requires subscription or authorized school
 access; I want that distinction to be clear. We are seeking an independent
-assessment, not a guaranteed listing or link. I can share the draft first if
-that is more appropriate.
+assessment, not a guaranteed listing or link. Please advise whether this fits your
+review criteria before any formal resource submission.
 
 [Owner's verified name]
 
