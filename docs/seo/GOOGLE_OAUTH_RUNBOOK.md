@@ -1,8 +1,8 @@
 # Private read-only Google reporting
 
-**Verified connection update:** GSC exact read-only grant, encrypted token, live domain-property API reports and private saving passed, then a second independent refresh-token-only process passed. The latest report was reopened and a readable private baseline saved. Analytics has no token or callback result: its old tab was absent and its receiver expired. Only Analytics has been renewed for owner approval. See [API verification](GOOGLE_API_VERIFICATION.md). No new GSC consent or credential download is needed.
+**Verified connection update:** Both GSC and Analytics now have separate encrypted read-only tokens, successful live API reports and independent fresh-process refresh-only verification. Analytics account/property/stream/measurement configuration, Chicago/USD and private file access restrictions were independently checked. GSC was successfully rechecked after Analytics. No further Google OAuth consent is needed. Business GA4 sessions and verified payments remain unavailable; exclude November 28 QA. See [API verification](GOOGLE_API_VERIFICATION.md).
 
-**Earlier setup/procedure notes below are historical where they say both grants are absent. Current owner action is Analytics only.**
+**Earlier setup/procedure notes below are history where they describe absent grants. Current owner decision is the private host and new durable identity, not renewed Google consent.**
 
 Checkpoint November 28, 2026. The owner completed Google agreements. The approved
 MathNexa SEO project now shows Search Console, Analytics Data and Analytics Admin
