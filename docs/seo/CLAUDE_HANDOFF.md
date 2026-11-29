@@ -8,7 +8,58 @@ state; this document does not transfer ownership to another assistant.
 
 ## Current branches and execution
 
-### November 29 continuation — finalized GSC, ChatGPT sign-in prepared
+### November 29 current checkpoint — consumer GEO panel captured privately
+
+The owner completed existing-account ChatGPT sign-in. All twelve fixed questions
+were submitted once in separate fresh temporary conversations, with **Web search**
+and **Unpersonalized** selected. No promotional context was added. Completion
+captures span 17:37–18:10 UTC. UI language was en-US and visible power Medium;
+underlying model/version and location were unknown. The UI said memory/plugins/
+custom instructions would be ignored; this does not prove backend/geographic
+neutrality. No account, purchase, paid API, quota workaround or AI executor added.
+
+Private `reports` commit `8df49917be03811f000af868cab526151ed6bb92`, under
+`private-baselines/2026-11-29/chatgpt-geo/`, contains normalized actual answers,
+exact prompts, dates/settings, visible URLs, observations, a readable baseline,
+integrity proof and bounded public-source review. All ten report/tool files were
+independently retrieved in a fresh process, JSON reopened and hashes compared.
+Every saved answer also matches its original visible-browser-text fingerprint.
+Readable remote copy: restricted AppData
+`MathNexa/seo-private/GEO_CHATGPT_BASELINE_REMOTE_COPY_2026-11-29.md`.
+Actual findings/metrics remain private; no transcripts, conversation URLs or
+private measurements enter public Git, logs or job summaries.
+
+Citation coverage is **partial**, independently from answer completion. Early
+popovers were not captured before leaving temporary chats. Two bounded reopen/
+back checks returned empty temporary chats; no question was repeated. Later
+popovers were inspected, but some Open controls expose only titles/domains.
+Do not invent full paths from favicon origins. Normalized text omits widget
+states/table icons/math layout; generated claims are not independently verified
+facts. HTML-only reads checked cited public sources without production tracking.
+
+`geo-measure.mjs` now accepts explicit `citationAssessmentAvailable: false` for
+a completed answer with unresolved citation evidence. Mention accounting remains
+available, full-group citation rates stay null, and assessed-subset denominators
+are explicit. Five targeted tests and the actual private-panel accounting pass,
+without printing private measurements. This is reporting logic, not a website
+proposal or scheduler change. Capture cards/URLs before leaving future chats.
+
+Branch `codex/seo-chatgpt-panel` started from main `5159202` (PR #68); only the
+GEO helper/tests and sanitized docs change. No application, production pipeline,
+Ads, consent, gate, credential, cost setting or workflow change. Initial website
+proposal capacity remains 3/3 until November 30's Chicago cycle, then maximum two
+combined. Use private GSC/GEO evidence for the next permitted candidate, with
+protected staging and owner production review. Backlink drafts remain unsent.
+
+**Owner action now: none for this bounded panel or the payment baseline.**
+The same Monday 07:00 America/Chicago public cron and dispatch-only private
+worker remain enabled/unchanged; no new Actions run or scheduler. First actual
+November 30 delivery must be checked after its schedule event. First conservative
+post-QA GA4 eligibility remains December 2, subject to processing, excluding
+November 28. Stripe stays a dated capture, not an automatically refreshed source.
+No referral/payment attribution or universal AI visibility claim is established.
+
+### Earlier November 29 checkpoint — finalized GSC and prepared sign-in
 
 Working branch: `codex/seo-geo-opportunities`, isolated from unrelated dirty
 owner-review work; started from main `c5e73a5` after documentation PR #67.
@@ -44,15 +95,9 @@ staging evidence, and retain required owner production review. The released
 homework example's prior staging/live checks remain valid; these GSC windows
 precede its release and cannot establish its effect.
 
-The owner selected their existing **ChatGPT consumer account** for the fixed
-12-question panel. The prepared ChatGPT tab shows **Log in or sign up**; no
-account was created and no panel question was sent. All twelve ChatGPT questions
-are untested, model/search/personalization unknown. Keep this distinct from the
-earlier Perplexity failure and Copilot availability check. Exact next owner step:
-sign into their existing ChatGPT account in the prepared browser, then return
-control. Do not infer which identity they use or create a replacement account.
-After return, use supported consumer controls, exact prompts, fresh chats and
-minimal private evidence; no paid mode, API fallback or usage-limit bypass.
+At this earlier checkpoint ChatGPT sign-in was prepared with no question sent.
+The owner subsequently signed in and the panel was captured as recorded above;
+do not repeat sign-in. Earlier Perplexity/Copilot checks remain separate evidence.
 
 Three official backlink channels were rechecked and the individual drafts
 updated against their guidance and the released public asset. No outreach was
@@ -467,9 +512,9 @@ budget, access policy or second scheduler changed.
 4. **AI visibility:** GSC's beta generative AI report showed nonzero impressions
    for an authenticated 28-day UI range. Those are **not** AI answer mentions,
    citations or referrals. [GEO_MEASUREMENT](GEO_MEASUREMENT.md) and the fixed
-   panel can account for real consumer-surface answers; zero such answers have
-   been observed and mention/citation rates remain unavailable. No paid
-   provider fallback is configured.
+   panel now has actual ChatGPT consumer answers, with private results and
+   partial citation coverage described above. Earlier Perplexity/Copilot access
+   checks remain separate; no paid provider fallback is configured.
 5. **Backlinks:** GSC sample CSV/private hashed inventory is now saved outside
    Git/OneDrive with restricted permissions. Article/source, feed-duplicate
    candidates and social URLs are classified; this is not exhaustive or proof of

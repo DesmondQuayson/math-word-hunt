@@ -169,6 +169,13 @@ and untested questions separate, and report sampled numerator/denominator only.
 Model API answers, consumer search answers, web search, referrals, and payments
 are different evidence. No automatic paid provider fallback.
 
+Capture each completed answer, citation cards and accessible full URLs before
+leaving a temporary conversation; reopening may lose the rendered evidence.
+Mark incomplete citation assessment even when the answer/mention is readable.
+The GEO accountant keeps full-group citation rates null when unresolved captures
+exist, with an assessed subset labeled separately. Never infer a full destination
+path from a source-card favicon or rerun questions to fill evidence gaps.
+
 For backlinks, distinguish external editorial links, internal brand links,
 unlinked mentions, AI citations, referrals, and payments. Search Analytics API is
 not a backlink inventory. Use verified exports/pages with coverage limitations;
