@@ -63,3 +63,18 @@ test('GSC-only discovery does not call Analytics', async () => {
   assert.deepEqual(calls, ['https://www.googleapis.com/webmasters/v3/sites']);
   assert.equal(result.sources[0].data.siteEntry[0].siteUrl, 'sc-domain:mathnexa.com');
 });
+
+test('GA4 comparison excludes QA and unavailable pre-instrumentation history', async () => {
+  const calls = [];
+  const result = await collect({ mode: 'baseline', site: 'sc-domain:mathnexa.com', property: '123', endDate: '2026-12-05', days: 7 }, async (url, body) => {
+    calls.push({ url, body });
+    if (url.includes('dataStreams')) return { dataStreams: [{ webStreamData: { defaultUri: 'https://mathnexa.com' } }] };
+    if (url.endsWith('/properties/123')) return { timeZone: 'America/Chicago' };
+    return { rows: [] };
+  });
+  const ga4 = calls.filter(c => c.url.includes(':runReport'));
+  assert.equal(ga4.length, 1);
+  assert.deepEqual(ga4[0].body.dateRanges, [{ startDate: '2026-11-29', endDate: '2026-12-05' }]);
+  assert.equal(result.sources.previous.ga4.status, 'unavailable');
+  assert.equal(result.sources.previous.ga4.reason, 'WINDOW_PRECEDES_FIRST_POST_QA_TRACKING_DAY');
+});

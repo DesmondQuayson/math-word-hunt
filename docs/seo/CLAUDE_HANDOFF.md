@@ -47,24 +47,40 @@ GA4 baseline exists; unavailable history is not zero. The original srcdoc/HTTPS
 investigation and protected final-candidate DebugView receipt are retained in
 [the publication review](GA4_PUBLICATION_REVIEW.md).
 
-The dedicated **MathNexa SEO** Cloud project exists, without new billing or paid
-services; ShowMe Math Lab is unchanged. The correct signed-in account/project
-was rechecked. Search Console still shows Enable and its API Terms notice.
-The prepared MathNexa SEO Reports app form is at its unchecked user-data-policy
-agreement (External/Testing, personal account contact); nothing was submitted.
-Owner must accept these agreements personally. OAuth client/consent remain
-unfinished. An empty private local folder outside Git/OneDrive now has protected
-Windows ACLs for owner, SYSTEM and local administrators. No credential or report
-exists there yet. Do not
-repeat GA4 setup or Cloud-project-choice approval. Request only GSC read-only
-scope initially; Analytics read-only separately. Interactive Google receipt is
-not API reporting or unattended execution. Durable private reporting still
-needs approved offline credentials, expiry/refresh checks, ACLs and real hosted
-private persistence within the one scheduler. External OAuth Testing can issue
-seven-day refresh tokens. Local ACLs do not establish cloud execution. See
-GOOGLE_ACCESS.md. Current follow-up branch is `codex/seo-ga4-production-evidence`
-in the clean isolated `.seo-output/pr49-candidate` worktree; root concurrent work
-must remain untouched. Check the remote branch/PR before resuming.
+The owner completed Google agreements. **MathNexa SEO** now shows Search Console,
+Analytics Data and Analytics Admin APIs Enabled; no billing was attached and
+ShowMe Math Lab is unchanged. Dedicated desktop client **MathNexa SEO Read-only
+Reports** exists. External/Testing audience contains only the approved owner.
+The credential Download JSON action did not complete through the tool and its
+expected Downloads file was absent; the original dialog is retained for owner
+private saving. Do not create a duplicate client/property or ask for sign-in again.
+
+[OAuth runbook](GOOGLE_OAUTH_RUNBOOK.md): official auth library 11.3.4 is pinned
+and installed privately with scripts disabled. The loopback PKCE/state helper
+requests GSC read-only and Analytics read-only in separate grants and refuses
+broader scopes. Eleven focused and all 52 public SEO tests passed. Both source
+tabs reached Google's new-app unverified notice and were left for owner control.
+A real private ACL/DPAPI canary and
+private status/baseline-preparation writes passed using PowerShell 7; no access
+or refresh token, actual API result or measured business baseline exists yet.
+The baseline helper refuses pre-November-29 GA4 windows rather than treating QA
+or absent history as zeros. November 28 remains excluded. GSC's conservative
+reference periods end November 24 until API freshness is checked.
+
+**Current owner step:** save the client JSON directly in the prepared private
+folder, then personally complete the two narrow source consent screens. After
+callback, verify actual property access, private saved results and a fresh-client
+refresh-token-only exchange. Check the running local authorization sessions and
+restart only if expired. External Testing can expire refresh tokens after seven
+days. Windows DPAPI/local refresh does not establish private hosted execution;
+durable publishing status, private cloud credentials/output and billing aggregate
+access remain unresolved. No second scheduler or paid service was enabled.
+
+[Ads assessment](ADS_CSP_ASSESSMENT.md) separates the inherited denied-storage
+image block, unknown quantitative impact and an **unapplied** one-origin staging
+proposal. Production CSP/consent/GTM remain unchanged. Current follow-up branch
+is `codex/seo-private-reporting` in `.seo-output/pr49-candidate`; root concurrent
+work is untouched. Check remote branch/PR state before resuming.
 
 | Item | Verified state |
 | --- | --- |
@@ -180,9 +196,9 @@ budget, access policy or second scheduler changed.
    GSC-only API authorization is independent of GA4. The accessible Cloud
    project for reporting is the already approved/created **MathNexa SEO**.
    Keep ShowMe Math Lab and its unrelated TTS service account unchanged.
-   **Current owner step, screens now prepared:** personally finish the reporting
-   app's user-data-policy agreement and enable Search Console after reviewing
-   its API Terms. Then prepare the desktop client and complete consent for only
+   Google agreements are complete and all three reporting APIs/client are ready.
+   **Current owner step:** privately save the new client JSON and complete the
+   separately prepared source consent screens, initially only
    `webmasters.readonly` under the GSC-authorized identity. Keep the OAuth
    client/token in a private credential manager and designate private output
    outside Git; no token in chat, public repo, Actions log or report branch.

@@ -111,6 +111,11 @@ export async function collect({ mode, site, property, endDate, days = 28 }, read
       source[`gsc_${label}`] = { ...data, mayBeTruncated: (data.rows?.length ?? 0) >= 25000 };
     }
     if (mode === 'baseline') {
+      // This property's reviewed tracking began on Nov 28; that entire date is QA.
+      // A pre-instrumentation comparison is unavailable, never a zero baseline.
+      if (dates.startDate < '2026-11-29') {
+        source.ga4 = { status: 'unavailable', reason: 'WINDOW_PRECEDES_FIRST_POST_QA_TRACKING_DAY', firstEligibleChicagoDate: '2026-11-29' };
+      } else {
       source.ga4 = await read(`https://analyticsdata.googleapis.com/v1beta/properties/${property}:runReport`, {
         dateRanges: [dates], dimensions: [{ name: 'date' }, { name: 'landingPage' }],
         metrics: [{ name: 'sessions' }, { name: 'engagedSessions' }, { name: 'totalUsers' }], limit: '10000',
@@ -121,6 +126,7 @@ export async function collect({ mode, site, property, endDate, days = 28 }, read
         returnPropertyQuota: true,
       });
       source.ga4.mayBeTruncated = (source.ga4.rowCount ?? 0) > 10000;
+      }
     }
     output.sources[name] = source;
   }

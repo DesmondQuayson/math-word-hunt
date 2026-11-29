@@ -12,18 +12,23 @@ OAuth grant exists yet. The
 earlier discovery notes below are historical; do not create another property or
 repeat setup approval. GSC-only authorization remains independent.
 
-**Exact current owner step:** the authorized MathNexa SEO project's Search
-Console API page still shows Enable and its Google APIs Terms notice. The
-MathNexa SEO Reports branding form is prepared at Finish with the Google API
-services user-data-policy agreement unchecked. The owner personally accepts the
-agreements/finishes setup; no repeated sign-in is needed. No OAuth client, token,
-API discovery or private report exists yet. Do not use ShowMe Math Lab.
+**Current authorization checkpoint:** the owner completed agreements. Search
+Console, Analytics Data and Analytics Admin APIs are verified Enabled in MathNexa
+SEO, without billing. The dedicated desktop reporting client exists; External /
+Testing contains only the approved owner. Save its credential JSON directly in
+the private destination and personally complete the separately prepared GSC and
+GA4 read-only grants. Download JSON did not complete through the tool; do not
+close that original dialog until safely saved. No duplicate client or repeated
+sign-in is needed. No token or actual API report exists yet. See the exact helper,
+private storage evidence and remaining steps in GOOGLE_OAUTH_RUNBOOK.md.
 
-An empty private destination has been created under the owner's real local
+The private destination has been created under the owner's real local
 AppData `MathNexa/seo-private`, outside Git and OneDrive. Inheritance is disabled
 and only owner, SYSTEM and local administrators have full control. Recheck ACLs
 before writing credentials; do not confuse this local folder with private cloud
-storage or a credential vault. Use an absolute path at execution; the sandbox's
+storage. Windows CurrentUser DPAPI canary encryption/decryption and private
+configuration/status writes now pass with PowerShell 7; real tokens/refresh/API
+results remain pending consent. Use an absolute path at execution; the sandbox's
 LOCALAPPDATA variable can point at a different, ephemeral directory.
 
 Exclude all November 28 setup/staging/production QA from business reports. The
