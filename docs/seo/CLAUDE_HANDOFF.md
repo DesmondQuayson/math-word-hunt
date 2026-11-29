@@ -8,7 +8,59 @@ state; this document does not transfer ownership to another assistant.
 
 ## Current branches and execution
 
+### Owner dashboard reconciliation complete; no repeat sign-in
+
+The owner returned Stripe control. Account identity matched the private API
+baseline and the dashboard explicitly confirmed live mode. Its complete successful
+payment-object set and amounts matched the positive paid InvoicePayment ledger.
+Refund-state views and bounded charge-failure/invoice-failure/failed-refund event
+windows were read without issuing operations. Failure/recovery linkage and
+duplicate-sequence rules were verified without publishing outcomes or figures.
+Charge and invoice types are not summed; production owner/admin/test exclusions applied.
+The declared seven-/28-day windows remain Chicago dates ending November 27,
+separate from the earlier subscription snapshot. Unsupported lifetime attempts,
+fees/bank settlement, unknown nonreserved QA, anonymous code-user counts and SEO
+attribution are not invented. [Private baseline boundaries](PRIVATE_BILLING_SOURCE.md).
+
+The reconciled aggregate JSON/Markdown was saved at private `reports` commit
+`a8f0d6865970f69ed069b3824213e6c243a89392` and independently retrieved/reopened in
+a fresh process with matching hashes. Final reports contain no customer/card
+details, credentials, raw events or record-level linkage hashes. Original partial
+history remains intact. API restrictions, billing, production and cloud execution
+are unchanged; this is one-off private billing evidence, not a new scheduled worker.
+
+The final combined private evidence checkpoint is `reports` commit
+`dc9e4e866448a961c4dbc3adbd5c499858a2556a`: reconciled payment reports plus historical
+GSC UI/API parity, cached-index action review, GEO access, anonymous social-link
+and bounded public HTML link evidence. Every report was independently retrieved in a fresh process
+and hash-compared; billing JSON was reopened from its independently retrieved copy.
+
+Additional independent work: exact historical Web/main-host GSC seven-/28-day
+UI comparisons matched saved API clicks/impressions and displayed CTR/position
+rounding; all figures remain private. This does not establish the newest complete
+cutoff. Eight existing cached-index results were reviewed into a private action
+table, without new inspection/indexing requests. An anonymous social-link check
+did not verify the href and is not evidence of absence. Copilot's consumer landing
+requires sign-in; no question was submitted, so it adds no panel attempt or answer.
+Perplexity remains one actual unavailable prompt and zero completed observations.
+
+**Owner action now: none for the completed bounded payment baseline.** No new
+Stripe/Google/GitHub credentials or consent are needed. GA4 still has no complete
+processed post-QA day on November 29; earliest conservative eligibility is December
+2, subject to processing. First actual Monday schedule remains unobserved. The
+existing Ads CSP one-origin draft remains unapplied and requires separate protected
+staging evidence and production review; these read-only findings require no new
+production change. No proposal-budget reset, paid AI, outreach or second scheduler.
+
+A bounded raw-HTML review fetched exactly the eight approved public pages. Known
+in-scope internal destinations and server-rendered anchor targets passed; other
+linked paths, assets/external URLs, query-specific behavior and real-user
+performance remain separate. No JavaScript/tracking ran or protected route was
+probed. Existing released AEO/content and gate evidence remains valid.
+
 ### Payment baseline continuation — partial authoritative capture
+
+The following is the earlier capture, superseded by the reconciliation above.
 
 The owner authorized live Stripe aggregate reads. Existing encrypted restricted
 live-key access was found and reused; no new credential was needed for
@@ -44,11 +96,8 @@ evidence saved. GEO geo-01 was actually attempted on signed-out Perplexity Searc
 it returned “Sign up and repeat your request.” One unavailable, eleven untested,
 zero completed; validator passed. No account, paid model or outreach was created.
 
-**Current exact owner action:** sign in to the prepared existing Stripe Payments
-dashboard and return control. Confirm the matching live account using the private
-baseline, then continue read-only refund/failure verification. No new key or Google/
-GitHub consent is needed. Older all-payment-access-missing notes below are dated
-history, superseded by this partial verified capture.
+The earlier owner sign-in request is completed. Keep its source limitations as
+history; use the reconciled checkpoint above for current payment/reporting status.
 
 ### Coordinated private reporting enabled; first scheduled event pending
 
@@ -192,21 +241,21 @@ hit a local cleanup error because server.address() was null after close. The
 helper now snapshots its bound host before handling requests. Latest focused
 tests/syntax pass; no production runtime or grant was changed for this fix.
 
-**Current owner input:** sign in to the prepared Stripe Payments dashboard for
-the remaining refund/failure coverage; no further Google/GitHub consent is needed. Private
+**Current owner input:** none for the verified bounded baseline; Stripe sign-in
+and declared refund/failure windows are complete. No new Google/GitHub consent. Private
 dispatch is enabled and manually verified. Local Testing/DPAPI limits remain only
 for personal OAuth; cloud execution independently uses OIDC/STS/impersonation.
 
 [Ads assessment](ADS_CSP_ASSESSMENT.md) separates the inherited denied-storage
 image block, unknown quantitative impact and an **unapplied** one-origin staging
 proposal. Production CSP/consent/GTM remain unchanged. Current follow-up branch
-is `codex/seo-payment-baseline` in `.seo-output/pr49-candidate`; root concurrent
+is `codex/seo-payment-reconciled` in `.seo-output/pr49-candidate`; root concurrent
 work is untouched. Check remote branch/PR state before resuming.
 
 | Item | Verified state |
 | --- | --- |
 | Public repository | `DesmondQuayson/math-word-hunt` |
-| Payment continuation [PR #66](https://github.com/DesmondQuayson/math-word-hunt/pull/66) | `codex/seo-payment-baseline` records the private partial baseline, actual denied reads, category tests, persistence and owner dashboard step. Documentation only; check live PR status before resuming |
+| Payment continuation [PR #66](https://github.com/DesmondQuayson/math-word-hunt/pull/66) | Merged after both normal checks at `04bb200acd0dc44ec552a4b4818cea24a24dfa93`; records the earlier partial capture. Current dashboard reconciliation follow-up is separate |
 | Coordinated checkpoint [PR #65](https://github.com/DesmondQuayson/math-word-hunt/pull/65) | Merged after both normal checks at `fc174320ff6a9a128048c6d62b3f478d0857666e`; records coordinated proof, private measurement gaps, coverage and renewal. Current payment follow-up is separate |
 | Current coordinated reporting | Public 46249715391 → private 46249768500, both successful. Public source `49925a3`, private source `fa668766`; enabled variable true, private no cron. See COORDINATED_REPORTING for independent retrieval, log/permission checks and renewal |
 | API verification [PR #61](https://github.com/DesmondQuayson/math-word-hunt/pull/61) | Merged after normal checks at `5ba23e7899c988821f59bc10ad2ea05e5d800773`; both local read-only grants and cleanup fix documented. Current cloud follow-up is separate |
@@ -312,7 +361,8 @@ budget, access policy or second scheduler changed.
 2. **Direct Google reporting:** the authorized identity can read the GSC domain
    property and the new GA4 account/property/stream. Production GA4 receipt is
    verified above; both read-only API grants now work, while a GA4 business
-   baseline and verified payments remain unavailable. The
+   baseline remains unavailable; the separate private payment baseline is now
+   dashboard-reconciled above. The
    existing GTM Ads destination was not modified or connected to GA4. The
    authenticated GSC UI rechecked the exact 28-day Web
    comparison 2026-10-28–11-24 against 2026-09-30–10-27, then applied a
@@ -320,9 +370,10 @@ budget, access policy or second scheduler changed.
    Counts are reported only in the private conversation, not public files.
    Google's UI warns filtered totals may be partial; do not subtract filtered
    figures from domain-wide totals. The latest date avoids the newest
-   processing days. Final-data API references are now saved; latest cutoff and
-   numeric UI parity have not been rechecked. GA4 business sessions,
-   conversion events and payments remain unavailable, not zero.
+   processing days. Final-data references and historical UI/API parity are now
+   verified; latest complete cutoff remains unverified. GA4 business sessions
+   and marketing attribution remain unavailable, not zero. Payment evidence is
+   independently sourced rather than inferred from visits or conversions.
    GSC-only API authorization is independent of GA4. The accessible Cloud
    project for reporting is the already approved/created **MathNexa SEO**.
    Keep ShowMe Math Lab and its unrelated TTS service account unchanged.
@@ -341,12 +392,12 @@ budget, access policy or second scheduler changed.
    now passed, including the complete coordinated chain. Its narrow GitHub
    credential is saved and enabled within the **one** scheduler. Actual first
    scheduled delivery remains pending; see the latest checkpoint.
-3. **Payment baseline:** authorized direct live subscription/invoice/InvoicePayment
-   reads now support a private partial aggregate baseline; production mappings and
-   exclusions verified. Charges/refunds/PaymentIntent details are denied. Owner
-   signs in to the prepared Stripe Payments dashboard and returns control for
-   those remaining gaps. See PRIVATE_BILLING_SOURCE for counting/source boundaries.
-   No billing values, customer rows or Stripe credential enter the public workflow.
+3. **Payment baseline:** authorized direct reads plus the completed owner dashboard
+   review now support the verified declared cohort and dated windows. The original
+   key restrictions remain; outcome/recovery/refund evidence was read through the
+   signed-in dashboard, with no new credential or operation. No repeat owner step.
+   PRIVATE_BILLING_SOURCE records unsupported lifetime/settlement/QA/access-code
+   limits. No private figures, customer rows or credential enter the public workflow.
 4. **AI visibility:** GSC's beta generative AI report showed nonzero impressions
    for an authenticated 28-day UI range. Those are **not** AI answer mentions,
    citations or referrals. [GEO_MEASUREMENT](GEO_MEASUREMENT.md) and the fixed
