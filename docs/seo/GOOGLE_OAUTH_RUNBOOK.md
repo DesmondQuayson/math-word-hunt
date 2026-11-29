@@ -6,7 +6,10 @@ APIs **Enabled**. No billing attachment or ShowMe project change was made.
 The dedicated desktop client **MathNexa SEO Read-only Reports** was created.
 Audience remains External / Testing and only the approved owner is a test user.
 No property read permission or refresh grant is established merely by creating
-this client. No token or actual API report exists at this checkpoint.
+this client or downloading its JSON. The unique matching Downloads file has now
+been moved to private `google-client.json`, file permissions restricted and an
+encrypted client copy recovery-verified. No prior destination existed or valid
+credential was overwritten. No token or actual API report exists yet.
 
 ## Private runtime and preparation verified
 
@@ -34,16 +37,21 @@ retains its fixed-endpoint, no-redirect, no-public-CI and outside-Git boundaries
 
 ## Owner-only step and callback behavior
 
-Google's new-client dialog has the credential JSON. The tool's Download JSON click
-did not produce a completed download event, and the narrowly checked expected
-Downloads filename was absent. Do not close that dialog before securely saving
-its credentials. Owner saves it directly as **google-client.json** in the prepared
-private root, never in Git or chat. No duplicate client/property is needed.
+**Completed:** the owner downloaded the client JSON; local parsing found exactly
+one matching project/client without printing file contents. The verified file
+was moved from Downloads to **google-client.json** in the prepared private root.
+The source was removed, destination ACLs restricted, and `google-client.dpapi`
+created and recovery-compared without overwriting existing credentials. The
+original credential dialog was then closed. No duplicate client/property or
+further download is needed. The original JSON remains only in the requested
+private folder; OAuth now reads the encrypted copy. Cleanup of the original can
+follow successful encrypted recovery/grants; never delete unrelated credentials.
 
 Then use the prepared source-specific consent tabs under the approved account.
 Both reached Google's **hasn't verified this app** notice for the new personal
 Testing app. No warning was bypassed and no consent was accepted by the agent;
-owner control is required. These are reporting grants, not a tracking
+owner control is required. Both were rechecked still waiting after the credential
+move; neither access nor refresh tokens exists. These are reporting grants, not a tracking
 publication or an Ads permission. The helper imports the client into a Windows
 CurrentUser DPAPI envelope and stores each source's tokens separately as DPAPI
 files. The original private JSON needs secure cleanup after encrypted recovery
