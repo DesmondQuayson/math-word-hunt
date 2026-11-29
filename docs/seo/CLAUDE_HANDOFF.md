@@ -163,6 +163,7 @@ work is untouched. Check remote branch/PR state before resuming.
 | Item | Verified state |
 | --- | --- |
 | Public repository | `DesmondQuayson/math-word-hunt` |
+| Current documentation checkpoint [PR #65](https://github.com/DesmondQuayson/math-word-hunt/pull/65) | `codex/seo-reporting-active` records the coordinated proof, private measurement gaps, coverage and renewal. Documentation only; check the live PR state before resuming |
 | Current coordinated reporting | Public 46249715391 → private 46249768500, both successful. Public source `49925a3`, private source `fa668766`; enabled variable true, private no cron. See COORDINATED_REPORTING for independent retrieval, log/permission checks and renewal |
 | API verification [PR #61](https://github.com/DesmondQuayson/math-word-hunt/pull/61) | Merged after normal checks at `5ba23e7899c988821f59bc10ad2ea05e5d800773`; both local read-only grants and cleanup fix documented. Current cloud follow-up is separate |
 | Private cloud follow-up [PR #62](https://github.com/DesmondQuayson/math-word-hunt/pull/62) | Merged after both normal checks at `7290b8b12a5c189be0f86e4134890362f8705cee`; sanitized proof, coverage and disabled coordinator dispatch. No production application change |
