@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "kind": "mathnexa-public-seo",
   "publicDataOnly": true,
-  "generatedAt": "2026-11-28T14:38:01.534Z",
+  "generatedAt": "2026-11-29T04:57:57.401Z",
   "mode": "live",
-  "sourceCommit": "0ea7d585e4c516a22b8ad090a78dfef77eacdf84",
-  "runUrl": "https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46155642949",
+  "sourceCommit": "7290b8b12a5c189be0f86e4134890362f8705cee",
+  "runUrl": "https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46227028922",
   "timezone": "America/Chicago",
   "status": "Verified",
   "audit": {
     "schemaVersion": 1,
-    "observedAt": "2026-11-28T14:37:57.626Z",
+    "observedAt": "2026-11-29T04:57:52.619Z",
     "requestsUsed": 12,
     "requestLimit": 30,
     "complete": true,
@@ -272,13 +272,13 @@
     "findings": []
   },
   "freshness": {
-    "observedAt": "2026-11-28T14:37:57.626Z",
-    "ageHours": 0.0010855555555555555,
+    "observedAt": "2026-11-29T04:57:52.619Z",
+    "ageHours": 0.0013283333333333333,
     "live": true
   },
   "comparison": {
-    "previousObservedAt": "2026-11-28T07:38:39.217Z",
-    "daysBetweenObservations": 0.29118528935185184,
+    "previousObservedAt": "2026-11-28T14:37:57.626Z",
+    "daysBetweenObservations": 0.5971642708333333,
     "comparableWeeklySnapshot": false,
     "newFindingIds": [],
     "note": "Point-in-time public checks only. This is not a seven-day traffic or revenue comparison."
@@ -308,7 +308,7 @@
       "firstSeenAt": "2026-11-27T10:13:50.205Z",
       "lastSeenAt": "2026-11-27T10:15:40.093Z",
       "status": "expected-access-control",
-      "checkedAt": "2026-11-28T14:37:57.626Z",
+      "checkedAt": "2026-11-29T04:57:52.619Z",
       "resolutionEvidence": "docs/showme-access-gate.md"
     },
     {
@@ -319,7 +319,7 @@
       "firstSeenAt": "2026-11-27T10:13:50.205Z",
       "lastSeenAt": "2026-11-27T10:15:40.093Z",
       "status": "expected-access-control",
-      "checkedAt": "2026-11-28T14:37:57.626Z",
+      "checkedAt": "2026-11-29T04:57:52.619Z",
       "resolutionEvidence": "docs/showme-access-gate.md"
     }
   ],
