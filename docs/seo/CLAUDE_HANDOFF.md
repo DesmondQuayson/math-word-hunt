@@ -206,6 +206,7 @@ work is untouched. Check remote branch/PR state before resuming.
 | Item | Verified state |
 | --- | --- |
 | Public repository | `DesmondQuayson/math-word-hunt` |
+| Payment continuation [PR #66](https://github.com/DesmondQuayson/math-word-hunt/pull/66) | `codex/seo-payment-baseline` records the private partial baseline, actual denied reads, category tests, persistence and owner dashboard step. Documentation only; check live PR status before resuming |
 | Coordinated checkpoint [PR #65](https://github.com/DesmondQuayson/math-word-hunt/pull/65) | Merged after both normal checks at `fc174320ff6a9a128048c6d62b3f478d0857666e`; records coordinated proof, private measurement gaps, coverage and renewal. Current payment follow-up is separate |
 | Current coordinated reporting | Public 46249715391 → private 46249768500, both successful. Public source `49925a3`, private source `fa668766`; enabled variable true, private no cron. See COORDINATED_REPORTING for independent retrieval, log/permission checks and renewal |
 | API verification [PR #61](https://github.com/DesmondQuayson/math-word-hunt/pull/61) | Merged after normal checks at `5ba23e7899c988821f59bc10ad2ea05e5d800773`; both local read-only grants and cleanup fix documented. Current cloud follow-up is separate |
