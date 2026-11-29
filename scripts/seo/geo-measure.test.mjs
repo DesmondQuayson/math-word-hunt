@@ -22,3 +22,26 @@ test('rejects duplicate sampling, prompt drift, missing evidence and private cit
     assert.throws(() => summarize(panel, [{ ...observation, ...patch }], now));
   }
 });
+
+test('a completed answer with an unresolved popover retains mentions and an unknown citation rate', () => {
+  const p = { version: 1, questions: [...panel.questions, { id: 'q3', question: 'Another example?', branded: false }] };
+  const unresolved = { ...observation, questionId: 'q3', exactQuestion: 'Another example?', linkedCitation: null, sourceRelevanceVerified: false, citationAssessmentAvailable: false };
+  const group = summarize(p, [observation, unresolved], now).groups[0];
+  assert.equal(group.completed, 2);
+  assert.equal(group.mentions, 2);
+  assert.equal(group.mentionRate, 1);
+  assert.equal(group.citationAssessed, 1);
+  assert.equal(group.citationUnresolved, 1);
+  assert.equal(group.linkedCitations, 1);
+  assert.equal(group.citationRate, null);
+  assert.equal(group.verifiedCitationRate, null);
+  assert.equal(group.assessedCitationRate, 1);
+  const inspected = summarize(p, [observation, { ...unresolved, citationAssessmentAvailable: true }], now).groups[0];
+  assert.equal(inspected.citationRate, 0.5);
+});
+
+test('unresolved citation coding cannot hide a positive citation or accept a nonboolean flag', () => {
+  assert.throws(() => summarize(panel, [{ ...observation, citationAssessmentAvailable: false }], now), /Unresolved/);
+  assert.throws(() => summarize(panel, [{ ...observation, linkedCitation: null, citationAssessmentAvailable: false }], now), /Unresolved/);
+  assert.throws(() => summarize(panel, [{ ...observation, citationAssessmentAvailable: 'false' }], now), /boolean/);
+});

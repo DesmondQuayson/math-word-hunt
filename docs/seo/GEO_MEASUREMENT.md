@@ -1,17 +1,25 @@
 # Repeatable AI-visibility measurement
 
-**November 29 ChatGPT continuation:** the owner selected their existing ChatGPT
-consumer account. The prepared browser currently shows its sign-in dialog.
-No question was submitted; all twelve ChatGPT questions are untested. This is
-an access dependency, not twelve unavailable answers or a visibility result.
-Exact owner step: sign into that existing account and return control. Do not
-assume the SEO Google identity is their ChatGPT identity or create a new account.
-After return, check the visible model/search controls and fresh-chat/temporary
-options without inspecting unrelated history. Record actual personalization
-limits, not an assumed neutral session. Use exact panel prompts without extra
-MathNexa context, preserve citations separately from mentions, save minimal
-private evidence, and stop/report any real usage limit. No paid API/mode fallback.
-This provider sample will remain separate from the prior checks below.
+**November 29 ChatGPT sample captured:** after the owner returned from sign-in,
+all twelve exact questions completed once in fresh temporary conversations.
+Web search and Unpersonalized were selected; the UI said memory/plugins/custom
+instructions would be ignored. Visible power was Medium; underlying model/version
+and location unknown. UI language was en-US. Actual answers, settings/dates, URLs,
+private analysis and original-text fingerprints are saved privately. Independent
+remote retrieval verified every file and all twelve answer hashes. See the current
+handoff for the private commit. No repeat owner sign-in remains.
+
+Answer completion and citation coverage differ. Early popovers were not captured
+before navigation; bounded reopen/back checks returned empty temporary chats,
+without question resubmission. Later source cards were inspected. Where Open
+buttons expose only titles/domains, full paths remain unavailable and must not
+be inferred. Preserve actual body anchors separately. Full-group citation rates
+remain unavailable when negative/no-link coding is unresolved; mention accounting
+and an explicitly labeled assessed subset may remain available. UI controls do
+not prove universal neutrality. Raw answers, conversation URLs, metrics and
+findings stay private. Widget/table/math layout is not fully preserved by
+normalized text; generated claims are not assumed correct. No paid API, purchase,
+usage-limit workaround or new scheduler.
 
 **November 29 actual access check:** geo-01 was submitted exactly once in a fresh
 signed-out Perplexity consumer Search session, with Computer off and no paid model
@@ -29,7 +37,7 @@ was submitted, so this is only a surface-availability check: it adds no attempte
 or completed prompt to the panel. Private evidence preserves the actual timestamp,
 redirect and visible state. No account, sign-in/terms flow or paid mode was enabled.
 
-Status on 2026-11-27: **not measured**. Twelve fixed prompts exist in
+Earlier status on 2026-11-27, superseded by the ChatGPT sample above: **not measured**. Twelve fixed prompts exist in
 geo-panel.json. No consumer AI answers have been captured with verified evidence;
 there is no mention/citation percentage, referral baseline or ranking claim.
 Ordinary web prospect searches and the assistant's own drafted text are not AI
@@ -81,6 +89,15 @@ Record citations to other brands for qualitative comparison without claiming a
 complete competitor ranking. Ask a second reviewer to resolve ambiguous coding
 when available; until then state that coding has a single reviewer.
 
+For new completed records set `citationAssessmentAvailable` explicitly. Use false
+for unresolved evidence, with no claimed linked URL or verified relevance. The
+validator preserves mention accounting but returns null full-group citation rates,
+counts `citationUnresolved`, and labels the assessed subset with `citationAssessed`
+and `assessedCitationRate`. Omitted fields retain compatibility with older fully
+coded records. Do not substitute a subset rate for the full group. Capture every
+source popover and accessible URL before leaving a temporary chat; do not rerun
+prompts just to recover sources.
+
 Use the source-backed page proposal in AEO_CONTENT_REVIEW.md as a content-quality
 hypothesis. After release, compare the same panel/modes over time; separate
 provider changes, normal answer variability, organic/referral sessions and verified
@@ -90,6 +107,6 @@ payments. Without causal evidence, do not attribute movement solely to our edit.
 
 Public metadata checks and report recovery run on hosted GitHub runners while
 devices are off. This month's answer collection is a manual/authorized-agent
-review task and remains pending surface access. The scheduled script cannot
+review task; the November ChatGPT sample is now captured with the limits above. The scheduled script cannot
 operate the owner's signed-in AI accounts or continue this chat. Paid AI cloud
 execution requires explicit approval and has not been added.
