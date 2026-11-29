@@ -18,12 +18,15 @@ try {
   await lock.writeFile(JSON.stringify({ pid: process.pid, startedAt: new Date().toISOString() }));
   const config = JSON.parse(await readFile(resolve(values.config), 'utf8'));
   const previous = values.previous ? JSON.parse(await readFile(resolve(values.previous), 'utf8')) : null;
+  let proposalReservations = null;
+  try { proposalReservations = JSON.parse(await readFile(join(output, 'proposal-reservations.json'), 'utf8')); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
   if (values.offline && !values.snapshot) throw new Error('--offline requires --snapshot with a saved public audit JSON');
   const audit = values.offline ? JSON.parse(await readFile(resolve(values.snapshot), 'utf8')) : await auditPublicSites(config);
   const runId = process.env.GITHUB_RUN_ID;
   const runUrl = /^\d+$/.test(runId ?? '') ? `https://github.com/DesmondQuayson/math-word-hunt/actions/runs/${runId}` : null;
   const commit = process.env.GITHUB_SHA;
-  const report = buildReport(audit, { previous, manualProposals: config.manualProposals ?? [], mode: values.offline ? 'offline-replay' : 'live', sourceCommit: /^[a-f\d]{40}$/.test(commit ?? '') ? commit : null, runUrl });
+  const report = buildReport(audit, { previous, proposalReservations, manualProposals: config.manualProposals ?? [], mode: values.offline ? 'offline-replay' : 'live', sourceCommit: /^[a-f\d]{40}$/.test(commit ?? '') ? commit : null, runUrl });
   const markdown = renderReport(report);
   // .lock prevents concurrent writers; publication occurs only after all files exist.
   await writeFile(join(output, 'audit.json'), `${JSON.stringify(audit, null, 2)}\n`);

@@ -1,5 +1,25 @@
 # Original brief coverage — 2026-11-29
 
+Latest extension: [AI_GROWTH_WORKER](AI_GROWTH_WORKER.md). Owner approved an
+eventual USD 5/month Claude API workload with **live AI disabled** during mock
+development; GitHub overage remains USD 0 Stop usage. Earlier no-paid-model
+statements describe earlier checkpoints. No key, payment or live call occurred.
+
+| Added requirement | Status | Evidence | Next action |
+| --- | --- | --- | --- |
+| Optional private AI drafting stage | Partial / disabled | Private draft PR #1 adds optional public-source research, strict suggestions, original copy and unsent editorial outreach; existing Google job unchanged | Review both drafts; keep live execution off |
+| Remote atomic cost/proposal reservations and shared limit | Verified in mocks and synthetic Git proof | Public lease-aware coordinator retains initial 3/3 and weekly two; private CAS records cost plus receipt before provider attempt. Synthetic private commit 339700410a44185345b77126c8bfd89187eb4361 saved draft/ledger, rejected stale CAS and passed fresh-process retrieval | Review contract and live genesis controls before activation; sequential cross-repo failure may consume slots without spending |
+| Bounded Claude adapter and USD 5 allowance | Partial / disabled | One count + one Message attempt, conservative two-month holds, no retries/refunds/recharge/fallback, null checked-in provider settings | Verify exact model/pricing and enforceable dedicated workspace USD 5 cap, secure credential and host controls; counter is not account-wide cap |
+| Draft-to-branch/checks/draft-PR automation | Partial | External review packet, two fixed content paths, pinned base/hash, text-only JSX, isolated worktree, fixed checks and DRAFT PR path; command effects mocked | Actual human review and eligible shared capacity precede app diff; build/staging/production approval remain pending |
+| Injection/privacy/protected-target defenses | Verified in bounded tests | Reject public workflow, arbitrary output/commands/paths, protected URLs, redirects, stale/changed sources, unsupported math/grade/commercial claims, overlap, corrupt budget, concurrency and repeat attempts | Human fact/source/originality checks remain necessary; never forward private reports |
+| Durable Claude continuation | Verified | Isolated public/private branches, draft PRs, runbook and handoff record ownership and activation/rollback gates | Claude confirms Codex stopped and reconciles refs; restored quota does not transfer ownership |
+
+62 public tests and 24 private tests pass; private count includes six existing
+Google tests. Remote proof uses synthetic source/fact/date fixtures and mocked
+model: **not** hosted AI, live Claude, new GEO measurement or staging evidence.
+No production content, schedule, Ads/tracking/consent/gates, accepted GEO sample,
+dated payment snapshot or completed setup changed.
+
 Reference: MathNexa_Codex_Start_Claude_Continue_SEO_AEO_GEO_Prompt.txt, sections
 1–19; the owner's later priorities preserve its scope. The clarification that
 devices may be off/disconnected requires hosted execution. The original document

@@ -1,3 +1,4 @@
+import { reservedSlots } from './proposal-reservations.mjs';
 const DAY = 86_400_000;
 
 export function publicMarkdown(value) {
@@ -12,7 +13,7 @@ export function reportingWeek(date) {
   return localDay.toISOString().slice(0, 10);
 }
 
-export function buildReport(audit, { previous = null, now = new Date(), mode = 'live', sourceCommit = null, runUrl = null, manualProposals = [] } = {}) {
+export function buildReport(audit, { previous = null, now = new Date(), mode = 'live', sourceCommit = null, runUrl = null, manualProposals = [], proposalReservations = null } = {}) {
   if (audit.schemaVersion !== 1 || !Array.isArray(audit.findings) || !Array.isArray(audit.sites)) throw new Error('Unsupported audit schema');
   if (previous && (previous.schemaVersion !== 1 || previous.kind !== 'mathnexa-public-seo')) throw new Error('Unsupported previous report');
   const observed = Date.parse(audit.observedAt);
@@ -53,7 +54,11 @@ export function buildReport(audit, { previous = null, now = new Date(), mode = '
   const cycle = reportingWeek(new Date(observed));
   const sameCycle = previous?.proposalBudget?.cycle === cycle;
   const limit = sameCycle ? previous.proposalBudget.limit : previous ? 2 : 3;
-  const alreadyUsed = sameCycle ? previous.proposalBudget.used : 0;
+  const externalUsed = reservedSlots(proposalReservations, cycle);
+  const priorExternal = sameCycle ? previous.proposalReservations?.used ?? 0 : 0;
+  if (externalUsed < priorExternal) throw new Error('Proposal reservation rollback');
+  const alreadyUsed = (sameCycle ? previous.proposalBudget.used - priorExternal : 0) + externalUsed;
+  if (alreadyUsed < 0 || alreadyUsed > limit) throw new Error('Shared proposal reservations exceed capacity');
   const manualAdditions = mode === 'live' ? manualProposals.filter(p => !proposals.some(old => old.id === p.id)) : [];
   if (manualAdditions.some(p => !p.id?.startsWith('proposal:manual:') || !p.findingId?.startsWith('manual:')) || new Set(manualAdditions.map(p => p.id)).size !== manualAdditions.length) throw new Error('Invalid manual proposal registry');
   if (manualAdditions.length > Math.max(0, limit - alreadyUsed)) throw new Error('Manual proposals exceed the shared proposal budget');
@@ -93,6 +98,7 @@ export function buildReport(audit, { previous = null, now = new Date(), mode = '
       aiExecutor: 'Not configured; this job executes deterministic checks, not a Codex or Claude session'
     },
     proposalBudget: { cycle, limit, used: alreadyUsed + manualAdditions.length + additions.length },
+    proposalReservations: { used: externalUsed, note: 'Held AI draft slots share this cap; drafts and costs are private. Held slots are not refunded on uncertain failure.' },
     ledger, proposals: [...proposals, ...manualAdditions, ...additions], newProposalIds: [...manualAdditions, ...additions].map(p => p.id)
   };
 }

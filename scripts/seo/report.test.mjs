@@ -1,11 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildReport, renderReport, reportingWeek } from './report.mjs';
+import { reserveSlots } from './proposal-reservations.mjs';
 
 const audit = (date = '2026-11-23T13:00:00.000Z', count = 4) => ({
   schemaVersion: 1, observedAt: date, requestsUsed: 3, requestLimit: 30, complete: true,
   sites: [{ origin: 'https://mathnexa.com', robots: { url: 'https://mathnexa.com/robots.txt', status: 200 }, sitemap: { url: 'https://mathnexa.com/sitemap.xml', status: 200 }, pages: [{ url: 'https://mathnexa.com/', status: 200, title: 'Public', canonical: 'https://mathnexa.com/', h1Count: 1 }] }],
   findings: Array.from({ length: count }, (_, i) => ({ id: `test-${i}`, target: 'https://mathnexa.com/', severity: 'warning', message: `Observed issue ${i}` }))
+});
+
+test('public automatic and manual writers respect private AI capacity holds across reruns', () => {
+  const first=buildReport(audit(),{now:new Date('2026-11-23T14:00:00Z')});
+  const ledger=reserveSlots(first,null,{requestId:'a'.repeat(64),cycle:'2026-11-30',slots:2,now:'2026-11-30T13:00:00Z'}).ledger;
+  const options={previous:first,proposalReservations:ledger,now:new Date('2026-11-30T14:00:00Z')};
+  const second=buildReport(audit('2026-11-30T13:00:00Z',8),options);
+  assert.equal(second.newProposalIds.length,0);assert.equal(second.proposalBudget.used,2);
+  assert.equal(buildReport(audit('2026-11-30T13:00:00Z',8),{...options,previous:second}).proposalBudget.used,2);
+  assert.throws(()=>buildReport(audit('2026-11-30T13:00:00Z'),{...options,manualProposals:[{id:'proposal:manual:extra',findingId:'manual:extra',target:'https://mathnexa.com/about',status:'awaiting-review'}]}));
+  assert.throws(()=>buildReport(audit('2026-11-30T13:00:00Z'),{...options,previous:second,proposalReservations:null}));
 });
 test('initial and recurring limits, stable proposals, and approval preservation', () => {
   const first = buildReport(audit(), { now: new Date('2026-11-23T14:00:00Z') });

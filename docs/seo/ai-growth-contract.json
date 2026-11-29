@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "proposalAlgorithmSha256": "66d8a3dceaef11b660dc77fccef394028f31a5d72747fcfbaad6b878613285b6",
+  "proposalLedger": "reports/proposal-reservations.json",
+  "publicReport": "reports/latest.json",
+  "branch": "seo-reports",
+  "initialLimit": 3,
+  "weeklyLimit": 2,
+  "timezone": "America/Chicago",
+  "privateDraftsPublished": false,
+  "liveProviderEnabled": false
+}

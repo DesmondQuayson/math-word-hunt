@@ -65,6 +65,7 @@ test('restore pins previous content to the exact remote commit', async () => {
   const dir = await output();
   const api = async path => {
     if (path === '/git/ref/heads/seo-reports') return { object: { sha: 'old' } };
+    if (path === '/contents/reports/proposal-reservations.json?ref=old') return null;
     assert.equal(path, '/contents/reports/latest.json?ref=old');
     return { encoding: 'base64', size: 200, content: Buffer.from(JSON.stringify(report)).toString('base64') };
   };

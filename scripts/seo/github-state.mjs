@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -43,6 +43,9 @@ export async function restoreState(api, output) {
   const text = Buffer.from(file.content, 'base64').toString('utf8');
   validatePublicReport(JSON.parse(text));
   await writeFile(join(output, 'previous.json'), text);
+  const reservations = await api(`/contents/reports/proposal-reservations.json?ref=${ref.object.sha}`, { allow404: true });
+  if (reservations) await writeFile(join(output, 'proposal-reservations.json'), Buffer.from(reservations.content, 'base64'));
+  else await rm(join(output, 'proposal-reservations.json'), { force: true });
   // Carry the exact parent through the entire run to detect concurrent writers.
   await writeFile(join(output, 'parent.txt'), `${ref.object.sha}\n`);
   return true;

@@ -1,5 +1,108 @@
 # MathNexa SEO / AEO / GEO / backlinks handoff
 
+## Newest checkpoint — disabled AI development, November 29, 2026
+
+Read [AI_GROWTH_WORKER](AI_GROWTH_WORKER.md), [WORKFLOW](WORKFLOW.md) and
+[COVERAGE](COVERAGE.md) first. This checkpoint supersedes earlier cost and AI
+implementation status. The owner's attached text was the request; no patch/diff
+attachment was found. Previous work and original brief remain preserved below.
+
+**Ownership:** Codex is the sole active editing executor; no sub-agents are
+active. Codex stops after its final response. Claude must confirm no Codex
+editor/job is changing these refs, then fetch/reconcile both repositories.
+Restored Claude usage does not transfer ownership, activate jobs or reset limits.
+
+| Item | Development evidence/state |
+| --- | --- |
+| Public repo/main | DesmondQuayson/math-word-hunt; reconciled main 01d8329931524ecfe3c9524099f61dfd7b703b47 |
+| Public branch | codex/seo-ai-worker-development, isolated .seo-output/pr49-candidate; shared-capacity code/tests/contract and docs only. Draft PR reference recorded below; no app/production diff |
+| Private repo/main | DesmondQuayson/mathnexa-private-reports; private identity verified; main fa6687663bd4b00a4d0aa625f79d954ee610fb97 |
+| Private implementation | codex/ai-growth-worker, commit 02af083; [DRAFT PR #1](https://github.com/DesmondQuayson/mathnexa-private-reports/pull/1); source-only local clone .seo-output/private-ai-worker, reports not checked out |
+| AI stage | Optional private job after existing Google report, no OIDC permission; config.enabled false, model/version/prices null, approved sources empty. Name-only secret/variable checks show none provisioned; no hosted AI run or paid call |
+| Tests | 62 public tests; 24 private tests including six existing Google tests. Provider/Git/check/PR effects mocked; disabled CLI exits before network/credentials |
+| Remote synthetic proof | Private ai-growth-fixture-proof commit 339700410a44185345b77126c8bfd89187eb4361; draft/ledger saved, stale CAS rejected, fresh-process retrieval verified hashes. Synthetic dates/sources, zero real provider/Google/Actions calls, no public writes; not business or hosted AI evidence |
+| Private receipt | C:/Users/quays/AppData/Local/MathNexa/seo-private/ai-growth-fixture-receipt.json; private folder/credentials unchanged |
+| Single executor | Existing workflow 432326706, Monday 07:00 America/Chicago; private workflow dispatch-only. No live schedule/setting change; first November 30 07:00 CST event remains pending |
+
+The private worker sends only explicitly projected reviewed public evidence to
+Claude. Google/report config, OAuth/customer/payment data never enter model
+requests. Public-safe lease metadata shares existing seo-reports CAS state;
+private CAS atomically commits cost plus matching proposal receipt before any
+provider attempt. Public lease then private commit is **sequential**, not a
+distributed transaction: a crash may consume slots without spending. Initial
+3/3 remains exhausted; weekly two are shared. Never reset/refund uncertain or
+closed reservations. Fixed two-candidate plan dedup spans weeks, not run IDs.
+
+The deterministic implementation path needs an external review packet bound to
+draft/base/lease and real fact/grade/math/source/originality/privacy review. It
+only inserts JSX string text into about/page.tsx and online-math-prep/page.tsx,
+creates an isolated worktree, runs whitespace/typecheck/lint and creates a DRAFT
+PR. Command effects are mocked: no actual content diff/build/staging/release is
+claimed. Models cannot issue approval, executable commands, paths or patches.
+Nothing sends outreach, merges or deploys. Automatic checks do not establish
+internet-wide originality or full factual correctness; human review is mandatory.
+
+### Activation requirements — unfinished, no owner step needed for development
+
+- Review both drafts; public lease-aware coordinator must be on main first.
+  Development authorizes no merge/deploy. Reconcile latest PR heads.
+- Eventual Claude API **USD 5/month** is approved, live calls remain disabled.
+  Verify exact model/access, API 2026-10-21 shape/current prices, dedicated
+  workspace's enforceable USD 5 monthly cap, no auto-reload/fallback and GitHub
+  **USD 0 Stop usage** before a new hosted test. Actual provider controls were
+  researched, not configured; if USD 5 cannot be enforced, remain off and state
+  exact blocker. Do not substitute a notification or silently buy credits.
+- Future ANTHROPIC_API_KEY belongs only in private repo Actions secrets via
+  owner-only secure entry at activation. Never chat/Pro/browser credentials.
+- Future MATHNEXA_PUBLIC_DRAFT_TOKEN or reviewed short-lived equivalent is absent;
+  minimum lease access is public repo Contents read/write, Actions read and
+  Metadata read. Contents scope is repository-wide, not per-path; review branch
+  controls. Never reuse/expand the existing private-dispatch Actions-only token.
+- Explicitly initialize/retain live ai-growth-state once, record genesis and
+  verify retrieval; missing/corrupt state stops. Fresh private ai/facts.json must
+  reference certified production evidence. Never seed from fixture facts/state.
+  Review source hashes and seven-day freshness; both config.enabled and private
+  MATHNEXA_AI_DRAFTS_ENABLED stay off until all gates pass.
+- Cost holds reserve max reviewed input/output in **current and next UTC month**;
+  never auto-release, even after success. This may reduce usable capacity below
+  USD 5 and is not an account-wide billing cap. No retries, recharge or fallback.
+- Then an authorized hosted/provider proof is still required, with private log
+  inspection and independent report retrieval. Local/mock success is distinct.
+
+### Exact next Claude resume task
+
+After confirming Codex has stopped, in a clean private source checkout:
+
+```powershell
+git fetch origin
+git switch codex/ai-growth-worker
+git status --short
+node --test worker.test.mjs ai/*.test.mjs
+node ai/worker.mjs
+```
+
+The CLI must print disabled without network. In the public isolated checkout,
+fetch/reconcile codex/seo-ai-worker-development and run
+`node --test scripts/seo/*.test.mjs`. Review both PRs and activation checklist
+without merging/enabling. No key or live call is needed for this continuation.
+Never run implementation against a model-produced review packet.
+
+Keep monitor/reporting active. Next external evidence remains actual Monday
+trigger → public audit → private dispatch → saved report → fresh retrieval and
+public-log privacy; no manual substitute. Complete post-November-28-QA GA4 data
+is still pending (earliest conservative December 2 check). Accepted GEO sample,
+unknown citation captures and dated Stripe snapshot stand. Deferred two weekly
+copy candidates remain queued; development did not activate a fourth initial
+proposal. No payment attribution claim.
+
+Stop future AI alone via private enable variable false, retaining reporting,
+holds and history. Revert only reviewed integration commits. Actual publication
+requires staging/owner review and candidate/probe/promotion with prior-deployment
+rollback; outreach needs recipient-specific approval. Root's unrelated auth and
+owner changes were not touched.
+
+---
+
 Checkpoint: **2026-11-29** (America/Chicago reporting zone).
 The owner wants the original full scope and cloud execution while their devices
 are off. [Coverage](COVERAGE.md) records each original requirement. Read this

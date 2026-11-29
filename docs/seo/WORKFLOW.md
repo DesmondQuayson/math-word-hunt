@@ -153,7 +153,9 @@ limits. No missing connection is a zero-valued baseline.
 Keep organic clicks/sessions, signup/trial events, access-code use, new paying
 customers, renewals, refunds, and revenue distinct. Billing records establish
 payments; a confirmation-page visit does not. No private-data pipeline is enabled
-by the public audit, and no paid model calls are authorized.
+by the public audit. The owner has approved an eventual USD 5/month Claude API
+workload; live model execution remains disabled for the current fixture-only
+development phase. GitHub Actions overage remains USD 0 Stop usage.
 
 For AEO, map evidence-backed questions to existing canonical pages. Prefer a
 direct answer, reasoning, an independently checked original example, and useful
@@ -203,3 +205,27 @@ To reverse implementation, revert only the reviewed SEO integration commit(s).
 Do not delete unrelated agent configuration, reset application branches, or
 change production entitlements. A future agent resumes from the handoff and
 reconciles real branch/job state before editing.
+
+## Disabled AI development extension — November 29
+
+[AI_GROWTH_WORKER](AI_GROWTH_WORKER.md) describes the optional private job,
+mock-tested boundaries, conservative durable USD 5 reservations and unfinished
+activation requirements. It reuses the existing dispatch-only worker and Monday
+executor, without changing either live setup. No Claude API credential or paid
+call is needed during development. Public main must first contain the reviewed
+lease-aware coordinator; the private worker verifies its algorithm contract.
+
+Both writers share `seo-reports/reports/proposal-reservations.json`: held AI
+capacity counts before new public manual/automatic proposals. Public reservation
+data contains only opaque request IDs, cycle, slots and timestamps. Costs,
+drafts and analytics remain private. Initial three and weekly two are unchanged;
+failed/closed/uncertain reservations do not refund capacity. Do not separately
+register an AI-held proposal as a new manual proposal and double count it.
+Public lease then private atomic cost/proposal receipt is fail-closed sequential
+coordination, not a cross-repository transaction. CAS rejects concurrent writes.
+
+Model text has no authority to run commands, control credentials, publish or send.
+Only externally reviewed text packets can enter the two-target deterministic
+draft-PR path; actual staging and production approvals remain separate. The
+existing reporting job, accepted GEO sample, dated Stripe capture and QA rules
+remain unchanged. Disable future AI alone without disabling Google reporting.
