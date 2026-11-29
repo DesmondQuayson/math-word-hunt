@@ -111,6 +111,25 @@ rejects a changed parent, so another writer cannot be silently overwritten.
 No Actions artifacts or dependency caches are uploaded. The two action dependencies
 are pinned to verified commit SHAs; Node's latest 22.x patch is selected at runtime.
 
+## Private reporting connection
+
+The approved private worker's real manual proof is recorded in
+[PRIVATE_CLOUD_VERIFICATION](PRIVATE_CLOUD_VERIFICATION.md). It uses keyless Google
+OIDC/STS/impersonation and saves only on a private Git report branch. Its $0
+repository-scoped Actions stopping budget was saved/reopened before execution.
+The Google project has an existing billing link, approved for free APIs only;
+no new billing or paid service was enabled. Do not infer unbilled federation.
+
+The public workflow's prepared dispatch job is **disabled by default** until a
+separate owner-created Actions-only private-repository credential is stored and
+MATHNEXA_PRIVATE_REPORTING_ENABLED is true. No broad CLI token may be reused.
+Only after public audit/persistence succeeds may it send the fixed private
+workflow a public parent run ID. No Google token or report returns to the public
+job; the dispatch credential must fail private contents reads. The private worker
+has no cron, validates the successful parent, records provenance and deduplicates
+parent IDs. A failed private dispatch does not stop public monitoring. An explicit
+manual coordinated test and the first real schedule remain separate proof gates.
+
 ## Analytics, AEO, GEO, and backlinks
 
 Live Search Console, GA4, subscription, and revenue connections are separate

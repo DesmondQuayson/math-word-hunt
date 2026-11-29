@@ -63,9 +63,13 @@ eligible GA4 day is November 29, subject to processing. GA4 business sessions an
 authoritative paid subscription/payment figures remain unavailable. Clicks and
 sessions do not establish payments.
 
-External/Testing's usual seven-day refresh-token limit remains explicit. No
-publishing status or permission was changed. PRIVATE_CLOUD_PLAN.md remains a
-proposal: allowance headroom is now privately verified, but no designated private
-host, repository-specific zero-overage guard or hosted identity proof exists.
-No new cost, second scheduler or paid AI was enabled.
+External/Testing's usual seven-day refresh-token limit remains for local OAuth.
+No OAuth publishing status or local scope was changed. The later approved keyless
+private hosted proof now passed actual APIs, natural short-lived expiry/renewal
+and remote report persistence under a saved $0 Actions hard stop; see
+[PRIVATE_CLOUD_VERIFICATION](PRIVATE_CLOUD_VERIFICATION.md). Its separate reader
+has restricted property access and does not use local OAuth. The earlier Google
+no-billing-link assertion was inaccurate: an existing link was discovered and
+owner-approved for free APIs only. Recurring dispatch remains disabled pending its
+narrow GitHub credential. No new billing attachment, second cron or paid AI was enabled.
 Production tracking, Ads/CSP, consent and paid gates remain unchanged.

@@ -5,6 +5,11 @@ on:
     - cron: '0 7 * * 1'
       timezone: America/Chicago
   workflow_dispatch:
+    inputs:
+      private_report:
+        description: 'Also request the reviewed private report (requires configured dispatch access)'
+        type: boolean
+        default: false
   push:
     branches: [codex/seo-cloud-execution]
     paths:
@@ -60,3 +65,28 @@ jobs:
       - name: Surface an incomplete audit
         if: ${{ steps.audit.outcome == 'failure' }}
         run: exit 1
+
+  private-report-dispatch:
+    needs: public-checks
+    # Disabled until the separate Actions-only credential is owner-configured.
+    # No second schedule and no Google credential or private report in this job.
+    if: github.repository == 'DesmondQuayson/math-word-hunt' && !github.event.repository.private && github.ref == 'refs/heads/main' && vars.MATHNEXA_PRIVATE_REPORTING_ENABLED == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.private_report))
+    continue-on-error: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - name: Check out reviewed coordinator source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Set up Node without cache
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Request fixed private report without reading private contents
+        run: node scripts/seo/private-dispatch.mjs
+        env:
+          MATHNEXA_PRIVATE_REPORTING_ENABLED: ${{ vars.MATHNEXA_PRIVATE_REPORTING_ENABLED }}
+          MATHNEXA_PRIVATE_DISPATCH_TOKEN: ${{ secrets.MATHNEXA_PRIVATE_DISPATCH_TOKEN }}

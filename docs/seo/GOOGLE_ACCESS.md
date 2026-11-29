@@ -2,7 +2,9 @@
 
 **Verified connection update:** Both separate read-only grants now work. Encrypted tokens, live GSC and Analytics Admin/Data requests, independent fresh-process refresh and restricted private saving were verified. Analytics metadata matches the approved MathNexa account, property and stream. GSC was successfully rechecked after Analytics. No further Google OAuth consent is needed. Business GA4 sessions and verified payments remain unavailable; exclude November 28 QA. See [API verification](GOOGLE_API_VERIFICATION.md).
 
-**Earlier setup/procedure notes below are history where they describe absent grants. Current owner decision is the private host and new durable identity, not renewed Google consent.**
+**Later cloud checkpoint:** approved keyless run 46223338022 passed both APIs, natural short-lived expiry/renewal and private Git report saving/retrieval. The project has an existing billing link, discovered and owner-approved for free APIs only; no new link was attached. [Cloud verification](PRIVATE_CLOUD_VERIFICATION.md) supersedes earlier no-link/no-host assumptions. Recurring dispatch needs an Actions-only GitHub credential; it remains disabled. No further Google OAuth consent is needed.
+
+**Earlier setup/procedure notes below are historical where they describe absent grants or an unbilled project.**
 
 **Latest checkpoint:** owner completed the approved first GA4 setup. Authorized
 UI verifies MathNexa / MathNexa Website / MathNexa Main Website, main-host stream,
