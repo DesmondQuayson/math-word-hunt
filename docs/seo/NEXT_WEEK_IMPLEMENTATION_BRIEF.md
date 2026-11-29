@@ -108,6 +108,7 @@ treat mentions/citations as referrals or payments.
   `verify-first-scheduled-delivery.mjs` helper (preserved with the private evidence).
   Verify the actual `schedule` trigger, both public jobs, immutable public report,
   matching private child/provenance and independently retrieved private report.
+  Review public logs for accidental private output before completing delivery review.
   A manual run or green parent alone is insufficient; if delayed/missing, retain
   pending status and investigate without changing the scheduler or $0 stop.
 - Reconcile that run's proposal ledger, then activate at most the available

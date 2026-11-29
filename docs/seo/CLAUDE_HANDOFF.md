@@ -44,7 +44,8 @@ Branch: `codex/seo-weekly-implementation-brief`, based on main `c02de17`.
 root run `node .seo-output/private-cloud-prep/verify-first-scheduled-delivery.mjs`.
 Recover its source from the private evidence if necessary. It reads the actual
 schedule run, both public jobs, immutable public report, matching private child
-and independently retrieved private report. Today it correctly reports pending;
+and independently retrieved private report. Also review public logs for private
+output before declaring the delivery review complete. Today it correctly reports pending;
 manual-run rejection was checked, but the future hosted success path is not yet
 observed. Do not use the older manual-run-pinned verifier as scheduled evidence.
 Then reconcile proposal capacity and prepare eligible content/staging work from
