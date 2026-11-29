@@ -12,6 +12,10 @@ from Downloads to restricted private AppData outside Git/OneDrive, reopened and
 hashed. A private inventory classifies article/source pages, feed-duplicate
 candidates and social sources without treating all as editorial endorsements.
 The sample is not exhaustive. No Bing backlink or referral dataset is connected.
+Later November 29 bounded current public GETs reverified the article's MathNexa
+href and a feed containing the same article. Private status/canonical/content-hash
+evidence was saved and independently retrieved remotely. The feed is duplicate
+distribution evidence, not an additional independent editorial endorsement.
 One [public homeschool
 card-game article](https://reallyfungameslp.com/homeschool-card-games-playful-learning-beyond-worksheets/)
 was independently opened and contains a MathNexa homepage link. The site also

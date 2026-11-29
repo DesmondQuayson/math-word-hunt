@@ -1,7 +1,31 @@
-# Verified payment baseline — source identified, access still missing
+# Private payment baseline — verified reads, incomplete refund coverage
 
-November 29, 2026. No customer/payment records were queried or exported by this
-investigation, and no charge, refund, sync, subscription or access change occurred.
+November 29, 2026. The owner authorized read-only inspection of the correct
+MathNexa live Stripe account. A partial aggregate baseline is now saved privately
+and independently retrieved from the approved private repository. No figures,
+customer records, account identifiers or credentials belong in this public file.
+
+## Existing access reused and verified
+
+No Stripe CLI is available on PATH; the conventional inspected profile contained
+telemetry, not usable login configuration. The established encrypted application
+vault already has a restricted live key in its read-only slot. It was used only
+in a short-lived process, never displayed or copied to a file. The full live
+secret key was not used. Fixed GET-only requests enforce the operation boundary;
+this is not a full audit of every permission on the preexisting key.
+
+Live subscriptions, invoices and InvoicePayment requests returned 200 with
+complete bounded pagination. Existing production application customer mappings,
+owner/admin/reserved-test exclusions and the release fingerprint were verified.
+Subscription MathNexa account metadata matched those production customer mappings
+with no mismatch. This establishes the live MathNexa connection independently of
+a dashboard label or key prefix alone.
+
+Account/catalog, Charges, Refunds and PaymentIntent detail reads returned **403**.
+Those restrictions were preserved. No new key, role, subscription, customer,
+payment, refund, webhook, billing setting or database change was made.
+
+## Existing application source and its limits
 
 Committed application source identifies a **Subscriber funnel** section at the
 existing protected `/admin?section=funnel` view. Its read-only GET period form and
@@ -15,28 +39,61 @@ verified payment. Source references:
 - `apps/platform-web/components/admin/admin-subscriber-funnel.tsx`
 - `apps/platform-web/lib/admin/subscriber-funnel-model.ts`
 
-The current browser receives the intentionally concealing **That page is not part
-of MathNexa** response. Source preserves notFound for an unauthorized admin state;
-authorized deployed availability/data quality has not been verified. No sign-in
-attempt, admin bypass, customer browsing, database/service-role access or broad
-Stripe credential was used to overcome it.
+The earlier Admin browser received the intentionally concealing not-found;
+authorized deployed dashboard availability remains unverified. Later application
+service access was reused only for the existing reader's minimal mapping and
+exclusion reads, not to bypass a browser gate or change a record. It was not
+transferred to the cloud worker. Anonymous school-code users remain unrecorded,
+not zero; configured codes, launches and organizations are not unique people.
 
-**Exact remaining owner input:** make an authorized live Stripe aggregate source
-available, such as the existing Super Admin Subscriber funnel view or a private
-aggregate export from the correct MathNexa live Stripe account. Keep it in the
-approved private reporting folder/repository. Do not send a secret key or customer
-rows, and do not put financial totals in this public repository.
+## Private categories, dates and persistence
 
-The export/review should identify the reporting window and America/Chicago dates,
-live/test environment, owner/test exclusions, unique first real paying accounts,
-renewals, active paid subscriptions and refunds separately. Validate positive paid
-invoices/provider settlement evidence and known coverage/read failures. Preserve
-zero-dollar trials, complimentary/school-code access and refunds as distinct
-categories. Exclude November 28 QA/test activity as appropriate; do not manufacture
-a pre-instrumentation conversion history or attribute payments to clicks/sessions.
+Private JSON/Markdown distinguish subscription objects from unique application
+accounts, with one primary category per account and explicit precedence:
+
+- Genuine current paid requires a positive paid live invoice, fully covering paid
+  live InvoicePayment allocations referencing PaymentIntents, and a current invoice
+  line period. Active status alone is insufficient. Historic payers are separate.
+- Paid-through scheduled cancellation is separate while a paid period remains.
+- Stripe trialing, past-due/unpaid, incomplete, canceled/expired, active without
+  payment evidence and other states are separate exclusive categories.
+- Refunds, net receipts and complete failed-payment event counts are **unavailable**,
+  not zero. Open attempted invoices are a narrower invoice-state measure.
+- Owner/current-admin, reserved-test and unmapped records are excluded separately.
+  Unknown nonreserved QA identities remain a limitation. Application trial
+  redemption timestamps are separate from Stripe trialing or current access.
+
+Stripe defines a paid InvoicePayment as complete and credited to its invoice:
+[status reference](https://docs.stripe.com/api/invoice-payment/list),
+[amount/reference fields](https://docs.stripe.com/api/invoice-payment/object).
+An invoice can be marked paid out of band without a charge, so invoice status
+alone is rejected: [Stripe payment parameter](https://docs.stripe.com/api/invoices/pay).
+Recorded successful payment does not establish net-of-refund receipts or bank settlement.
+
+Dated current/prior seven- and 28-day payment references conservatively end
+November 27 to exclude November 28 QA. The current subscription snapshot is
+separately dated and can use genuine historical payment evidence. These
+pre-GA4 payment windows establish no SEO attribution. Missing data is not zero.
+
+Eight classification checks and live category reconciliation invariants passed.
+Raw customer rows, email and card details were not saved. Private files inherit
+only owner/SYSTEM/admin access outside Git and OneDrive. Aggregate reports,
+evidence gaps and credential-free tools were saved on the approved private
+`reports` branch at `4c45086864323ff71e298f1ab01e42caca625fb2`, independently
+retrieved, hashed, reopened and compared. No public report, Actions artifact/cache,
+credential upload, workflow change or new Actions run was involved.
+
+## Exact remaining owner step
+
+Sign in to the prepared existing Stripe Payments dashboard and return control.
+Match the live account to the name/identifier retained only in the private baseline
+before reading payment outcomes/refunds. No new API key or permission expansion is
+requested. A private export from the existing session is an alternative if the
+necessary read-only dashboard views are unavailable. No secrets in chat.
 
 The existing Google reader must not gain Stripe, billing administration,
 website-editing or user-management access. A future unattended aggregate billing
-connection needs its own minimal read-only source/output review; this document
-does not activate one or authorize any paid service. Until then, paid metrics
-remain **unavailable**, never inferred as zero from the working Google pipeline.
+connection needs its own minimal read-only source/output review. This capture is
+one-off, not a recurring billing integration. The existing one-scheduler keyless
+Google pipeline and $0 Actions stopping budget remain unchanged; no production
+application secret was uploaded. Full payment coverage remains partial.

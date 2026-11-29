@@ -8,6 +8,48 @@ state; this document does not transfer ownership to another assistant.
 
 ## Current branches and execution
 
+### Payment baseline continuation — partial authoritative capture
+
+The owner authorized live Stripe aggregate reads. Existing encrypted restricted
+live-key access was found and reused; no new credential was needed for
+subscriptions/invoices/InvoicePayment reads. Production application customer
+mappings, owner/admin/reserved-test exclusions, the release fingerprint and
+MathNexa subscription metadata matched. The collector uses GET only. Account/
+catalog, Charges, Refunds and PaymentIntent detail requests are denied (403);
+no permission was expanded. The prepared Stripe Payments browser requires owner
+sign-in to complete those gaps. No billing/customer/subscription/payment/refund/
+webhook or application change occurred.
+
+Partial private JSON/Markdown now distinguish unique accounts from subscription
+objects, successful recorded current payment, paid-through cancellation, trials,
+past due, incomplete/canceled/expired and unverified active status. Refunds and
+complete failed-event history remain unavailable. Dated seven/28-day references
+end November 27 to exclude November 28 QA, separately from the current snapshot.
+Application trial-redemption timestamps are separate; anonymous code users are
+unrecorded, not zero. Eight classification checks plus live reconciliation passed.
+See [payment evidence and category rules](PRIVATE_BILLING_SOURCE.md).
+
+Private report persistence/retrieval passed at private `reports` commit
+`4c45086864323ff71e298f1ab01e42caca625fb2`. Only aggregate reports and credential-free
+tools were saved. No new cloud run or recurring Stripe capture was enabled;
+the existing one-scheduler Google pipeline and $0 stop remain unchanged.
+
+GA4 availability was checked against the real November 29 Chicago date: no
+complete processed post-QA business day exists. Under the existing three-day
+conservative delay the first eligible November 29 query is December 2, subject
+to Google's actual processing. No QA traffic or fabricated sessions were used.
+The sampled article currently contains the MathNexa href and its feed contains
+the same article, so it is not an additional independent endorsement. Private
+evidence saved. GEO geo-01 was actually attempted on signed-out Perplexity Search;
+it returned “Sign up and repeat your request.” One unavailable, eleven untested,
+zero completed; validator passed. No account, paid model or outreach was created.
+
+**Current exact owner action:** sign in to the prepared existing Stripe Payments
+dashboard and return control. Confirm the matching live account using the private
+baseline, then continue read-only refund/failure verification. No new key or Google/
+GitHub consent is needed. Older all-payment-access-missing notes below are dated
+history, superseded by this partial verified capture.
+
 ### Coordinated private reporting enabled; first scheduled event pending
 
 The owner created/stored the dispatch secret. Metadata verified the exact public
@@ -40,9 +82,10 @@ resource is released; drafts remain unsent. Claude Code 2.1.257 local manifest
 validation passed on the clean pinned source, with a root-CLAUDE.md loading warning;
 no SEO plugin listed, hooks installed or paid model call made.
 
-Paid subscriptions remain unavailable. Read-only Stripe aggregate source was
-identified in existing Admin Subscriber funnel source; current browser gets its
-concealing not-found response. [Exact aggregate-source requirement](PRIVATE_BILLING_SOURCE.md).
+At the earlier checkpoint paid subscriptions were unavailable and the Admin
+Subscriber funnel returned a concealing not-found. The later authorized direct
+Stripe capture above supersedes the all-access-missing status; refunds and full
+payment coverage still need the owner dashboard session.
 
 ### Earlier standalone proof and preserved production evidence
 
@@ -149,21 +192,21 @@ hit a local cleanup error because server.address() was null after close. The
 helper now snapshots its bound host before handling requests. Latest focused
 tests/syntax pass; no production runtime or grant was changed for this fix.
 
-**Current owner input:** authorized live Stripe aggregate access/export for verified
-payments; no further Google/GitHub sign-in or consent is currently needed. Private
+**Current owner input:** sign in to the prepared Stripe Payments dashboard for
+the remaining refund/failure coverage; no further Google/GitHub consent is needed. Private
 dispatch is enabled and manually verified. Local Testing/DPAPI limits remain only
 for personal OAuth; cloud execution independently uses OIDC/STS/impersonation.
 
 [Ads assessment](ADS_CSP_ASSESSMENT.md) separates the inherited denied-storage
 image block, unknown quantitative impact and an **unapplied** one-origin staging
 proposal. Production CSP/consent/GTM remain unchanged. Current follow-up branch
-is `codex/seo-reporting-active` in `.seo-output/pr49-candidate`; root concurrent
+is `codex/seo-payment-baseline` in `.seo-output/pr49-candidate`; root concurrent
 work is untouched. Check remote branch/PR state before resuming.
 
 | Item | Verified state |
 | --- | --- |
 | Public repository | `DesmondQuayson/math-word-hunt` |
-| Current documentation checkpoint [PR #65](https://github.com/DesmondQuayson/math-word-hunt/pull/65) | `codex/seo-reporting-active` records the coordinated proof, private measurement gaps, coverage and renewal. Documentation only; check the live PR state before resuming |
+| Coordinated checkpoint [PR #65](https://github.com/DesmondQuayson/math-word-hunt/pull/65) | Merged after both normal checks at `fc174320ff6a9a128048c6d62b3f478d0857666e`; records coordinated proof, private measurement gaps, coverage and renewal. Current payment follow-up is separate |
 | Current coordinated reporting | Public 46249715391 → private 46249768500, both successful. Public source `49925a3`, private source `fa668766`; enabled variable true, private no cron. See COORDINATED_REPORTING for independent retrieval, log/permission checks and renewal |
 | API verification [PR #61](https://github.com/DesmondQuayson/math-word-hunt/pull/61) | Merged after normal checks at `5ba23e7899c988821f59bc10ad2ea05e5d800773`; both local read-only grants and cleanup fix documented. Current cloud follow-up is separate |
 | Private cloud follow-up [PR #62](https://github.com/DesmondQuayson/math-word-hunt/pull/62) | Merged after both normal checks at `7290b8b12a5c189be0f86e4134890362f8705cee`; sanitized proof, coverage and disabled coordinator dispatch. No production application change |
@@ -297,11 +340,12 @@ budget, access policy or second scheduler changed.
    now passed, including the complete coordinated chain. Its narrow GitHub
    credential is saved and enabled within the **one** scheduler. Actual first
    scheduled delivery remains pending; see the latest checkpoint.
-3. **Payment baseline:** the existing read-only Stripe Subscriber funnel source
-   is identified, but the current browser receives the protected concealing 404.
-   Owner makes an authorized live aggregate view/export available privately; see
-   PRIVATE_BILLING_SOURCE for exact counting/source boundaries. No billing values,
-   customer rows or Stripe credential may enter the public workflow.
+3. **Payment baseline:** authorized direct live subscription/invoice/InvoicePayment
+   reads now support a private partial aggregate baseline; production mappings and
+   exclusions verified. Charges/refunds/PaymentIntent details are denied. Owner
+   signs in to the prepared Stripe Payments dashboard and returns control for
+   those remaining gaps. See PRIVATE_BILLING_SOURCE for counting/source boundaries.
+   No billing values, customer rows or Stripe credential enter the public workflow.
 4. **AI visibility:** GSC's beta generative AI report showed nonzero impressions
    for an authenticated 28-day UI range. Those are **not** AI answer mentions,
    citations or referrals. [GEO_MEASUREMENT](GEO_MEASUREMENT.md) and the fixed
