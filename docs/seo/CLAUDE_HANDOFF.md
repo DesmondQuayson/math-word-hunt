@@ -8,6 +8,71 @@ state; this document does not transfer ownership to another assistant.
 
 ## Current branches and execution
 
+### November 29 continuation — finalized GSC, ChatGPT sign-in prepared
+
+Working branch: `codex/seo-geo-opportunities`, isolated from unrelated dirty
+owner-review work; started from main `c5e73a5` after documentation PR #67.
+No application, tracking, Ads, consent, gate, workflow or credential changed.
+
+**GSC freshness is resolved:** the actual REST response contains
+`metadata.firstIncompleteDate`, whereas the earlier diagnostic looked only for
+the reference page's snake_case spelling. Fresh domain/main-host `all` and
+`final` date queries agree: first incomplete November 28; newest complete
+November 27, in Pacific time. The private diagnostic now accepts either spelling
+and cross-checks the latest finalized date row. Fresh comparable windows are
+October 31–November 27 vs October 3–30, and November 21–27 vs November 14–20.
+Exact-page query checks and a content-source review accompany the private
+analysis. Historical UI/API parity remains valid for its separately dated
+windows; no new UI parity or post-release content effect is claimed.
+
+Private `reports` commit `43c649343cae16e08413a21ad4b1f7f7a8ceb15e`, under
+`private-baselines/2026-11-29/opportunities/`, contains the responses, readable
+analysis, source tools and eligibility/scheduler status. All nine report/tool
+files were independently retrieved in a fresh process and hash-compared.
+Local readable copy: restricted AppData `MathNexa/seo-private/`
+`GSC_OPPORTUNITY_REVIEW_REMOTE_COPY_2026-11-29.md`. No queries, traffic figures,
+credentials or private report contents were copied to this public repository.
+This is an owner-grant read-only capture, not a new cloud run or worker change.
+
+The original initial proposal ledger remains **3/3** through this Chicago week
+(cycle November 23). No fourth proposal, application diff or new staging claim
+was created. Source already covers the free-account condition, play modes and
+rules on the public game page; avoid duplicating those answers. The next cycle
+begins November 30 with at most two combined proposals, using the existing ledger.
+Then choose from the private evidence, prepare concrete edits and protected
+staging evidence, and retain required owner production review. The released
+homework example's prior staging/live checks remain valid; these GSC windows
+precede its release and cannot establish its effect.
+
+The owner selected their existing **ChatGPT consumer account** for the fixed
+12-question panel. The prepared ChatGPT tab shows **Log in or sign up**; no
+account was created and no panel question was sent. All twelve ChatGPT questions
+are untested, model/search/personalization unknown. Keep this distinct from the
+earlier Perplexity failure and Copilot availability check. Exact next owner step:
+sign into their existing ChatGPT account in the prepared browser, then return
+control. Do not infer which identity they use or create a replacement account.
+After return, use supported consumer controls, exact prompts, fresh chats and
+minimal private evidence; no paid mode, API fallback or usage-limit bypass.
+
+Three official backlink channels were rechecked and the individual drafts
+updated against their guidance and the released public asset. No outreach was
+sent. TeachThought's final email address remains obfuscated in the retrieved
+page; verify before any specifically approved send. Owner bio/eligibility and
+recipient-specific approval are future sending requirements, not current blockers
+to research. [Optional creative text drafts](RESOURCE_REPURPOSING_DRAFTS.md)
+now include two posts, one storyboard and a thumbnail brief; none is rendered,
+published, scheduled or an additional website proposal.
+
+Remote checks confirm the same enabled public Monday 07:00 America/Chicago cron,
+private dispatch-only workflow, enabled connection and unchanged private source;
+no new Actions run, budget change or second schedule. First actual scheduled
+delivery is still pending November 30; verify its `schedule` provenance, both
+jobs and both remote reports after it occurs. Manual proof is not substituted.
+GA4's first conservative post-QA eligibility remains December 2, subject to
+processing, with November 28 excluded and full comparable history still pending.
+Stripe remains the completed dated baseline below, without further owner action
+or an automatic refresh claim. Keep the inherited Ads CSP draft unapplied.
+
 ### Owner dashboard reconciliation complete; no repeat sign-in
 
 The owner returned Stripe control. Account identity matched the private API
@@ -37,8 +102,8 @@ and hash-compared; billing JSON was reopened from its independently retrieved co
 
 Additional independent work: exact historical Web/main-host GSC seven-/28-day
 UI comparisons matched saved API clicks/impressions and displayed CTR/position
-rounding; all figures remain private. This does not establish the newest complete
-cutoff. Eight existing cached-index results were reviewed into a private action
+rounding; all figures remain private. The newest complete cutoff was subsequently
+resolved in the continuation above. Eight existing cached-index results were reviewed into a private action
 table, without new inspection/indexing requests. An anonymous social-link check
 did not verify the href and is not evidence of absence. Copilot's consumer landing
 requires sign-in; no question was submitted, so it adds no panel attempt or answer.
@@ -124,8 +189,9 @@ both public jobs and the private worker. This is manual proof, not the first
 scheduled-event observation (nominally November 30, 07:00 CST).
 
 Additional independent work: eight public URLs returned real cached-index API
-responses saved privately; freshness metadata omitted first_incomplete_date, so
-latest complete cutoff/UI numeric parity remain unverified. GSC backlink sample
+responses saved privately. The earlier freshness diagnostic missed the actual
+camelCase metadata; complete cutoff and historical UI parity are now resolved
+in the latest checkpoint above. GSC backlink sample
 CSV and classified inventory are now saved privately. Existing public fraction
 resource is released; drafts remain unsent. Claude Code 2.1.257 local manifest
 validation passed on the clean pinned source, with a root-CLAUDE.md loading warning;
@@ -371,7 +437,7 @@ budget, access policy or second scheduler changed.
    Google's UI warns filtered totals may be partial; do not subtract filtered
    figures from domain-wide totals. The latest date avoids the newest
    processing days. Final-data references and historical UI/API parity are now
-   verified; latest complete cutoff remains unverified. GA4 business sessions
+   verified; fresh API checks above also verify November 27 as the complete cutoff. GA4 business sessions
    and marketing attribution remain unavailable, not zero. Payment evidence is
    independently sourced rather than inferred from visits or conversions.
    GSC-only API authorization is independent of GA4. The accessible Cloud

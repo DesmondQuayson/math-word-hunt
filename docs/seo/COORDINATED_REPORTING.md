@@ -102,9 +102,11 @@ automation or paid model fallback was created.
 ## Measurements and remaining gaps
 
 - GSC final-data current/prior seven/28-day references are saved privately.
-  Conservative cutoff remains explicit. A separate local owner-grant freshness
-  probe returned no first_incomplete_date, so the latest complete cutoff and
-  numeric UI parity are not claimed.
+  November 29 owner-grant freshness checks now verify November 27 complete and
+  November 28 incomplete using actual `firstIncompleteDate` metadata and final
+  rows. Historical UI/API parity is separately verified; the fresh November 27
+  comparison has API/source evidence, not a new UI check. This local capture
+  does not modify the conservative cloud worker or establish post-release lift.
 - Eight approved public URLs returned real indexed-version inspection responses,
   saved privately. This is not live indexability testing, an indexing request or
   evidence every URL is indexed. [Inspection API scope](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect).
