@@ -3,13 +3,34 @@
 **Latest checkpoint:** owner completed the approved first GA4 setup. Authorized
 UI verifies MathNexa / MathNexa Website / MathNexa Main Website, main-host stream,
 Chicago time and USD. Enhanced measurement is off. IDs stay in private
-conversation/deployment configuration. No historical baseline exists. Draft
-PR #56 has an explicitly enabled protected staging implementation; production
-is disabled. GA4_PUBLICATION_REVIEW.md records actual collector/DebugView
-receipt, consent withdrawal and excluded-route validation, plus the pending
-production approval gate and limitations. No reporting OAuth grant exists yet. The
+conversation/deployment configuration. No historical baseline exists. Approved
+PR #56 merged as `528d9eb` and its reviewed production candidate was promoted.
+GA4_PRODUCTION_VERIFICATION.md records Google 204 receipt for eight intended
+public paths, consent withdrawal, six exclusions, navigation, preserved Ads and
+the inherited denied-Ads CSP limitation. GTM was not published. No reporting
+OAuth grant exists yet. The
 earlier discovery notes below are historical; do not create another property or
 repeat setup approval. GSC-only authorization remains independent.
+
+**Exact current owner step:** the authorized MathNexa SEO project's Search
+Console API page still shows Enable and its Google APIs Terms notice. The
+MathNexa SEO Reports branding form is prepared at Finish with the Google API
+services user-data-policy agreement unchecked. The owner personally accepts the
+agreements/finishes setup; no repeated sign-in is needed. No OAuth client, token,
+API discovery or private report exists yet. Do not use ShowMe Math Lab.
+
+An empty private destination has been created under the owner's real local
+AppData `MathNexa/seo-private`, outside Git and OneDrive. Inheritance is disabled
+and only owner, SYSTEM and local administrators have full control. Recheck ACLs
+before writing credentials; do not confuse this local folder with private cloud
+storage or a credential vault. Use an absolute path at execution; the sandbox's
+LOCALAPPDATA variable can point at a different, ephemeral directory.
+
+Exclude all November 28 setup/staging/production QA from business reports. The
+first eligible complete Chicago day is November 29, subject to processing. The
+first full seven-day window ends December 5 and first 28-day window December 26;
+preceding GA4 coverage is unavailable. GSC can run its own historical comparisons
+as soon as its narrow grant exists, without waiting for GA4 history.
 
 2026-11-27 discovery found no authorized GSC/GA4 environment connection, gcloud
 installation, ADC file, or upstream Google OAuth profile at the documented local
@@ -193,6 +214,8 @@ duration before claiming durable access. Do not broaden scopes to solve expiry.
 The owner must personally complete consent. Keep client JSON, access/refresh
 tokens and reports outside every Git checkout; verify Windows ACLs and sharing
 before saving. No credentials or private report have been created or stored yet.
+The local ACL-protected destination is prepared, but client creation, offline
+consent, token encryption/storage and a successful refresh remain pending.
 
 This helper is a prepared direct-API path, **not a configured private cloud job**.
 An access token is short lived. Reliable unattended analytics needs owner-approved
