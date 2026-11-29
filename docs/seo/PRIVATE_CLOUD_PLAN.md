@@ -82,3 +82,5 @@ private reporting fails; do not duplicate its schedule or invent zero results.
 These are a concrete proposal and acceptance checks, **not an implemented private
 cloud executor**. Current blockers: owner consents, a designated private host,
 verified cost controls, and a reviewed durable identity/trust/permission grant.
+
+Current connection evidence: GSC local API/refresh/private persistence now verified twice; Analytics callback remains missing. This does not activate the proposed hosted identity or change the unverified cost controls.

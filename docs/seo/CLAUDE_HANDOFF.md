@@ -8,7 +8,7 @@ state; this document does not transfer ownership to another assistant.
 
 ## Current branches and execution
 
-### GA4 released and production-verified; reporting consent pending
+### GA4 released; GSC API verified; Analytics callback pending
 
 The owner completed the approved first GA4 setup. Authorized UI verifies
 MathNexa / MathNexa Website / MathNexa Main Website, `https://mathnexa.com`,
@@ -62,21 +62,27 @@ credential dialog was closed. Do not download or create another client/property.
 [OAuth runbook](GOOGLE_OAUTH_RUNBOOK.md): official auth library 11.3.4 is pinned
 and installed privately with scripts disabled. The loopback PKCE/state helper
 requests GSC read-only and Analytics read-only in separate grants and refuses
-broader scopes. Eleven focused and all 52 public SEO tests passed. Both source
-tabs reached Google's new-app unverified notice and were left for owner control.
-A real private ACL/DPAPI canary and
-private status/baseline-preparation writes passed using PowerShell 7; no access
-or refresh token, actual API result or measured business baseline exists yet.
+broader scopes. Prior 52 public SEO tests and latest 11 focused tests/syntax
+check passed. **GSC now succeeded:** encrypted token, exact read-only scope,
+real refresh-token-only exchange, domain-property access and private API responses
+were verified, then repeated successfully in an independent process. Reports at
+02:55/02:57 UTC November 29 were reopened locally and a readable private baseline
+saved without publishing measurements. See [API verification](GOOGLE_API_VERIFICATION.md).
 The baseline helper refuses pre-November-29 GA4 windows rather than treating QA
 or absent history as zeros. November 28 remains excluded. GSC's conservative
 reference periods end November 24 until API freshness is checked.
 
-**Current owner step:** personally complete the two narrow source consent screens.
-Both remain at Google's unverified-app notice; downloading/importing the client
-did not grant either source. Existing receivers were checked still running. After
-callback, verify actual property access, private saved results and a fresh-client
-refresh-token-only exchange. Check the running local authorization sessions and
-restart only if expired. External Testing can expire refresh tokens after seven
+**Exact remaining grant blocker:** no Analytics token/callback/report exists.
+Its former tab was absent and its receiver ended AUTHORIZATION_WINDOW_EXPIRED;
+this does not establish provider-side denial or missing property permission. Only
+Analytics was renewed and its unverified-app notice is prepared for owner control.
+Noninteractive consent reuse was attempted once; Google returned
+`interaction_required` without an authorization code. No silent grant was available.
+**Current owner step:** finish Analytics-only approval, then verify actual
+Admin/Data API access, refresh and private saving. Do not repeat GSC or download
+credentials again. Completed callbacks now redirect to a clean completion URL;
+its real Analytics completion check is pending. External Testing can expire
+refresh tokens after seven
 days. Windows DPAPI/local refresh does not establish private hosted execution;
 durable publishing status, private cloud credentials/output and billing aggregate
 access remain unresolved. No second scheduler or paid service was enabled.
@@ -88,7 +94,7 @@ private repository is designated and no private cloud executor is activated.
 [Ads assessment](ADS_CSP_ASSESSMENT.md) separates the inherited denied-storage
 image block, unknown quantitative impact and an **unapplied** one-origin staging
 proposal. Production CSP/consent/GTM remain unchanged. Current follow-up branch
-is `codex/seo-google-client-import` in `.seo-output/pr49-candidate`; root concurrent
+is `codex/seo-google-grant-verification` in `.seo-output/pr49-candidate`; root concurrent
 work is untouched. Check remote branch/PR state before resuming.
 
 | Item | Verified state |
@@ -206,15 +212,15 @@ budget, access policy or second scheduler changed.
    project for reporting is the already approved/created **MathNexa SEO**.
    Keep ShowMe Math Lab and its unrelated TTS service account unchanged.
    Google agreements are complete and all three reporting APIs/client are ready.
-   The verified client is now moved and protected privately. **Current owner
-   step:** complete the separately prepared source consent screens, initially only
+   The verified client is moved/protected privately and GSC API/refresh succeeded.
+   **Current owner step:** finish only the renewed Analytics flow. The GSC grant is
    `webmasters.readonly` under the GSC-authorized identity. Keep the OAuth
    client/token in a private credential manager and designate private output
    outside Git; no token in chat, public repo, Actions log or report branch.
    Request `analytics.readonly` separately for the now-verified GA4 property.
    [GOOGLE_ACCESS](GOOGLE_ACCESS.md) has direct API commands, including a
-   separately tested GSC-only baseline mode that needs no GA4 property. No
-   live direct API request, GA4 baseline or verified conversion event yet; no
+   separately tested GSC-only baseline mode that needs no GA4 property. Live
+   GSC API data is now privately saved; no GA4 baseline or verified conversion yet; no
    Windsor purchase.
    Durable private cloud analytics needs separately approved credential
    hosting/storage within the **one** scheduler.

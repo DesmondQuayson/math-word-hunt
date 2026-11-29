@@ -1,4 +1,8 @@
-# Direct Google access and private baseline
+#**Verified connection update:** GSC exact read-only grant, encrypted token, live domain-property API reports and private saving passed, then a second independent refresh-token-only process passed. The latest report was reopened and a readable private baseline saved. Analytics has no token or callback result: its old tab was absent and its receiver expired. Only Analytics has been renewed for owner approval. See [API verification](GOOGLE_API_VERIFICATION.md). No new GSC consent or credential download is needed.
+
+**Earlier setup/procedure notes below are historical where they say both grants are absent. Current owner action is Analytics only.**
+
+ Direct Google access and private baseline
 
 **Latest checkpoint:** owner completed the approved first GA4 setup. Authorized
 UI verifies MathNexa / MathNexa Website / MathNexa Main Website, main-host stream,
