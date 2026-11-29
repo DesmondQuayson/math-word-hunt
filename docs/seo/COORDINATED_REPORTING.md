@@ -4,6 +4,12 @@ The approved connection is **enabled**. This is deterministic reporting, not
 continuous Codex/Claude or paid AI execution. Production tracking, Ads, consent,
 GTM, payments and access gates were not changed.
 
+**Later evidence checkpoint:** the owner-completed dashboard review now supports
+a separate [bounded private payment baseline](PRIVATE_BILLING_SOURCE.md), and
+historical GSC UI/API parity is verified. These are dated private evidence, not
+new recurring workers. The coordinated Google-only worker remains unchanged and
+does not acquire or refresh Stripe data. Retain its original run/source limits.
+
 ## Verified credential and cost boundary
 
 The owner generated and saved the fine-grained token. The public repository's
@@ -107,8 +113,9 @@ automation or paid model fallback was created.
   three-day processing delay; partial history is labeled separately. Full seven/
   28-day comparison pairs remain unavailable until both periods exist. At this
   checkpoint no complete processed post-QA business day is available, not zero.
-- Verified paid subscriptions remain unavailable. Source identifies an existing
-  read-only Stripe aggregate view, but the current browser cannot access it.
+- The original Google-only run supplied no paid-subscription measurement. Later
+  authorized direct/dashboard reads now establish a separate dated private billing
+  baseline; this does not add Stripe access to the scheduled worker.
   See [private billing source boundary](PRIVATE_BILLING_SOURCE.md).
 - A GSC More sample links CSV and classified inventory were saved privately;
   sample coverage, feed duplicates, social sources and referral limits remain.

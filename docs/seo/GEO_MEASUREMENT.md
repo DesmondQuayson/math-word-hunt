@@ -10,6 +10,12 @@ actual evidence-save time, not a claimed generation timestamp. Locale is en-US;
 US/Missouri geolocation and model version were not verified. No new account,
 terms acceptance, paid execution or additional scheduler was introduced.
 
+Later that day the Copilot consumer URL redirected to a sign-in landing page,
+which said its free service requires a signed-in Microsoft account. No question
+was submitted, so this is only a surface-availability check: it adds no attempted
+or completed prompt to the panel. Private evidence preserves the actual timestamp,
+redirect and visible state. No account, sign-in/terms flow or paid mode was enabled.
+
 Status on 2026-11-27: **not measured**. Twelve fixed prompts exist in
 geo-panel.json. No consumer AI answers have been captured with verified evidence;
 there is no mention/citation percentage, referral baseline or ranking claim.

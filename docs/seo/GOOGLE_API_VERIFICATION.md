@@ -1,5 +1,14 @@
 # Google API verification — November 28, 2026
 
+**November 29 historical UI cross-check:** exact Web/main-host current/prior
+28-day references (October 28–November 24 vs September 30–October 27) and seven-day
+references (November 18–24 vs November 11–17) were rechecked in the authorized UI.
+Saved API clicks/impressions match exactly; CTR/position match displayed rounding.
+Figures and exact date/filter evidence are private. This verifies historical
+parity, not the newest complete processing boundary. GA4 post-QA business history
+remains unavailable on November 29. The separate [payment baseline](PRIVATE_BILLING_SOURCE.md)
+is now dashboard-reconciled; traffic and payments establish no SEO attribution.
+
 Sanitized connection evidence only. Credentials and measurements stay in the
 owner's restricted local AppData `MathNexa/seo-private`, outside Git/OneDrive.
 

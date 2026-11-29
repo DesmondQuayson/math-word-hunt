@@ -29,6 +29,12 @@ links elsewhere. No exhaustive total, domain-authority score, paid conversion
 or existing partner relationship is invented. Remaining current-link verification,
 editorial terms and referral/payment impact remain open. No raw export/counts are public.
 
+A later bounded anonymous GET checked the sampled social source without signing
+in or opening a private profile. It did not verify a MathNexa href; private
+status/fingerprint evidence was saved. This is **unverified**, not an assertion
+that the link is absent. Social/owned links remain distinct from earned editorial
+endorsements, and no referral/payment impact is inferred.
+
 ## Prospects
 
 | Prospect / verified channel | Fit and proposed contribution | Limits / next action |

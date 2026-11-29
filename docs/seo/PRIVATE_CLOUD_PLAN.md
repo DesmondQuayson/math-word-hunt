@@ -15,7 +15,8 @@ retains initial cost, billing correction and natural-expiry evidence.
 | Dispatch credential | Owner saved exact encrypted public secret; Actions write/Metadata read on only private repo, no Contents/user permissions | Renew before actual February 27, 2027 expiration |
 | Complete cloud flow | Public audit, negative contents check, private dispatch, real Google reads, private saving and independent retrieval passed | First actual scheduled delivery still needs observation |
 | One recurring schedule | Existing Monday 07:00 America/Chicago public cron, enabled dispatch; private no cron | Check November 30 event and both remote reports |
-| Business reporting | GSC references private; dated post-QA GA4 history supported separately from comparisons | No eligible processed GA4 day yet; payments await authorized live Stripe aggregates |
+| Business reporting | Historical GSC UI/API parity and bounded private payment baseline verified; GA4 history supported separately from comparisons | No eligible processed GA4 day yet; newest GSC cutoff and attribution remain limited |
+| Billing execution | Owner dashboard reconciliation is a dated one-off, saved/retrieved privately | Fresh unattended Stripe outcomes are not enabled under current grants; preserve key restrictions and never export browser sessions or the broad application secret |
 
 The owner completed credential creation/entry. No token/clipboard value was read.
 MATHNEXA_PRIVATE_REPORTING_ENABLED is true. The existing public coordinator passes
