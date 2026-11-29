@@ -124,10 +124,13 @@ async function main() {
   const pkce = await waiting.generateCodeVerifierAsync();
   const server = createServer();
   await new Promise((done, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', done); });
-  const redirectUri = `http://127.0.0.1:${server.address().port}/oauth2callback`;
+  // Snapshot the bound host: address() becomes null after close, while queued
+  // keep-alive/favicon requests may still reach this handler.
+  const callbackHost = `127.0.0.1:${server.address().port}`;
+  const redirectUri = `http://${callbackHost}/oauth2callback`;
   const url = waiting.generateAuthUrl({ redirect_uri: redirectUri, scope: [SCOPES[kind]], access_type: 'offline', prompt: 'consent', include_granted_scopes: false, state, code_challenge: pkce.codeChallenge, code_challenge_method: 'S256' });
   await save(root, `${kind}-authorization-request.json`, { url, expiresAt: new Date(Date.now() + 30 * 60_000).toISOString(), source: kind });
-  console.log(`OWNER_${kind.toUpperCase()}_CONSENT_REQUIRED http://127.0.0.1:${server.address().port}/start`);
+  console.log(`OWNER_${kind.toUpperCase()}_CONSENT_REQUIRED http://${callbackHost}/start`);
   let used = false;
   let finished = false;
   let completionOk = false;
@@ -135,13 +138,13 @@ async function main() {
   const timeout = setTimeout(() => { server.close(); console.error('AUTHORIZATION_WINDOW_EXPIRED'); process.exitCode = 1; }, 30 * 60_000);
   server.on('request', async (req, res) => {
     res.setHeader('Cache-Control', 'no-store'); res.setHeader('Referrer-Policy', 'no-referrer');
-    if (req.method === 'GET' && req.headers.host === `127.0.0.1:${server.address().port}` && req.url === '/complete' && finished) {
+    if (req.method === 'GET' && req.headers.host === callbackHost && req.url === '/complete' && finished) {
       res.setHeader('Content-Type', 'text/plain; charset=utf-8');
       res.end(completionOk ? 'Read-only authorization and private verification completed. Return control to Codex.' : 'Private verification incomplete. Return control to Codex; do not paste credentials.');
       clearTimeout(completionTimeout); server.close(); return;
     }
-    if (req.method === 'GET' && req.headers.host === `127.0.0.1:${server.address().port}` && req.url === '/start' && !used) { res.writeHead(302, { Location: url }); res.end(); return; }
-    if (req.method !== 'GET' || req.headers.host !== `127.0.0.1:${server.address().port}` || used || !validCallback(req.url, state)) { res.writeHead(400);res.end('Invalid authorization callback.');return; }
+    if (req.method === 'GET' && req.headers.host === callbackHost && req.url === '/start' && !used) { res.writeHead(302, { Location: url }); res.end(); return; }
+    if (req.method !== 'GET' || req.headers.host !== callbackHost || used || !validCallback(req.url, state)) { res.writeHead(400);res.end('Invalid authorization callback.');return; }
     used = true; clearTimeout(timeout);
     try {
       const c = await loadClient(root);

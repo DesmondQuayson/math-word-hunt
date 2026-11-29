@@ -31,28 +31,30 @@ GSC date and numeric parity with the earlier matching UI windows are not newly
 verified. Query suppression/filter aggregation caveats remain. No measurements,
 queries, browser identifiers, customer records or report contents are public.
 
-## Analytics: missing callback, renewed owner step
+## Analytics: verified and independently refreshed
 
-After the owner returned, no Analytics token, connection result or report
-existed. Its former tab was absent and its receiver ended with
-`AUTHORIZATION_WINDOW_EXPIRED`; no callback had reached it. This does not prove
-owner denial or missing property access, but no usable local grant exists.
+The renewed owner flow completed at 03:13:56 UTC November 29 (November 28,
+21:13 CST). It saved a separate DPAPI-encrypted analytics.readonly token,
+validated the scope, refreshed using a new auth client and obtained real
+Analytics Admin and Data API responses. A second independent process repeated
+the refresh-only/API/private-save check at 03:16:40 UTC (21:16 CST).
 
-Only Analytics was restarted with fresh PKCE/state/loopback, requesting
-`analytics.readonly`. The approved account is selected and Google's unverified-app
-notice awaits owner approval. Do not repeat GSC or download another credential.
-One noninteractive `prompt=none` attempt tested reuse of any provider-side grant.
-Google returned **interaction_required**, with no authorization code. The request
-did not approve or broaden access; its receiver remains available for the manual
-Analytics flow. This is the exact remaining Google-side interaction requirement.
-After callback, require actual property/stream/Chicago/USD validation, Data API
-response, fresh-client refresh and private saving. The pre-instrumentation probe
-is diagnostic, not a zero business baseline.
+The latest JSON was reopened locally. Its account parent, selected property ID,
+MathNexa Website name, single matching MathNexa Main Website stream/measurement
+ID, main-host root URI, America/Chicago and USD all matched the approved setup.
+Token/report ACLs are restricted to owner/SYSTEM/admin. Identifiers and Data API
+metrics are not copied here. Search Console was refreshed/read successfully again
+after Analytics, proving its separate grant remains usable.
 
-The helper now redirects completed callbacks to a clean `/complete` page, keeping
-one-time codes out of the finished address/title. The old GSC callback tab was
-closed. Eleven focused tests and syntax checks passed; the real Analytics
-completion/redirect remains pending its callback.
+The Data API request used a pre-instrumentation date solely as an access probe;
+it is not a business baseline or zero-history claim. The actual completion page
+was read and closed. A late local request then exposed a cleanup-only null
+server.address() error after reports were saved; the helper now retains its
+bound host independently of listener state. Focused tests and syntax pass.
+No new consent is required to verify or fix that cleanup.
+
+Previous Analytics callback expiry and interaction_required are resolved history;
+do not repeat either Google grant or download credentials again.
 
 ## Remaining limits
 
@@ -63,6 +65,7 @@ sessions do not establish payments.
 
 External/Testing's usual seven-day refresh-token limit remains explicit. No
 publishing status or permission was changed. PRIVATE_CLOUD_PLAN.md remains a
-proposal: no designated private host, verified allowance/stop-on-budget guard or
-hosted identity proof. No new cost, second scheduler or paid AI was enabled.
+proposal: allowance headroom is now privately verified, but no designated private
+host, repository-specific zero-overage guard or hosted identity proof exists.
+No new cost, second scheduler or paid AI was enabled.
 Production tracking, Ads/CSP, consent and paid gates remain unchanged.

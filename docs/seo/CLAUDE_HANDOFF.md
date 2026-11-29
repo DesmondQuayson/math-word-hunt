@@ -8,7 +8,7 @@ state; this document does not transfer ownership to another assistant.
 
 ## Current branches and execution
 
-### GA4 released; GSC API verified; Analytics callback pending
+### Both Google APIs verified; private cloud setup review pending
 
 The owner completed the approved first GA4 setup. Authorized UI verifies
 MathNexa / MathNexa Website / MathNexa Main Website, `https://mathnexa.com`,
@@ -72,29 +72,32 @@ The baseline helper refuses pre-November-29 GA4 windows rather than treating QA
 or absent history as zeros. November 28 remains excluded. GSC's conservative
 reference periods end November 24 until API freshness is checked.
 
-**Exact remaining grant blocker:** no Analytics token/callback/report exists.
-Its former tab was absent and its receiver ended AUTHORIZATION_WINDOW_EXPIRED;
-this does not establish provider-side denial or missing property permission. Only
-Analytics was renewed and its unverified-app notice is prepared for owner control.
-Noninteractive consent reuse was attempted once; Google returned
-`interaction_required` without an authorization code. No silent grant was available.
-**Current owner step:** finish Analytics-only approval, then verify actual
-Admin/Data API access, refresh and private saving. Do not repeat GSC or download
-credentials again. Completed callbacks now redirect to a clean completion URL;
-its real Analytics completion check is pending. External Testing can expire
-refresh tokens after seven
-days. Windows DPAPI/local refresh does not establish private hosted execution;
-durable publishing status, private cloud credentials/output and billing aggregate
-access remain unresolved. No second scheduler or paid service was enabled.
-[Private cloud plan](PRIVATE_CLOUD_PLAN.md) documents the bounded hosting inventory,
-unavailable plan/billing usage (HTTP 404), conservative runner/storage proposal,
-one-scheduler dispatch design and keyless identity alternative. No suitable
-private repository is designated and no private cloud executor is activated.
+**Analytics is now verified.** The owner reached the clean completion page.
+Encrypted analytics.readonly token, real Admin/Data responses and private saving
+passed at 03:13:56 UTC November 29; an independent process repeated refresh-only
+verification at 03:16:40 UTC. Reopened API metadata matches the MathNexa account,
+MathNexa Website property, MathNexa Main Website stream/measurement ID, root main
+hostname, Chicago and USD. Private report/token ACLs were checked. The Data API
+probe is pre-instrumentation diagnostics, not a zero traffic baseline. GSC was
+rechecked successfully after Analytics. No more Google OAuth consent is needed.
+
+The initial Analytics callback completed and saved data, then a queued request
+hit a local cleanup error because server.address() was null after close. The
+helper now snapshots its bound host before handling requests. Latest focused
+tests/syntax pass; no production runtime or grant was changed for this fix.
+
+**Current owner decision:** review the private repository and new keyless
+read-only identity proposal in PRIVATE_CLOUD_PLAN.md. Authorized GitHub billing
+UI now confirms existing allowance headroom; existing limits were not changed.
+A repository-specific zero-overage guard still needs actual verification before
+any private run. No private repository/identity/cost was created or enabled.
+External Testing's seven-day risk and local-only DPAPI remain; initial refresh
+does not establish durable hosted access. Paid subscriptions remain unavailable.
 
 [Ads assessment](ADS_CSP_ASSESSMENT.md) separates the inherited denied-storage
 image block, unknown quantitative impact and an **unapplied** one-origin staging
 proposal. Production CSP/consent/GTM remain unchanged. Current follow-up branch
-is `codex/seo-google-grant-verification` in `.seo-output/pr49-candidate`; root concurrent
+is `codex/seo-ga4-api-verified` in `.seo-output/pr49-candidate`; root concurrent
 work is untouched. Check remote branch/PR state before resuming.
 
 | Item | Verified state |
@@ -198,7 +201,8 @@ budget, access policy or second scheduler changed.
    improvement, not a ranking, conversion or AI citation effect.
 2. **Direct Google reporting:** the authorized identity can read the GSC domain
    property and the new GA4 account/property/stream. Production GA4 receipt is
-   verified above; a business baseline and read-only API grant are not. The
+   verified above; both read-only API grants now work, while a GA4 business
+   baseline and verified payments remain unavailable. The
    existing GTM Ads destination was not modified or connected to GA4. The
    authenticated GSC UI rechecked the exact 28-day Web
    comparison 2026-10-28–11-24 against 2026-09-30–10-27, then applied a
@@ -206,21 +210,22 @@ budget, access policy or second scheduler changed.
    Counts are reported only in the private conversation, not public files.
    Google's UI warns filtered totals may be partial; do not subtract filtered
    figures from domain-wide totals. The latest date avoids the newest
-   processing days, but final-data status is not API-verified. GA4 sessions,
+   processing days. Final-data API references are now saved; latest cutoff and
+   numeric UI parity have not been rechecked. GA4 business sessions,
    conversion events and payments remain unavailable, not zero.
    GSC-only API authorization is independent of GA4. The accessible Cloud
    project for reporting is the already approved/created **MathNexa SEO**.
    Keep ShowMe Math Lab and its unrelated TTS service account unchanged.
    Google agreements are complete and all three reporting APIs/client are ready.
    The verified client is moved/protected privately and GSC API/refresh succeeded.
-   **Current owner step:** finish only the renewed Analytics flow. The GSC grant is
+   **Both local grants are verified.** The GSC grant is
    `webmasters.readonly` under the GSC-authorized identity. Keep the OAuth
    client/token in a private credential manager and designate private output
    outside Git; no token in chat, public repo, Actions log or report branch.
-   Request `analytics.readonly` separately for the now-verified GA4 property.
+   The separate `analytics.readonly` grant is also verified for that GA4 property.
    [GOOGLE_ACCESS](GOOGLE_ACCESS.md) has direct API commands, including a
    separately tested GSC-only baseline mode that needs no GA4 property. Live
-   GSC API data is now privately saved; no GA4 baseline or verified conversion yet; no
+   GSC and Analytics API data are privately saved; no GA4 business baseline or verified conversion yet; no
    Windsor purchase.
    Durable private cloud analytics needs separately approved credential
    hosting/storage within the **one** scheduler.
