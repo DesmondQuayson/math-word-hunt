@@ -1,5 +1,81 @@
 # Original brief coverage — 2026-11-29
 
+## Current coverage — supersedes setup-pending history below
+
+| Requirement | Status | Evidence | Next action |
+| --- | --- | --- | --- |
+| Claude credential | Verified storage/metadata; API unverified | Private ANTHROPIC_API_KEY created/updated 2026-11-30T03:57:30Z; MathNexa SEO scope/Dec29 expiry; reveal closed, value unread | No credential task; combined bounded-test approval |
+| Spending controls | Verified configuration, exhaustion untested | Claude workspace USD5 saved/reloaded/reopened; fresh private Actions USD0 Stop usage checked; unrelated settings untouched | Recheck included capacity/credits before approved hosted jobs; no purchases |
+| AI-off reporting | Source/local verified; hosted pending | 67 public/40 private tests; unchanged Google worker/config/report job; disabled entrypoint no requests | Disabled coordinated regression after approved merges |
+| One-shot independent of recurring AI | Implemented/disabled, hosted unverified | Owner/manual/main default-false input, exact parent/report marker, normal flags off, full 2,200 microUSD hold and permanent phase counters | One combined merge/regression/probe decision; eligible shared two-slot week |
+| Public-only prompt/private receipt | Implemented and bounded tests; real API pending | Exact reviewed main-content captures, footer contacts excluded; workspace selection and receipt persistence before JSON validation | One approved attempt; fresh-process private retrieval and public privacy check |
+| Restricted draft implementation | Mock-verified; real review/build/staging pending | Exact owner artifact approval and six referenced gates, fixed targets/checks, DRAFT-only CLI | No generated website change now; real review remains required |
+| Single scheduler / first scheduled delivery | Active / waiting | Public workflow active, latest schedule query zero events; private dispatch-only | Verify Nov30 07:00 Chicago actual trigger/audit/dispatch/reports/retrieval/privacy; manual is separate |
+| GEO/GA4/Stripe/backlinks | Preserved evidence / dated waits | Accepted GEO12/citation unknowns; Nov28 QA excluded, no eligible GA4 business day; Stripe dated snapshot; outreach unsent | GA4 earliest conservative Dec2; no better-answer rerun, attribution claim or sending |
+
+See [readiness report](AI_WORKER_READINESS_REVIEW.md) for heads, merge order,
+test/rollback and limitations. Only next owner task is combined approval, not
+workspace/key/paste setup. Original requirement rows/history remain below.
+
+## Historical coverage checkpoints
+
+## Latest provider-control checkpoint
+
+Approved MathNexa SEO Claude workspace now exists (displayed US workspace geo),
+with USD 5 **Monthly spend limit** saved, full-reload readback and reopened editor
+value verified. Notification control is separate/unset. Provider API documents
+blocking at that limit; no live exhaustion test. Existing org/Default controls
+unchanged. API credits/expiry privately verified; no purchase/recharge enabled.
+No saved payment method/recharge configuration displayed; internal recharge flag
+not queried. Workspace geo is not an assertion of US-only inference.
+
+Scoped key form and PRIVATE ANTHROPIC_API_KEY secret form are prepared, unsubmitted;
+owner generation/copy/paste/Add secret is the next step. Credentials, exact
+balances/IDs and private evidence stay outside public Git. Actual scoped API
+access/hosted AI and key expiry remain unverified. All execution gates off;
+no key/merge/API call/deployment/outreach. Reuse 65 public/36 private checks.
+See [readiness report](AI_WORKER_READINESS_REVIEW.md); previous approval request
+for workspace creation is now fulfilled and must not be repeated.
+
+## Latest review checkpoint
+
+[Concrete readiness review](AI_WORKER_READINESS_REVIEW.md) supersedes initial AI
+design details below. Actual public/private PR source was inspected and fixed;
+65 public / 36 private tests pass. Google worker/config and existing report job
+match main. Public monitor now commits shared lease+report with its existing
+token; private AI has anonymous public read only, no new public-write credential.
+Remote one-use attempts, append-only budget/lease checks, evidence provenance,
+private source captures and actual owner approval receipts are implemented and
+tested with fixtures. Authenticated Console and its controls are now observed;
+dedicated USD 5 stop/future key model access, live Claude, hosted AI and a real
+reviewed artifact remain **blocked/unverified**. Next owner decision: approve
+the prepared free MathNexa SEO workspace plus enforced USD 5 monthly stop, with
+AI still off and no purchase/key/merge/activation approval.
+No schedule, production, data-source setup, accepted GEO sample or cost control
+changed. Earlier synthetic remote proof stays dated component evidence.
+
+## Preserved implementation checkpoint
+
+Latest extension: [AI_GROWTH_WORKER](AI_GROWTH_WORKER.md). Owner approved an
+eventual USD 5/month Claude API workload with **live AI disabled** during mock
+development; GitHub overage remains USD 0 Stop usage. Earlier no-paid-model
+statements describe earlier checkpoints. No key, payment or live call occurred.
+
+| Added requirement | Status | Evidence | Next action |
+| --- | --- | --- | --- |
+| Optional private AI drafting stage | Partial / disabled | Private draft PR #1 adds optional public-source research, strict suggestions, original copy and unsent editorial outreach; existing Google job unchanged | Review both drafts; keep live execution off |
+| Remote atomic cost/proposal reservations and shared limit | Verified in mocks and synthetic Git proof | Public lease-aware coordinator retains initial 3/3 and weekly two; private CAS records cost plus receipt before provider attempt. Synthetic private commit 339700410a44185345b77126c8bfd89187eb4361 saved draft/ledger, rejected stale CAS and passed fresh-process retrieval | Review contract and live genesis controls before activation; sequential cross-repo failure may consume slots without spending |
+| Bounded Claude adapter and USD 5 allowance | Partial / disabled | One count + one Message attempt, conservative two-month holds, no retries/refunds/recharge/fallback, null checked-in provider settings | Verify exact model/pricing and enforceable dedicated workspace USD 5 cap, secure credential and host controls; counter is not account-wide cap |
+| Draft-to-branch/checks/draft-PR automation | Partial | External review packet, two fixed content paths, pinned base/hash, text-only JSX, isolated worktree, fixed checks and DRAFT PR path; command effects mocked | Actual human review and eligible shared capacity precede app diff; build/staging/production approval remain pending |
+| Injection/privacy/protected-target defenses | Verified in bounded tests | Reject public workflow, arbitrary output/commands/paths, protected URLs, redirects, stale/changed sources, unsupported math/grade/commercial claims, overlap, corrupt budget, concurrency and repeat attempts | Human fact/source/originality checks remain necessary; never forward private reports |
+| Durable Claude continuation | Verified | Isolated public/private branches, draft PRs, runbook and handoff record ownership and activation/rollback gates | Claude confirms Codex stopped and reconciles refs; restored quota does not transfer ownership |
+
+62 public tests and 24 private tests pass; private count includes six existing
+Google tests. Remote proof uses synthetic source/fact/date fixtures and mocked
+model: **not** hosted AI, live Claude, new GEO measurement or staging evidence.
+No production content, schedule, Ads/tracking/consent/gates, accepted GEO sample,
+dated payment snapshot or completed setup changed.
+
 Reference: MathNexa_Codex_Start_Claude_Continue_SEO_AEO_GEO_Prompt.txt, sections
 1–19; the owner's later priorities preserve its scope. The clarification that
 devices may be off/disconnected requires hosted execution. The original document
