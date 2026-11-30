@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "kind": "mathnexa-public-seo",
   "publicDataOnly": true,
-  "generatedAt": "2026-11-29T09:55:11.462Z",
+  "generatedAt": "2026-11-30T04:32:16.240Z",
   "mode": "live",
-  "sourceCommit": "49925a3f7236e109a0e311869c8e0e50b104d390",
-  "runUrl": "https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46249715391",
+  "sourceCommit": "f32f2eb939cd824a886cd458a234ff2a1fcbbde3",
+  "runUrl": "https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46353838618",
   "timezone": "America/Chicago",
   "status": "Verified",
   "audit": {
     "schemaVersion": 1,
-    "observedAt": "2026-11-29T09:55:06.569Z",
+    "observedAt": "2026-11-30T04:32:09.980Z",
     "requestsUsed": 12,
     "requestLimit": 30,
     "complete": true,
@@ -272,13 +272,13 @@
     "findings": []
   },
   "freshness": {
-    "observedAt": "2026-11-29T09:55:06.569Z",
-    "ageHours": 0.0013591666666666667,
+    "observedAt": "2026-11-30T04:32:09.980Z",
+    "ageHours": 0.001738888888888889,
     "live": true
   },
   "comparison": {
-    "previousObservedAt": "2026-11-29T09:40:39.343Z",
-    "daysBetweenObservations": 0.010037337962962963,
+    "previousObservedAt": "2026-11-29T09:55:06.569Z",
+    "daysBetweenObservations": 0.7757339236111112,
     "comparableWeeklySnapshot": false,
     "newFindingIds": [],
     "note": "Point-in-time public checks only. This is not a seven-day traffic or revenue comparison."
@@ -299,6 +299,10 @@
     "limit": 3,
     "used": 3
   },
+  "proposalReservations": {
+    "used": 0,
+    "note": "Held AI draft slots share this cap; drafts and costs are private. Held slots are not refunded on uncertain failure."
+  },
   "ledger": [
     {
       "id": "https://showme.mathnexa.com/sitemap.xml#http-401",
@@ -308,7 +312,7 @@
       "firstSeenAt": "2026-11-27T10:13:50.205Z",
       "lastSeenAt": "2026-11-27T10:15:40.093Z",
       "status": "expected-access-control",
-      "checkedAt": "2026-11-29T09:55:06.569Z",
+      "checkedAt": "2026-11-30T04:32:09.980Z",
       "resolutionEvidence": "docs/showme-access-gate.md"
     },
     {
@@ -319,7 +323,7 @@
       "firstSeenAt": "2026-11-27T10:13:50.205Z",
       "lastSeenAt": "2026-11-27T10:15:40.093Z",
       "status": "expected-access-control",
-      "checkedAt": "2026-11-29T09:55:06.569Z",
+      "checkedAt": "2026-11-30T04:32:09.980Z",
       "resolutionEvidence": "docs/showme-access-gate.md"
     }
   ],

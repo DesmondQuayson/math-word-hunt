@@ -1,6 +1,6 @@
 # MathNexa public SEO check
 
-Observed: 2026-11-29T09:55:06.569Z. Generated: 2026-11-29T09:55:11.462Z. Mode: live.
+Observed: 2026-11-30T04:32:09.980Z. Generated: 2026-11-30T04:32:16.240Z. Mode: live.
 Technical check: **Verified**. Requests: 12/30.
 Scope: anonymous public HTML and crawl metadata. No private analytics, customer data, model calls, or production changes.
 
