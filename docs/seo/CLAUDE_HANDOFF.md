@@ -1,5 +1,61 @@
 # MathNexa SEO / AEO / GEO / backlinks handoff
 
+## Latest checkpoint — approved Claude workspace/control setup complete
+
+November 29, America/Chicago. Owner approved only fee-free workspace creation
+and USD 5 monthly stop. **MathNexa SEO** was created with displayed United States
+workspace geo. Its dedicated **Monthly spend limit USD 5** was saved, read after
+full reload, then reopened in editor with value 5. This is separate from Email
+notifications (unset). Existing organization/Default settings were read back
+unchanged. No creation charge/purchase/payment-method change appeared; credits
+and invoice history stayed unchanged. No model use/key generation occurred.
+
+[Current readiness report](AI_WORKER_READINESS_REVIEW.md) explains enforcement:
+provider contract blocks requests at the set workspace limit (HTTP 400), reset
+monthly at 00:00 UTC, unlike an email budget. No live saturation/inference test
+was performed and no race/overshoot guarantee is claimed. Only the correctly
+scoped workspace key receives this limit, not unrelated organization traffic.
+Keep the private workload ledger/attempt limits. Workspace geo United States
+does not mean US-only inference: Global default/any geo remains unchanged.
+
+Existing promotional credit covers Claude API and can fund the eventual bounded
+test before its expiry. Balance/expiry/workspace ID/billing details are private:
+C:/Users/quays/AppData/Local/MathNexa/seo-private/claude-workspace-verification-2026-11-29.json.
+That minimal report was saved and independently reread; do not publish it.
+No recharge enabled/configured; credit-only billing has no saved payment method
+or recharge-control displayed. Internal recharge flag was not queried. No credit
+purchase, paid service, limit increase or unrelated billing change.
+
+### Exact next owner-only action
+
+Two forms are ready: Claude key **mathnexa-seo-worker**, **MathNexa SEO only**,
+no Admin API, existing owner-linked identity, default 30-day expiry (actual
+expiration pending generation); PRIVATE GitHub Actions secret form named
+**ANTHROPIC_API_KEY**, Secret empty:
+https://github.com/DesmondQuayson/mathnexa-private-reports/settings/secrets/actions/new.
+
+Owner alone generates/copies, directly pastes into the private Secret field,
+clicks Add secret, closes the reveal, and returns control. Do not read/display/
+log clipboard or key, ask for it in chat, or generate/save a key on the owner's
+behalf. No key exists from this agent's work. GitHub private status and absence
+of prior secret/enable variable were verified by name-only API/CLI.
+
+After owner return: verify secret/key metadata, precise workspace/no-Admin scope
+and actual expiration without value access; update private evidence and present
+separate normal-check merge/controlled-hosted-test decision. Do not infer that
+credential storage grants live-test, merge, publication or outreach permission.
+Public #71 must precede private #1 if later approved. All live flags/config stay
+disabled; do not change hostControlsVerified or pricing/model fields yet.
+
+One Monday scheduler, GitHub USD 0 stop, Google reporting/Stripe snapshot,
+accepted GEO baseline/citation unknowns, shared initial/weekly limits, Ads,
+tracking, consent and paid gates remain intact. No new source/app change;
+65 public/36 private tests remain valid and were not repeated for documentation.
+No PR merge, workflow dispatch, Claude API test/inference, production release or outreach.
+Earlier setup-approval/sign-in blockers below are historical, not new requests.
+
+---
+
 ## Newest checkpoint — implementation readiness review, November 29
 
 Read [AI_WORKER_READINESS_REVIEW](AI_WORKER_READINESS_REVIEW.md) first: one

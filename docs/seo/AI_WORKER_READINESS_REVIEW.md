@@ -1,5 +1,66 @@
 # AI worker readiness review — November 29, 2026
 
+## Latest approved control setup — completed
+
+Owner authorized only workspace creation (no extra fee) and USD 5 spending
+control, not key generation/merges/model calls/publication. **MathNexa SEO** was
+created in the displayed **United States** workspace geo. No payment/purchase/
+upgrade step or workspace creation charge appeared; billing/credits/invoice
+history remained unchanged after creation. No inference or key was created.
+
+The dedicated **Monthly spend limit = USD 5** was saved, verified after a full
+page reload, then reopened in its editor, which still showed 5 for MathNexa SEO.
+It is the provider's spending-limit control, separate from Email notifications,
+which remains unset. Existing organization and Default workspace settings were
+read back unchanged. Reset shown is December 1, 2026 UTC; limits are calendar
+monthly. The API contract rejects requests at a set workspace spend limit,
+rather than merely notifying. [Enforcement contract](https://platform.claude.com/docs/en/api/rate-limits).
+
+Existing promotional credit is available and its listed coverage includes Claude
+API, sufficient for the eventual USD 0.0022 bounded attempt before its privately
+recorded expiry. No credit was purchased. Credits still count toward spend caps;
+they share the organization pool and expire on a different cycle from the UTC
+monthly cap. [Credit/cap behavior](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers).
+Actual credit balance/expiry, workspace ID and billing details are only in
+C:/Users/quays/AppData/Local/MathNexa/seo-private/claude-workspace-verification-2026-11-29.json,
+saved and independently reread. Do not copy that private file into Git.
+
+Recharge was not enabled/configured. The existing credit-only billing view shows
+no saved payment method and no recharge configuration control; no payment method
+or billing setting was added. This is UI evidence, not a queried internal
+auto-reload flag. No payment/recharge action is needed for existing API credits.
+
+Enforcement limits: no live cap-exhaustion/HTTP-400 test is authorized or performed;
+readback plus the API contract establishes configured blocking behavior, not a
+measured race/overshoot guarantee. Only requests actually scoped to MathNexa SEO
+receive this workspace cap; it is not an account-wide cap. Keep private durable
+reservations, one-use attempts and no retry/fallback. United States workspace
+geo is verified; inference remains Global by default/any geo allowed, unchanged.
+Do not claim US-only inference. Actual scoped-key/API grant remains unverified.
+
+### Owner-only credential step now prepared
+
+- Claude key form: Name **mathnexa-seo-worker**, Scope **MathNexa SEO only**, no
+  Admin API, linked to the existing owner identity; default expiry **30 days**
+  (prospective UI date December 29). Actual expiry must be recorded after owner
+  generation. A user-linked key also deactivates if that identity leaves the org.
+- Exact destination: PRIVATE **DesmondQuayson/mathnexa-private-reports → Settings
+  → Secrets and variables → Actions → New repository secret**. Name is prepared
+  as **ANTHROPIC_API_KEY**, value blank. No existing secret is overwritten.
+- Owner alone generates/copies the key, pastes it directly into that Secret field,
+  clicks Add secret, closes the key reveal, and returns control. Never chat or
+  agent clipboard inspection. No key has been generated or saved by the agent.
+- After return: verify only secret/key metadata and scope/expiry, then present
+  the next separate merge/controlled-test decision. **No live requests yet.**
+
+All application/source enable flags remain false, private enable variable absent,
+both PRs still draft/unmerged, one scheduler preserved. Prior 65 public/36 private
+tests are reused: only docs/control setup changed. No key, merge, live hosted/API
+test, deployment, outreach, new paid service or GitHub budget change occurred.
+The historical readiness review below is superseded on this completed setup.
+
+---
+
 **Ready for review as disabled code; not ready for live Claude execution.**
 No merge, deployment, API call, credit purchase, new credential, workflow run,
 permission expansion or budget/schedule change was performed during this review.

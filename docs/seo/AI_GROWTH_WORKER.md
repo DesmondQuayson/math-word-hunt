@@ -7,8 +7,10 @@ existing token; private AI reads public state anonymously. Do NOT create the
 previously proposed MATHNEXA_PUBLIC_DRAFT_TOKEN. No dispatch-token expansion.
 Real remote owner approval/source/cost/attempt guards replace boolean-only review.
 65 public / 36 private tests pass. Live execution and all flags remain disabled;
-Console is now authenticated; a dedicated enforced USD 5 stop remains unconfigured.
-Only its prepared workspace/stop setup is awaiting approval; no repeat sign-in.
+Approved MathNexa SEO workspace and USD 5 provider Monthly spend limit are now
+saved, verified after full reload and reopened editor. Only owner-scoped key
+generation/private secret entry is next. No repeat workspace/sign-in/credit step.
+No live cap test or inference; actual key/API access remains unverified.
 The initial-design activation checklist below is historical where it conflicts
 with the current readiness review and newest handoff checkpoint.
 

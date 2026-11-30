@@ -1,5 +1,23 @@
 # Original brief coverage — 2026-11-29
 
+## Latest provider-control checkpoint
+
+Approved MathNexa SEO Claude workspace now exists (displayed US workspace geo),
+with USD 5 **Monthly spend limit** saved, full-reload readback and reopened editor
+value verified. Notification control is separate/unset. Provider API documents
+blocking at that limit; no live exhaustion test. Existing org/Default controls
+unchanged. API credits/expiry privately verified; no purchase/recharge enabled.
+No saved payment method/recharge configuration displayed; internal recharge flag
+not queried. Workspace geo is not an assertion of US-only inference.
+
+Scoped key form and PRIVATE ANTHROPIC_API_KEY secret form are prepared, unsubmitted;
+owner generation/copy/paste/Add secret is the next step. Credentials, exact
+balances/IDs and private evidence stay outside public Git. Actual scoped API
+access/hosted AI and key expiry remain unverified. All execution gates off;
+no key/merge/API call/deployment/outreach. Reuse 65 public/36 private checks.
+See [readiness report](AI_WORKER_READINESS_REVIEW.md); previous approval request
+for workspace creation is now fulfilled and must not be repeated.
+
 ## Latest review checkpoint
 
 [Concrete readiness review](AI_WORKER_READINESS_REVIEW.md) supersedes initial AI
