@@ -1,5 +1,24 @@
 # Original brief coverage — 2026-11-29
 
+## Current coverage — supersedes setup-pending history below
+
+| Requirement | Status | Evidence | Next action |
+| --- | --- | --- | --- |
+| Claude credential | Verified storage/metadata; API unverified | Private ANTHROPIC_API_KEY created/updated 2026-11-30T03:57:30Z; MathNexa SEO scope/Dec29 expiry; reveal closed, value unread | No credential task; combined bounded-test approval |
+| Spending controls | Verified configuration, exhaustion untested | Claude workspace USD5 saved/reloaded/reopened; fresh private Actions USD0 Stop usage checked; unrelated settings untouched | Recheck included capacity/credits before approved hosted jobs; no purchases |
+| AI-off reporting | Source/local verified; hosted pending | 67 public/40 private tests; unchanged Google worker/config/report job; disabled entrypoint no requests | Disabled coordinated regression after approved merges |
+| One-shot independent of recurring AI | Implemented/disabled, hosted unverified | Owner/manual/main default-false input, exact parent/report marker, normal flags off, full 2,200 microUSD hold and permanent phase counters | One combined merge/regression/probe decision; eligible shared two-slot week |
+| Public-only prompt/private receipt | Implemented and bounded tests; real API pending | Exact reviewed main-content captures, footer contacts excluded; workspace selection and receipt persistence before JSON validation | One approved attempt; fresh-process private retrieval and public privacy check |
+| Restricted draft implementation | Mock-verified; real review/build/staging pending | Exact owner artifact approval and six referenced gates, fixed targets/checks, DRAFT-only CLI | No generated website change now; real review remains required |
+| Single scheduler / first scheduled delivery | Active / waiting | Public workflow active, latest schedule query zero events; private dispatch-only | Verify Nov30 07:00 Chicago actual trigger/audit/dispatch/reports/retrieval/privacy; manual is separate |
+| GEO/GA4/Stripe/backlinks | Preserved evidence / dated waits | Accepted GEO12/citation unknowns; Nov28 QA excluded, no eligible GA4 business day; Stripe dated snapshot; outreach unsent | GA4 earliest conservative Dec2; no better-answer rerun, attribution claim or sending |
+
+See [readiness report](AI_WORKER_READINESS_REVIEW.md) for heads, merge order,
+test/rollback and limitations. Only next owner task is combined approval, not
+workspace/key/paste setup. Original requirement rows/history remain below.
+
+## Historical coverage checkpoints
+
 ## Latest provider-control checkpoint
 
 Approved MathNexa SEO Claude workspace now exists (displayed US workspace geo),

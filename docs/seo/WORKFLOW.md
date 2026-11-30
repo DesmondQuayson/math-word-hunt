@@ -1,5 +1,16 @@
 # MathNexa SEO workflow
 
+## Current manual AI test boundary
+
+[Readiness report](AI_WORKER_READINESS_REVIEW.md) defines the pending combined
+approval. Default-false workflow_dispatch `ai_probe` is owner/manual/main only,
+reserves the SAME shared two slots, and binds exact public parent/report marker.
+Normal public reservation/private config stay false, recurring variable absent.
+Fresh private profile and permanent attempts allow at most one count/Message
+with USD0.0022 full hold; private provider receipt precedes output validation.
+No merge/hosted/Claude test yet. Preserve sole Monday schedule and unchanged
+Google reporting. Historical recurring-activation steps do not apply to this probe.
+
 ## Execution requirement
 
 The owner clarified on November 26, 2026 that “offline” means **continue while

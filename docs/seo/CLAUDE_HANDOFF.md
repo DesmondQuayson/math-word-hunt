@@ -1,5 +1,81 @@
 # MathNexa SEO / AEO / GEO / backlinks handoff
 
+## Current checkpoint — secret verified, one-shot approval packet ready
+
+November 29, America/Chicago. Supersedes setup-pending/recurring-activation
+instructions below; older entries are history, not repeated owner tasks.
+
+Owner saved PRIVATE **ANTHROPIC_API_KEY**. CLI and signed-in repository listing
+verify name/placement, created/updated **2026-11-30T03:57:30Z**. Reveal closed
+without reading/capturing its contents. Console key **mathnexa-seo-worker** shows
+**MathNexa SEO** scope, expiration **December 29, 2026** (UI date, exact instant
+unavailable); no-Admin creation scope. No clipboard/key/Secret value read/logged.
+Saved-value correspondence is owner-confirmed; actual API validity untested.
+Do not generate or ask for paste again. Renew before December 29 with same
+scope/private secret and owner-only entry; verify metadata and separately
+approved connection. Old-key retirement requires owner authorization.
+
+Fresh GitHub readback: private-repository Actions **USD 0**, **Stop usage when
+budget limit is reached checked**, Usage blocked status; canceled editor without
+saving. Included capacity is a separate hosted gate. Claude dedicated USD 5 stop
+remains saved/reloaded/reopened, credits eligible before private expiry; no
+purchase/recharge/unrelated change or live exhaustion/overshoot claim. Existing
+dispatch token remains Actions RW/Metadata R, no Contents, February 27 expiry.
+
+Fixed readiness gap: a bounded test previously required recurring activation.
+New default-false **owner/manual/main ai_probe** uses public monitor's atomic
+two-slot lease/report and exact run/source marker. Private worker requires
+successful owner parent, normal config/recurring variable off, private profile
+controls <=24h. Schedule/replay/mismatch rejects; permanent request/phase receipts
+prevent retries across interruptions/weeks/months. Explicit workspace header on
+free count precedes paid Message. Minimal provider receipt is saved privately
+before generated JSON validation; holds/receipt survive rejection. No API call.
+
+Prepared disabled profile, two reviewed public main-content captures and real
+empty-genesis/fact proposal in protected AppData; independently reread. Footer
+contacts excluded; exact hashes/freshness rechecked. No editorial source, so this
+probe generates no outreach. Public copy already says Grades 1–8; later usefulness
+review is still required. Private ai-growth-state branch absent, no remote genesis.
+
+**67 public / 40 private tests pass**, including unchanged Google worker/config/
+report job. Local disabled entrypoint exits before provider/storage. Reviewed
+executable heads: public #71 **fbb45b404090c2f071252a3b8ca67b780b17ac4e**, private
+#1 **fe4a8ee6aefd18fe0290b1ccafdd2e86cf2b6bd7**. A public reference-only docs commit
+follows; final immutable PR heads appear in approval reply/GitHub metadata. Bases
+unchanged (01d8329/fa66876). Both draft/unmerged. Previous editing turn stopped;
+no parallel editing agent. Unrelated root work intact.
+
+[Read the combined readiness report](AI_WORKER_READINESS_REVIEW.md). Single next
+decision: normal-check **public #71 first/private #1 second** merges, disabled
+public→private Google regression, then exactly one hosted manual probe after
+fresh controls/source/fact/credit and eligible two-slot checks; initialize private
+genesis once, independently retrieve. At most one free count + one Haiku 5.5
+Message; **USD 0.0022 full reservation** (12k/2k tokens, USD 0.10/0.50 per MTok),
+within USD 5 workspace cap; retrieve actual private receipt/output or uncertainty,
+inspect public-log privacy. All recurring flags stay off. No merge, dispatch or
+Claude request was authorized by secret storage. Actual model/hosted receipt and
+generated app build/staging/real draft PR remain unverified.
+
+Rollback: cancel probe, leave input false, retain holds/evidence; no retry/refund/
+reset. Preserve Google/single scheduler. Revert reviewed integration only if
+reporting regresses; no production publication/outreach. Initial shared 3/3 stays
+exhausted; later weekly two are shared with all manual/automatic work, not extra.
+Public 432326706 active; private 434291811 dispatch only. Latest schedule query
+zero events; first Nov30 07:00 CST/13:00 UTC verification remains separate from
+manual tests. Accepted GEO12/citation unknowns, Stripe dated baseline, unsent
+backlinks and GA4 Nov28 QA exclusion preserved; first conservative business-data
+check Dec2. Tracking, Ads, consent, subscriptions and paid gates unchanged.
+
+Private evidence: `claude-secret-verification-2026-11-29.json`,
+`claude-probe-prepared.json`, existing `claude-workspace-verification-2026-11-29.json`
+in established protected AppData MathNexa/seo-private. No credential values in
+these metadata files or public Git. Operator-only prepare/init-once/retrieve
+helpers documented in private ai/README.md; never import fixtures into live state.
+
+---
+
+## Historical checkpoints (superseded where noted above)
+
 ## Credential handoff checkpoint — owner key created, secret save pending
 
 Owner reports the MathNexa SEO workspace-scoped Claude key was generated and

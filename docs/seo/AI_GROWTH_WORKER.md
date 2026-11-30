@@ -1,5 +1,14 @@
 # AI growth worker — disabled development, November 29, 2026
 
+**Current one-shot preparation:** [readiness report](AI_WORKER_READINESS_REVIEW.md)
+supersedes historical activation steps below. Scoped private secret and expiry
+metadata are verified, reveal closed. New default-false owner/manual/main probe
+keeps recurring switches OFF, binds exact public run/report, and consumes the
+same shared two slots and permanent USD0.0022 cost/phase holds. Private provider
+receipt saves before JSON validation. 67 public/40 private tests pass; no live
+call/merge/hosted proof yet. Only pending owner decision is the combined normal-
+check public-first/private-second merge, disabled regression and one-shot test.
+
 **Current review supersedes the initial design below:**
 [AI_WORKER_READINESS_REVIEW](AI_WORKER_READINESS_REVIEW.md) records actual code
 findings and fixes. Public monitor now commits lease+report atomically using its
