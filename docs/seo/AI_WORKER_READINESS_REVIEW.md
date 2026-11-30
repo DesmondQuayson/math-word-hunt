@@ -79,20 +79,29 @@ A notification, prepaid balance, or local counter does not prove that stop.
 [Spend-limit enforcement](https://platform.claude.com/docs/en/api/rate-limits),
 [workspace controls](https://platform.claude.com/docs/en/manage-claude/workspaces).
 
-**Actual account control is unverified and blocked:** direct navigation to
-https://platform.claude.com/settings/spend-limits showed a sign-in/Commercial
-Terms page, not organization settings. No existing authenticated Console
-organization, model entitlement, balance, minimum limit or stop setting was
-available. No setting or term was submitted. If USD 5 is unavailable, or balance
-would require buying credits, stay off and report the exact reason/cost instead
-of substituting another control. Purchases remain outside this review.
+**Final account observation supersedes the earlier sign-in blocker:** Console
+is now authenticated and an enrollment-completed receipt was visible. No sign-in
+repetition is needed. The agent did not click Buy credits or Link and claim.
+Funding details/expiry are recorded privately, not in this public document; no
+indefinite funding/renewal assumption. No payment method or API key was created.
+
+Actual Spend limits and workspace inventory were inspected: only Default is
+present; its limit is unset and the existing organization limit does not provide
+the required isolated USD 5 stop. The workspace limit form accepts 5 and enables
+submission. It was CLOSED WITHOUT SAVING; neither Default nor organization limits
+were altered. A dedicated **MathNexa SEO** workspace form is prepared, United
+States default region, but not submitted. The backend USD 5 stop remains
+**unconfigured/unverified** until approved setup and readback; model access under
+its future workspace key also remains unverified. Do not buy credits or silently
+substitute a notification/local counter.
 
 ## Exact owner-only steps and permission boundaries
 
-1. **Next action only:** sign into the correct existing Claude Console account
-   on the prepared Spend limits tab, handling any required terms yourself, then
-   return control. Do not create a key, buy credits or enable AI yet. Read-only
-   organization/workspace/limit/model verification can then continue.
+1. **Next approval only:** create the free dedicated **MathNexa SEO** workspace
+   (prepared United States default region) and set/read back its enforced
+   **USD 5 monthly spend limit**, preserving organization/Default limits. Keep
+   every execution flag off. No purchase, auto-reload, API key, merge or model
+   call is included in this approval. Existing authenticated access is reused.
 2. Later, after verified controls and separate activation approval: generate a
    key scoped only to the dedicated workspace. Owner enters it directly into
    private mathnexa-private-reports Actions secret **ANTHROPIC_API_KEY**; no chat,
@@ -153,8 +162,9 @@ candidate→probe→promotion and previous-deployment rollback procedure.
 
 ## Still mocked or unverified
 
-- Live Claude account access, enforceable USD 5 control, available credit and API
-  model capabilities/receipt; no paid call or hosted AI run.
+- Authenticated Console/account controls and existing funding were observed;
+  dedicated enforced USD 5 control and future workspace-key model capabilities/
+  actual API receipt remain unverified. No paid call or hosted AI run.
 - New owner-review and source revalidation guard cases use API fixtures; no real
   artifact approval was manufactured. Full content truth/originality is human work.
 - Git/worktree/npm-check/push/PR effects in automation tests are mocked. Local

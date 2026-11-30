@@ -7,7 +7,8 @@ existing token; private AI reads public state anonymously. Do NOT create the
 previously proposed MATHNEXA_PUBLIC_DRAFT_TOKEN. No dispatch-token expansion.
 Real remote owner approval/source/cost/attempt guards replace boolean-only review.
 65 public / 36 private tests pass. Live execution and all flags remain disabled;
-account-specific USD 5 controls are blocked on Claude Console sign-in, not verified.
+Console is now authenticated; a dedicated enforced USD 5 stop remains unconfigured.
+Only its prepared workspace/stop setup is awaiting approval; no repeat sign-in.
 The initial-design activation checklist below is historical where it conflicts
 with the current readiness review and newest handoff checkpoint.
 

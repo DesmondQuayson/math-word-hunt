@@ -21,7 +21,7 @@ transfer or quota/ledger reset when consumer usage returns.
 | Merge order | Public #71 first, private #1 second, normal checks and explicit approval, ALL enable flags false. Neither merge is authorized/performed yet. |
 | Existing reporting | worker.mjs/report-config.json unchanged; complete existing report job matches main. Latest private manual run 46249768500 still successful on fa66876. No new hosted run invoked, no scheduled event observed. |
 | Tests / implementation | 65 public / 36 private tests pass; actual source reviewed. Tests now cover authentic-review protocol, source provenance, saved captures, per-phase remote attempt reservations, clock/month expiry, CAS reset and append-only shared leases. Git/check/PR and approval service effects remain mocked. |
-| Provider | Current docs verify claude-haiku-5-5 and standard USD 0.10/0.50 per MTok for <=100k prompts. Prepared adapter restricts that model/rate/API version with disabled thinking/low effort. Actual account access and USD 5 enforced limit NOT verified; checked-in model/prices still null and live execution disabled. |
+| Provider | Current docs verify claude-haiku-5-5 and standard USD 0.10/0.50 per MTok for <=100k prompts. Prepared adapter restricts that model/rate/API version with disabled thinking/low effort. Authenticated Console now observed; dedicated enforced USD 5 limit/future key model access NOT verified. Checked-in model/prices still null; execution disabled. |
 
 Both PR descriptions were rewritten for the final implementation. OPEN/DRAFT
 status and unchanged main bases were verified again; both isolated worktrees
@@ -51,17 +51,25 @@ and remote main before push. It remains disconnected from hosted AI.
 
 ### Actual next owner step and exact resume point
 
-The Claude Console Spend limits page was opened but shows sign-in/Commercial
-Terms, not an authenticated organization. **Owner signs into the correct
-existing Console account and handles any required terms, then returns control.**
-No key creation, credit purchase, limit change or activation is requested now.
-The prepared tab is https://platform.claude.com/settings/spend-limits.
+Console is now authenticated and shows completed enrollment; do not ask the
+owner to repeat sign-in/terms. Agent did not submit Buy credits or Link and claim.
+Funding/control details and expiry are private at
+C:/Users/quays/AppData/Local/MathNexa/seo-private/claude-control-readiness-2026-11-29.json.
+Spend-limit/workspace inventory shows only Default; no dedicated USD 5 stop.
+The monthly-limit form accepts 5; it was closed without saving. Existing
+organization/Default settings are unchanged. The free **MathNexa SEO** workspace
+form is prepared (United States default), NOT submitted.
 
-After control returns, inspect correct organization/dedicated workspace, actual
-USD 5 enforced monthly stop and reset, auto-reload off, existing balance and
-model capability/access READ-ONLY. Do not assume documentation proves account
-configuration, use Default Workspace exceptions, alter unrelated limits or buy
-credits. If USD 5/balance blocks, report actual reason/cost. No live calls until
+**Next owner approval:** create that free dedicated workspace and configure/read
+back an enforced USD 5 monthly spend limit, preserving other limits. Keep AI off;
+no key, purchase, auto-reload, model call, merge or deployment in that approval.
+Prepared tab: https://platform.claude.com/settings/workspaces/new.
+
+After approval, create only the named workspace, set USD 5 and verify actual
+readback/reset and key-binding controls; no organization/Default limit edit.
+Do not assume documentation/form validity proves configured enforcement, ignore
+credit expiry, alter unrelated settings or buy credits. If USD 5/balance blocks,
+report actual reason/cost. No live calls until
 separate controlled-test approval. Future owner-only key generation/secure entry
 is ANTHROPIC_API_KEY in PRIVATE repo Actions secrets, never chat or Pro/browser
 credentials. No additional public-write secret is needed. Dispatch token stays

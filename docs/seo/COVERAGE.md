@@ -9,9 +9,11 @@ match main. Public monitor now commits shared lease+report with its existing
 token; private AI has anonymous public read only, no new public-write credential.
 Remote one-use attempts, append-only budget/lease checks, evidence provenance,
 private source captures and actual owner approval receipts are implemented and
-tested with fixtures. Actual account model access/USD 5 stop, live Claude,
-hosted AI and a real reviewed artifact remain **blocked/unverified**. Console
-sign-in is the next owner-only step; no merge/activation approval yet.
+tested with fixtures. Authenticated Console and its controls are now observed;
+dedicated USD 5 stop/future key model access, live Claude, hosted AI and a real
+reviewed artifact remain **blocked/unverified**. Next owner decision: approve
+the prepared free MathNexa SEO workspace plus enforced USD 5 monthly stop, with
+AI still off and no purchase/key/merge/activation approval.
 No schedule, production, data-source setup, accepted GEO sample or cost control
 changed. Earlier synthetic remote proof stays dated component evidence.
 
