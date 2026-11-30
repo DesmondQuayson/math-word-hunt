@@ -2,6 +2,14 @@
 
 ## Current manual AI test boundary
 
+**Approved execution update:** public #71 then private #1 merged at reviewed
+heads; public manual 46353838618 and its private child passed Google/report
+regression with AI skipped, independent private retrieval/privacy verification.
+Current initial allowance3/3 means the approved ONE Claude probe is queued, not
+run or automatic. Earliest fresh two-slot recheck Nov30 00:00 Chicago. All recurring
+flags stay off. No new approval required for that same bounded sequence; preserve
+capacity and fresh-control gates. Latest handoff supersedes pending steps below.
+
 [Readiness report](AI_WORKER_READINESS_REVIEW.md) defines the pending combined
 approval. Default-false workflow_dispatch `ai_probe` is owner/manual/main only,
 reserves the SAME shared two slots, and binds exact public parent/report marker.
