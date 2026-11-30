@@ -1,5 +1,23 @@
 # Original brief coverage — 2026-11-29
 
+## Latest verified execution — approved sequence
+
+| Requirement | Actual status | Evidence | Exact next action |
+| --- | --- | --- | --- |
+| Approved reviewed merges | Verified complete | Public #71 f32f2eb, then private #1; exact approved heads and normal checks. Private provenance stays private | No repeated merge approval |
+| Reporting with AI disabled | Verified hosted | Public manual 46353838618 and private child succeeded; Google report passed, AI job skipped; correct provenance, keyless APIs, remote contents/blob and fresh-process private reread. Private run/results remain private | Preserve flow; first schedule still separate |
+| Public/private log privacy | Verified bounded scan | Complete logs scanned in memory, no private identifiers/measurement payloads/credential patterns found; no raw private log output | Repeat privacy verification on the eventual single probe |
+| Controls and credential storage | Verified configuration/metadata | Fresh USD0 Stop usage checked, dedicated USD5 readback; secret metadata exists, recurring variable absent/configs false; no limits or keys changed | Fresh controls/credits/model/metadata check before probe; actual key acceptance unverified |
+| Shared proposal capacity | Blocked by current exhausted allowance | Cycle 2026-11-23 initial3/3, remaining0, AI-held0 | Earliest eligible-cycle recheck Nov30 00:00 Chicago; require two genuinely free shared slots, else defer |
+| Exactly one hosted Claude test | Approved and durably queued; not run | Private queue/evidence independently retrieved by contents/blob in a fresh process. No actual provider request or live state genesis; detailed private references unpublished | Continue same approval when capacity and fresh prerequisites pass, initialize once, one bounded attempt <=USD0.0022; no retry/fallback |
+| Recurring AI / single scheduler | Verified off / single schedule preserved | Configs false, private enable variable absent, ai_probe default false; public Monday07 Chicago active, private dispatch-only; no actual schedule event yet | Verify actual Nov30 07:00 Chicago delivery after it occurs; queued test is manual, not auto-executed |
+| Original GEO/GA4/GSC/Stripe/backlinks | Preserved dated evidence and explicit limitations | Accepted GEO12/citation unknowns; QA excluded; private analytics statuses remain private, newest GSC cutoff not verified by this worker; Stripe separate private dated snapshot; outreach unsent | Conservative GA4 check Dec2; original content proposals still share exhausted allowance; no attribution or production/outreach authority |
+
+Only remaining blocker for the bounded sequence is eligibility/fresh prerequisite
+verification, not missing owner approval. No new credential action. Handoff has
+exact run/merge/report evidence and resume instructions. Earlier tables describe
+history and are superseded by these measured results.
+
 ## Current coverage — supersedes setup-pending history below
 
 | Requirement | Status | Evidence | Next action |

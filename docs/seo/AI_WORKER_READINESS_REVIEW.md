@@ -1,5 +1,42 @@
 # MathNexa AI worker readiness — November 29, 2026 (America/Chicago)
 
+## Approved execution result — newest status
+
+Owner approved the packet below. Reviewed public #71 merged first at
+f32f2eb939cd824a886cd458a234ff2a1fcbbde3, private #1 second, November 30 UTC. Exact
+approved heads, successful existing checks and normal protections; no bypass.
+
+AI-disabled public manual regression **46353838618** and its private child
+succeeded. Google read-only APIs, correct authorized properties/provenance,
+private saving, separate contents/blob retrieval and fresh-process remote reread
+verified; AI job **SKIPPED**. Public/private logs scanned without echoing values,
+privacy scans passed. Fresh GitHub USD0 Stop usage/Claude workspace USD5 readback;
+no control/secret/permission change. Public report e36b1a3; private run/report
+identifiers and detailed receipts remain private.
+
+Current shared allowance is **initial3/3, remaining0**, Chicago cycle Nov23.
+The single test is **queued as approved**, with no live state initialization,
+token-count request or Message. Private queue/evidence was independently
+retrieved, with detailed private references unpublished; not an automatic
+paid executor. Earliest capacity recheck **Nov30 00:00 Chicago/06:00 UTC**; require
+two free shared slots and fresh controls/source/facts/credits/model/credentials.
+Then the SAME approved bounded sequence applies; no new approval/paste task.
+Keep recurring AI off and retain all holds/no retry after the sole attempt.
+
+Latest main private Google source preserves QA exclusion. Analytics values/source
+statuses remain private, unavailable is not zero. Stripe stays a separate private
+dated baseline. GSC newest cutoff is not verified by this conservative worker.
+No actual scheduled delivery yet; manual regression is not scheduled evidence.
+No production content/outreach authorized or performed. Read latest handoff for
+exact evidence/resume point; remaining sections are the approved design/history.
+
+---
+
+## Pre-execution design record (historical)
+
+The following sections preserve the reviewed design and original approval packet.
+Use the newest status above for actual merges, regression and queued-test state.
+
 **Prepared for one combined merge/regression/one-shot-test decision. No merge,
 hosted workflow dispatch or Claude call has been performed in this review.**
 Recurring Claude remains disabled. This report supersedes earlier credential-

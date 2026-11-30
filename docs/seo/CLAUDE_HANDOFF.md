@@ -1,5 +1,70 @@
 # MathNexa SEO / AEO / GEO / backlinks handoff
 
+## Latest execution checkpoint — approved merges/regression complete; test queued
+
+November 29, 2026, America/Chicago (UTC execution November 30). Owner explicitly
+approved the combined sequence at the two exact reviewed PR heads. Live heads/bases were
+rechecked, no later source changes, normal checks/protections used, no bypass.
+Previous editing agent stopped; only this executor active. Unrelated root auth/
+owner work remains untouched. Earlier pending-approval entries below are history.
+
+| Completed step | Actual evidence |
+| --- | --- |
+| Public #71 merged FIRST | Merge f32f2eb939cd824a886cd458a234ff2a1fcbbde3, 2026-11-30T04:31:18Z; Vercel and Preview checks passed at reviewed head |
+| Private #1 merged SECOND | Normal merge after public #71; reviewed exact head. Detailed private provenance remains in the private evidence record. |
+| AI-disabled hosted regression | Public manual workflow_dispatch [46353838618](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46353838618) and its private child both succeeded. Public audit/dispatch passed; private Google report job passed; **ai-drafts SKIPPED**. No provider request. Private run identity remains private. |
+| Public remote report | seo-reports e36b1a3f83eab5c2cf3a680541bc270f56075294, complete live audit, exact public merge SHA/run provenance, no aiProbe marker |
+| Private Google report and retrieval | Correct authorized properties and exact private source/parent/manual provenance verified. Keyless read-only access, consecutive mint/negative audience checked; local OAuth unused. Contents and separate blob hashes match; fresh-process remote reread/local protected copy verified. Private results, identifiers and hashes remain private. |
+| Log privacy | Complete public/private logs scanned in memory for private property/account identifiers, analytics payloads and credential patterns; scans passed. Only hashes/verification metadata saved privately; raw logs/matches never echoed. This is a bounded scan, not an assurance about arbitrary future logs. |
+| Cost/credential controls | Fresh UI readback: private-repo Actions USD0 **Stop usage checked**, Claude MathNexa SEO monthly USD5, settings unchanged. Private ANTHROPIC_API_KEY metadata still present, enable variable absent, normal configs false; prior workspace/Dec29 key metadata preserved. |
+| Durable private queue/evidence | Ordinary private Git metadata/profile/queue records independently retrieved by contents AND blob in a fresh process. Detailed receipt and private commit references remain private. No artifacts, cache, LFS or new schedule. |
+
+**Capacity is unavailable:** latest report's Chicago cycle **2026-11-23**, initial
+**3/3 used, 0 remaining, 0 AI-held**. No slot reset/refund/future reservation.
+As explicitly approved, the single Claude test is **QUEUED**, not failed or run.
+No actual count_tokens request or Message. No live
+ai-growth-state initialized and no provider receipt/output exists. Model/pricing
+official references were reread; actual scoped-key/model acceptance remains a
+gate for the sole authorized attempt, not an observation from this regression.
+
+Earliest eligible-cycle recheck: **Nov30 00:00 America/Chicago (06:00 UTC)**.
+On continuation, read latest remote report/leases and all shared manual/automatic
+usage; require TWO free slots. If unavailable, keep queued. Recheck workspace
+USD5/GitHub USD0/credits/secret metadata, model/rates and exact public source/fact
+freshness. Prepared profile is short-lived; do not refresh timestamps without
+fresh evidence. Then initialize real private state ONCE, retrieve, dispatch ONE
+owner-manual ai_probe, one count and at most one Haiku 5.5 Message, <=12k/2k,
+USD0.0022 full cost held in adjacent months. Independently retrieve actual private
+receipt/draft or uncertainty; scan logs. No automatic retry/fallback/recharge.
+On failure close the probe path, keep holds/evidence, preserve reporting.
+
+**No further owner approval or credential entry is needed for this same bounded
+sequence.** Queue is a durable authorization record, not an automatic executor:
+automaticQueueExecution=false. Do not silently turn it into recurring paid AI.
+All recurring AI switches remain off; default manual probe input false. Hosted
+Google/public reporting runs while owner devices are off. Public 432326706 is
+the sole Monday 07:00 America/Chicago scheduler; private 434291811 dispatch only.
+First actual scheduled event still unobserved; Nov30 07:00 CST/13:00 UTC remains
+separate verification, and this successful manual run is not scheduled evidence.
+
+No app/production content, Ads, tracking, consent, subscription/gate, dispatch-token
+scope, outreach, purchase or spending limit changed. Accepted GEO12 and citation
+unknowns preserved; Stripe remains a separate private dated baseline. Analytics
+values and source statuses remain in private reports; unavailable data must not
+become zero. Keep Nov28 QA exclusion and conservative first GA4 eligibility check
+Dec2. This worker does not verify the newest GSC complete-data cutoff.
+Generated-content real review/build/staging/
+draft-PR side effects remain unverified. Current 67 public/40 private checks reused;
+public hosted regression reran its tests. GitHub action runtime deprecation
+annotation is informational, not a failed check; dependency pins unchanged.
+
+Private local evidence: AI_DISABLED_REGRESSION_2026-11-29.json,
+CLAUDE_HOSTED_TEST_QUEUE.json, APPROVED_SEQUENCE_REMOTE_RECEIPT.json and protected
+report copy under established AppData MathNexa/seo-private. Resume with this
+checkpoint and [updated readiness report](AI_WORKER_READINESS_REVIEW.md).
+
+---
+
 ## Current checkpoint — secret verified, one-shot approval packet ready
 
 November 29, America/Chicago. Supersedes setup-pending/recurring-activation
