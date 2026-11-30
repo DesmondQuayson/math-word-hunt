@@ -1,5 +1,47 @@
 # MathNexa SEO / AEO / GEO / backlinks handoff
 
+## Credential handoff checkpoint — owner key created, secret save pending
+
+Owner reports the MathNexa SEO workspace-scoped Claude key was generated and
+copied, with expiration **December 29, 2026**. Do NOT repeat key generation or
+read the clipboard/key-reveal/Secret value. Expiration is owner-reported until
+independently checked in nonsecret key metadata after the reveal is closed.
+
+The prepared PRIVATE GitHub Actions new-secret URL and Name **ANTHROPIC_API_KEY**
+were verified by reading only the Name control. Secret field is focused. Name-
+only CLI still showed no saved repository secret at this checkpoint. Browser
+credential-entry policy requires owner alone to **Paste → Add secret**. No blind
+paste/read or clipboard-liveness inspection is permitted. If the owner cannot
+paste, they recopy from the existing reveal; never ask for it in chat.
+
+After owner confirms save/returns control: close the key-reveal dialog where
+permitted without reading/capturing its contents; check private repository secret
+name/update timestamp only, then key Name/MathNexa-only/no-Admin scope/expiry
+metadata. Do not treat key creation or clipboard copy as saved secret or API
+authorization. No actual Claude request, merge or execution enabled here.
+
+Renew **before December 29**: retain disabled AI during rotation; owner creates
+a replacement with the same MathNexa-only/no-Admin scope and chosen expiry,
+updates the SAME private ANTHROPIC_API_KEY secret directly, then return for
+metadata verification and any separately authorized connection test. Retire the
+old key only under explicit owner authorization after replacement verification.
+Record actual renewal expiry. Never reset workspace/monthly workload/proposal
+ledgers, expand the dispatch token, add recharge or another scheduler.
+
+Reviewed heads before this reference-only update: public #71 bacacb05c4b59115ca83395760d07b9485c86abe
+(Vercel/Preview checks successful), private #1 c1452a7aa746ff539916387571b70c02d2622066;
+both OPEN/DRAFT, main bases unchanged. Fetch actual heads before later approval;
+source review implementation commits remain 533969e / 1638ce4. Required merge
+order remains public #71 then private #1, normal protections, flags off. No merge
+is approved. The bounded test approval packet remains pending secret/scope,
+fresh USD 0 Stop usage, source/fact/genesis and eligible two-slot verification.
+It proposes disabled reporting regression first, then only a separately approved
+single Haiku 5.5 attempt, <=12k/2k tokens, USD 0.0022 full hold at reviewed rates,
+within USD 5/month, private output/retrieval/public-log check and AI-off rollback.
+No outreach, publication, paid fallback or retries. All scope limits stand.
+
+---
+
 ## Latest checkpoint — approved Claude workspace/control setup complete
 
 November 29, America/Chicago. Owner approved only fee-free workspace creation

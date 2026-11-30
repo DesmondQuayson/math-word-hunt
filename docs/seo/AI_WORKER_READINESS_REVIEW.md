@@ -1,5 +1,19 @@
 # AI worker readiness review — November 29, 2026
 
+**Credential update:** owner reports key generated/copied and expiry December 29,
+2026; key metadata is not independently verified yet. Do not regenerate it.
+PRIVATE form Name ANTHROPIC_API_KEY and Secret focus were verified without
+reading clipboard/Secret/reveal. Repository secret save is still pending; owner
+alone performs Paste/Add secret under browser credential policy. After save,
+verify placement and scope/expiry metadata, close reveal without value access,
+then present the single merge-order/bounded-test approval packet. Live execution
+stays disabled; no merge or API test authority follows from saving the key.
+
+Renew before December 29 through owner generation of an equally scoped/no-Admin
+replacement and direct update of the same private secret; verify metadata and
+only explicitly approved connection checks before owner-authorized retirement
+of the old key. Record the replacement's actual expiry. No budget/proposal reset.
+
 ## Latest approved control setup — completed
 
 Owner authorized only workspace creation (no extra fee) and USD 5 spending
