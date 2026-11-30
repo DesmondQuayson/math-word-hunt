@@ -16,12 +16,18 @@ transfer or quota/ledger reset when consumer usage returns.
 
 | Source / scope | Reviewed and resulting state |
 | --- | --- |
-| Public PR #71 | Incoming 8d7f3027b6afa4e34c070b54ff53fb1ee449591f inspected against main 01d8329931524ecfe3c9524099f61dfd7b703b47; corrections remain on codex/seo-ai-worker-development, isolated .seo-output/pr49-candidate. Final correction commit recorded below. |
+| Public PR #71 | Incoming 8d7f3027b6afa4e34c070b54ff53fb1ee449591f inspected against main 01d8329931524ecfe3c9524099f61dfd7b703b47; corrected implementation 533969ea2c20e7827cf28a76ed950136f826b70e on codex/seo-ai-worker-development, isolated .seo-output/pr49-candidate. Later reference-only docs commit follows; reconcile live PR head. |
 | Private PR #1 | Incoming 574d9a381ce39b20f9c6da452277ff893ea1747c inspected against main fa6687663bd4b00a4d0aa625f79d954ee610fb97; corrected head 1638ce42a9997294cee68918b3f81f307eeef10c on codex/ai-growth-worker. Source-only clone .seo-output/private-ai-worker. |
 | Merge order | Public #71 first, private #1 second, normal checks and explicit approval, ALL enable flags false. Neither merge is authorized/performed yet. |
 | Existing reporting | worker.mjs/report-config.json unchanged; complete existing report job matches main. Latest private manual run 46249768500 still successful on fa66876. No new hosted run invoked, no scheduled event observed. |
 | Tests / implementation | 65 public / 36 private tests pass; actual source reviewed. Tests now cover authentic-review protocol, source provenance, saved captures, per-phase remote attempt reservations, clock/month expiry, CAS reset and append-only shared leases. Git/check/PR and approval service effects remain mocked. |
 | Provider | Current docs verify claude-haiku-5-5 and standard USD 0.10/0.50 per MTok for <=100k prompts. Prepared adapter restricts that model/rate/API version with disabled thinking/low effort. Actual account access and USD 5 enforced limit NOT verified; checked-in model/prices still null and live execution disabled. |
+
+Both PR descriptions were rewritten for the final implementation. OPEN/DRAFT
+status and unchanged main bases were verified again; both isolated worktrees
+were clean. At corrected implementation 533969e, Preview Comments succeeded and
+Vercel staging was pending; do not call it a passed staging/visual review or
+bypass it. Private PR has no new hosted run/check. No new approval was granted.
 
 Key corrections: public monitor now atomically saves lease+report with its
 existing report token; private AI reads public state anonymously. **Do NOT create

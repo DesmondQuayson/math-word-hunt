@@ -19,6 +19,12 @@ then private #1, with all enable flags false. The private worker checks the
 public main contract and exact shared algorithm hash. Merge approval has not
 been granted for either PR. No production content change is included.
 
+Corrected implementation commits: public **533969ea2c20e7827cf28a76ed950136f826b70e**;
+private **1638ce42a9997294cee68918b3f81f307eeef10c**. Later public reference-only
+documentation commits may follow; resolve live PR head before merging. At this
+checkpoint public Vercel staging was pending, Preview Comments succeeded; private
+hosted AI checks were not run. No passing app visual review is inferred.
+
 ## Findings fixed from actual code inspection
 
 | Finding | Correction and evidence |
