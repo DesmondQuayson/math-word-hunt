@@ -3,7 +3,8 @@ import { resolve, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { auditPublicSites } from './public-audit.mjs';
 import { buildReport, renderReport } from './report.mjs';
-import { reserveAiPlan } from './proposal-reservations.mjs';
+import { reserveAiPlan, AI_REQUEST_ID } from './proposal-reservations.mjs';
+import { aiProbeRequested } from './ai-probe.mjs';
 
 const { values } = parseArgs({ options: {
   config: { type: 'string', default: 'docs/seo/config.json' },
@@ -24,11 +25,14 @@ try {
   catch (error) { if (error.code !== 'ENOENT') throw error; }
   if (values.offline && !values.snapshot) throw new Error('--offline requires --snapshot with a saved public audit JSON');
   const audit = values.offline ? JSON.parse(await readFile(resolve(values.snapshot), 'utf8')) : await auditPublicSites(config);
-  if(!values.offline && audit.complete && config.aiDraftReservationsEnabled === true)proposalReservations=reserveAiPlan(previous,proposalReservations,new Date(audit.observedAt));
+  const probe = aiProbeRequested(process.env);
+  if(probe && values.offline)throw Error('Probe requires live public audit');
+  if(!values.offline && audit.complete && (config.aiDraftReservationsEnabled === true || probe))proposalReservations=reserveAiPlan(previous,proposalReservations,new Date(audit.observedAt));
   const runId = process.env.GITHUB_RUN_ID;
   const runUrl = /^\d+$/.test(runId ?? '') ? `https://github.com/DesmondQuayson/math-word-hunt/actions/runs/${runId}` : null;
   const commit = process.env.GITHUB_SHA;
   const report = buildReport(audit, { previous, proposalReservations, manualProposals: config.manualProposals ?? [], mode: values.offline ? 'offline-replay' : 'live', sourceCommit: /^[a-f\d]{40}$/.test(commit ?? '') ? commit : null, runUrl });
+  if(probe)report.aiProbe={requestId:AI_REQUEST_ID,runId};
   const markdown = renderReport(report);
   // .lock prevents concurrent writers; publication occurs only after all files exist.
   await writeFile(join(output, 'audit.json'), `${JSON.stringify(audit, null, 2)}\n`);

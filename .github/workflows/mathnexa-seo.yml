@@ -6,6 +6,10 @@ on:
       timezone: America/Chicago
   workflow_dispatch:
     inputs:
+      ai_probe:
+        description: 'Owner-approved one-shot AI test; recurring AI stays disabled'
+        type: boolean
+        default: false
       private_report:
         description: 'Also request the reviewed private report (requires configured dispatch access)'
         type: boolean
@@ -57,6 +61,8 @@ jobs:
             args+=(--previous .seo-output/previous.json)
           fi
           node scripts/seo/run.mjs "${args[@]}"
+        env:
+          MATHNEXA_AI_PROBE: ${{ inputs.ai_probe }}
       - name: Save and verify public report history
         if: ${{ !cancelled() && steps.audit.outcome != 'skipped' }}
         run: node scripts/seo/github-state.mjs --mode publish
@@ -70,7 +76,7 @@ jobs:
     needs: public-checks
     # Disabled until the separate Actions-only credential is owner-configured.
     # No second schedule and no Google credential or private report in this job.
-    if: github.repository == 'DesmondQuayson/math-word-hunt' && !github.event.repository.private && github.ref == 'refs/heads/main' && vars.MATHNEXA_PRIVATE_REPORTING_ENABLED == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.private_report))
+    if: github.repository == 'DesmondQuayson/math-word-hunt' && !github.event.repository.private && github.ref == 'refs/heads/main' && vars.MATHNEXA_PRIVATE_REPORTING_ENABLED == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.private_report || inputs.ai_probe)))
     continue-on-error: true
     runs-on: ubuntu-24.04
     timeout-minutes: 3
@@ -89,4 +95,5 @@ jobs:
         run: node scripts/seo/private-dispatch.mjs
         env:
           MATHNEXA_PRIVATE_REPORTING_ENABLED: ${{ vars.MATHNEXA_PRIVATE_REPORTING_ENABLED }}
+          MATHNEXA_AI_PROBE: ${{ inputs.ai_probe }}
           MATHNEXA_PRIVATE_DISPATCH_TOKEN: ${{ secrets.MATHNEXA_PRIVATE_DISPATCH_TOKEN }}
