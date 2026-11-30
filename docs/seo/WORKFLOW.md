@@ -10,13 +10,13 @@ run or automatic. Earliest fresh two-slot recheck Nov30 00:00 Chicago. All recur
 flags stay off. No new approval required for that same bounded sequence; preserve
 capacity and fresh-control gates. Latest handoff supersedes pending steps below.
 
-[Readiness report](AI_WORKER_READINESS_REVIEW.md) defines the pending combined
-approval. Default-false workflow_dispatch `ai_probe` is owner/manual/main only,
+[Readiness report](AI_WORKER_READINESS_REVIEW.md) defines the approved bounded
+sequence. Default-false workflow_dispatch `ai_probe` is owner/manual/main only,
 reserves the SAME shared two slots, and binds exact public parent/report marker.
 Normal public reservation/private config stay false, recurring variable absent.
 Fresh private profile and permanent attempts allow at most one count/Message
 with USD0.0022 full hold; private provider receipt precedes output validation.
-No merge/hosted/Claude test yet. Preserve sole Monday schedule and unchanged
+Merges/disabled regression passed; Claude test remains queued. Preserve sole Monday schedule and unchanged
 Google reporting. Historical recurring-activation steps do not apply to this probe.
 
 ## Execution requirement

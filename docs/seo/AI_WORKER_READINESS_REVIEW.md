@@ -32,6 +32,11 @@ exact evidence/resume point; remaining sections are the approved design/history.
 
 ---
 
+## Pre-execution design record (historical)
+
+The following sections preserve the reviewed design and original approval packet.
+Use the newest status above for actual merges, regression and queued-test state.
+
 **Prepared for one combined merge/regression/one-shot-test decision. No merge,
 hosted workflow dispatch or Claude call has been performed in this review.**
 Recurring Claude remains disabled. This report supersedes earlier credential-
