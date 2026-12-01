@@ -2,6 +2,15 @@
 
 ## Current manual AI test boundary
 
+**Tonight's controlling boundary:** offline engineering review only. 64 passing
+checks and supported repairs live in existing private draft PR4, with detailed
+resume instructions. No API call, hosted dispatch, merge, production action,
+outreach, permission change or recurring activation tonight. Diagnostic plan/date
+and original IDs/holds stay unchanged. Old pending/consumed approval text below
+is history; resolve current heads and obtain the specific future authorization.
+Publication/outreach tests are mock-only; no sender/publisher was enabled. Read
+latest handoff/coverage and private engineering review before any executor action.
+
 **Hosted recovery update:** approved private PR3/docs PR74 merged; real hosted
 synthetic capture and private retrieval/log checks passed with zero provider
 requests and unchanged original ledgers. A separate disabled cost-only diagnostic

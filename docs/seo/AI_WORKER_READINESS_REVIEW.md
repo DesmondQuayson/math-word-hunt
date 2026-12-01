@@ -1,5 +1,26 @@
 # MathNexa AI worker readiness — November 29, 2026 (America/Chicago)
 
+## Offline engineering continuation — no live execution tonight
+
+Current private draft PR4 includes supported repairs, complete trace/limitations,
+safe resume/disable steps and 64 passing offline checks. Current public PR75 is
+reused for sanitized handoff/coverage. No new PR, API call, hosted test, merge,
+permission expansion, deployment or outreach tonight. Original state/holds and
+proposal IDs unchanged; diagnostic unreserved/unapproved and recurring disabled.
+
+Fresh official model/pricing documentation is consistent with the existing bounded
+Haiku5.5 plan; account-specific access was not probed. Recommend one later explicit
+diagnostic only, preserving <=one count/Message, <=12k/2k tokens and extra full
+USD0.0022 token hold. Existing plan expiry was not refreshed. Owner must review
+the changed heads and proposed read-only approval scope before execution.
+
+New errors/truncation/receipt handling, source-entity inspection and build-env
+isolation are offline-verified. Prior actual hosted evidence remains attached to
+its original source, not the new candidate. Original failure cause stays unknown.
+Real publisher/sender, actual new staging and recurring weekly identity remain
+unavailable; publication/outreach rehearsals are mocks only. No live approval
+request or owner credential action is needed while the owner is away.
+
 ## Hosted synthetic capture verified; distinct bounded diagnostic proposed
 
 Private PR3/public docs PR74 merged at exact approved heads, remote file trees

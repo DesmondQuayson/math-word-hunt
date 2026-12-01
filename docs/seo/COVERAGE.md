@@ -1,5 +1,21 @@
 # Original brief coverage — 2026-11-29
 
+## Tonight's engineering review — supersedes earlier approval packets
+
+| Requirement | Status | Evidence | Next action |
+| --- | --- | --- | --- |
+| Reconcile remote work and safeguards | Verified read-only | Approved merges/pending heads inventoried; original uncertain attempt/holds/lease unchanged; one scheduler/recurring off. Other PRs and owner work preserved | Exact latest heads/hashes in private final review receipt; no merge authorized tonight |
+| Diagnose actual failure | Partial | Original body absent; capture gap confirmed, five legacy hypotheses reproduce the retained signature | Exact old cause remains unknown; no fabricated draft |
+| Engineering repairs | Implemented in existing draft PR4 | Safe provider error/truncation enums, null/block validation, encoded-source guard, public-check env isolation, npm platform path planning | Review final diff; current candidate has no new hosted/provider test |
+| Full offline pipeline matrix | Verified offline/mocked | 64 passing checks, injected count/Message, private MemoryStore persistence, committed-write interruption/recovery, approval expiry, budgets/concurrency and no-network guard | Keep passing evidence; no actual API request tonight |
+| Publication/outreach controls | Partial / mock-only | Exact recipient/message/duplicates and staged-candidate/probe/rollback rehearsal; real draft-PR fixed-file/check guards reused | Real sender/publisher, recipient proof, durable delivery dedupe and actual new staging remain unavailable; no sends/releases |
+| One recommended live diagnostic | Prepared, blocked on owner review/approval | Existing plan unchanged, no child reserved, no approval receipt. <=one count/Message, <=12k/2k tokens, extra USD0.0022 held if approved | One combined code/plan/scope/test decision after owner returns; old approval consumed, no reset |
+| Recurring activation | Blocked / disabled | Fixed original/diagnostic identities cannot act as a general weekly engine | Review genuine recurring plan/scope/contracts and usable output first, same scheduler only; no flag flip |
+| Original SEO/AEO/GEO/backlinks/reporting | Preserved / dated waits | Prior hosted Google/synthetic evidence remains dated; accepted GEO unknowns/Stripe baseline/unsent drafts, QA exclusion and production safeguards unchanged | Eligible processed data only; no new attribution, setup repetition or outreach |
+
+Implementation and detailed review/resume docs stay together in private PR4; this
+existing public PR75 is the sanitized pointer/coverage update. No new docs-only PR.
+
 ## Hosted synthetic recovery / bounded diagnostic preparation — November 30
 
 | Requirement | Status | Evidence | Next action |
