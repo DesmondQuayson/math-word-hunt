@@ -5,7 +5,7 @@
 **Hosted recovery update:** approved private PR3/docs PR74 merged; real hosted
 synthetic capture and private retrieval/log checks passed with zero provider
 requests and unchanged original ledgers. A separate disabled cost-only diagnostic
-child is now implemented on a review branch; 55 offline tests pass. It inherits
+child is now implemented on a review branch; 56 offline tests pass. It inherits
 the same original proposal IDs/lease while adding its own full USD0.0022 month
 holds; original counters/receipt/holds/profile stay immutable. Exact owner approval
 must bind the reviewed merged source/plan before its owner/manual/main job can

@@ -12,7 +12,7 @@ this executor active. Root auth/owner work remains untouched.
 | --- | --- | --- |
 | Hosted repaired capture | Actual manual private hosted SYNTHETIC job succeeded. Google and AI jobs skipped; no provider credential/request. Malformed outer/inner JSON and rejected grade bodies saved; escaped credential echo intentionally not retained | Exact private run/source/capture records stay private; this is not live inference or a usable generated draft |
 | Private persistence/privacy | Summary plus four synthetic case states independently retrieved through contents/blob hashes, then reverified in a fresh process. Complete job logs passed bounded payload/credential/private-ID scans | Original live, original fixture and public proposal ledger blobs unchanged; no new public workflow/logs this preparation |
-| New bounded diagnostic | Separate disabled manual cost-only child implemented and 55 offline tests pass, including old reporting/safety tests | Exact private source/plan and sanitized docs require review/merge approval, then distinct live-test approval; none authorized by the capture-proof instruction |
+| New bounded diagnostic | Separate disabled manual cost-only child implemented and 56 offline tests pass, including old reporting/safety tests | Exact private source/plan and sanitized docs require review/merge approval, then distinct live-test approval; none authorized by the capture-proof instruction |
 | Original reservations | Original uncertain request/count1/message1, both cost holds, closed probe profile and original two held proposal IDs preserved | New diagnostic would add its own full cost hold under the same existing proposal lease; no counter reset, refund, new proposal or cross-cycle reuse |
 | Reporting/safeguards | Normal Google report job unchanged; single Monday07 Chicago coordinator/private dispatch-only, config off and recurring variable absent | Existing scheduled delivery remains verified; processed post-QA GA4 waits for eligible complete data; GEO citation unknowns and dated Stripe baseline preserved |
 
@@ -40,6 +40,12 @@ closes the fixed diagnostic identity, and stops without retry. Successful output
 still needs all seven content gates and real implementation/staging/release review.
 Recurring remains off after either outcome. Capture exceptions and the original
 exact drafting cause remain explicit unknowns; no missing draft was reconstructed.
+
+The updated nested-escape guard also passed its affected hosted synthetic rerun;
+candidate adapter hash matched privately. The review bridge resolves a diagnostic
+child to its exact original proposal lease, with offline mutation rejection. This
+does not create a reviewed real draft or implementation; it preserves the existing
+human gates if an assessable new output is later produced.
 
 Exact next owner decision: review the new private diagnostic source/plan and this
 documentation update at final heads, then approve the single bounded manual

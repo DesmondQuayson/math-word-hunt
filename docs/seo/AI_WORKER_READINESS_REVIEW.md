@@ -12,7 +12,7 @@ Original live/fixture/public proposal ledger blobs unchanged. Original precise
 post-receipt failure and absent draft remain unknown/unassessable.
 
 New separate manual diagnostic source/plan is implemented but unmerged, disabled,
-unapproved and not provider-tested. 55 offline tests pass. Fixed cost-only child
+unapproved and not provider-tested. 56 offline tests pass. Fixed cost-only child
 inherits the original two IDs/lease and adds a full separate cost hold atomically
 to the SAME monthly budget. Old records/counts/month holds/profile are preserved.
 Tests reject concurrent, repeated, interrupted, expired and month-boundary/cap
