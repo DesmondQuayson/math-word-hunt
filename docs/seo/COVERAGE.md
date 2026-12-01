@@ -1,5 +1,22 @@
 # Original brief coverage — 2026-11-29
 
+## November 30 offline-repair checkpoint — supersedes older pending instructions
+
+| Requirement | Status | Evidence | Next action / owner decision |
+| --- | --- | --- | --- |
+| Approved PR #2 / documentation #73 | Verified complete | Exact approved heads merged normally; fetched files match remote main. Public merge65c21d3; private provenance retained privately | No repeated merge approval |
+| Diagnose sole drafting failure | Partial; exact cause unknown | Receipt verifies successful bounded response/outer parsing. Confirmed missing-body capture gap; five synthetic failure paths reproduce old signature | Preserve uncertainty; actual generated content cannot be reviewed |
+| Preserve failed outputs privately | Merged implementation; component verified | Malformed synthetic output saved privately, fresh-process contents/blob retrieval matched; original state unchanged. No live model request | Hosted capture behavior remains unverified; exceptions intentionally reject oversized/credential-bearing bodies |
+| Credential-safe capture hardening | Implemented in new review branch | Escaped literal and credential-pattern rejection; 46 offline tests pass; bounded log checks reveal no fixture payload/credential | Review new private repair PR; merge is a separate decision |
+| Limits / recovery | Verified original holds retained; plan prepared | Original counters/uncertain state/profile closed, same two held proposals and original cost holds unchanged; recurring off | Same brief/IDs may support manual implementation. Any future diagnostic needs a new reviewed append-only attempt/cost mechanism; no reset/retry/new live-test request now |
+| Website implementation / staging | Not completed by this repair | No actual recovered model output, seven gates unassessed; no website change | Evidence-based implementation, real review and staging before production approval |
+| Existing reporting / schedule / safeguards | Preserved; prior hosted evidence valid | One Monday07 Chicago public scheduler; private dispatch-only; no workflow dispatch or settings change this repair | Keep existing Google reports; post-QA GA4 waits for complete eligible data |
+| GEO / backlinks / payments | Preserved dated evidence / unsent drafts | Accepted sample and citation unknowns unchanged; private dated Stripe baseline; no outreach | No rerun for better answers or unsupported SEO/payment attribution |
+
+Private evidence stores exact merge/source/state hashes, diagnostic hypotheses,
+TAP results and synthetic capture receipts. Component tests are not live inference
+or successful content generation. New offline work remains separately reviewable.
+
 ## Current November 30 outcome — actual schedule and one consumed probe
 
 | Requirement | Status | Actual evidence | Next action / owner decision |

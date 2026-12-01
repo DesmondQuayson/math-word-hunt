@@ -1,5 +1,26 @@
 # MathNexa AI worker readiness — November 29, 2026 (America/Chicago)
 
+## November 30 offline repair — no new live-test approval request
+
+Approved private #2/public documentation #73 merged normally at their exact
+approved heads; remote source persistence verified. Private capture implementation
+is merged. Synthetic component persistence and independent contents/blob retrieval
+are verified without a provider call or original-state change. New escaped-secret
+hardening and offline diagnosis tests are separately reviewable; 46 tests pass.
+
+Confirmed cause of lost diagnostic evidence: old capture gap. Exact drafting
+failure remains unknown: receipt verification, shape, inner JSON, semantic review
+and final persistence all reproduce the saved signature offline. The original
+body and seven content gates remain unavailable, not repaired retrospectively.
+
+Original uncertain state, one-shot counters, proposal reservations and both cost
+holds remain retained; profile closed and recurring off. Recovery plan permits
+manual work under the same preserved proposal IDs with real review/staging. A new
+diagnostic would need a separate reviewed append-only authorization/attempt/cost
+mechanism; that mode is unimplemented and not authorized here. Review offline
+hardening and docs only. No additional credential, live-test or production-release
+approval is requested. Existing USD5/USD0 stops and sole scheduler unchanged.
+
 ## November 30 actual result — recurring AI remains disabled
 
 First scheduled public46424695451 and matching private Google reporting completed
