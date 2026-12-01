@@ -2,6 +2,15 @@
 
 ## Current manual AI test boundary
 
+**Offline-repair update:** exact approved private #2/public documentation #73
+merged and remote file trees verified. Capture component proof used synthetic
+transport only, saved/retrieved privately with real state unchanged. Additional
+escaped-credential hardening and five hypothetical diagnosis cases pass 46 local
+tests and require separate review. The actual post-receipt cause remains unknown.
+No further Claude request is authorized; original attempt/cost/proposal holds and
+closed profile remain immutable. A future recovery mode is only a plan, not an
+implemented authorization path. Read the newest handoff before older history.
+
 **November30 superseding status:** real Monday schedule/private Google delivery
 verified. The one approved manual probe is consumed: actual provider receipt
 persisted, AI draft stage failed without a retained body. Profile is closed,

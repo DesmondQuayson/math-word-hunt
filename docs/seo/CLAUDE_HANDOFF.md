@@ -1,5 +1,41 @@
 # MathNexa SEO / AEO / GEO / backlinks handoff
 
+## Latest checkpoint — approved merges and offline repair, November 30
+
+This checkpoint supersedes pending-merge and queued-test instructions below.
+Private PR #2 and public documentation [PR #73](https://github.com/DesmondQuayson/math-word-hunt/pull/73)
+merged at the exact owner-approved heads through normal protections. Public
+merge is 65c21d3723f523d97c996fa8c48e050e5e74b794. Both repositories were fetched;
+approved file trees match remote main. Exact private provenance stays private.
+
+| Work | Verified evidence / limitation | Next action |
+| --- | --- | --- |
+| Drafting diagnosis | Authentic receipt establishes successful bounded response and outer JSON/model/usage checks. Missing raw body and generic old failure confirm a capture gap; exact later cause UNKNOWN | Do not relabel a plausible parsing error as the confirmed cause |
+| Offline investigation | Five synthetic cases reproduce the old receipt-without-draft signature: receipt readback, response shape, inner JSON, content validation, final persistence | These tests cannot recover or assess the actual generated text |
+| Merged capture fix | Bounded private quarantine precedes parsing/validation; immutable captures/receipts and allowlisted errors. Synthetic malformed output saved privately and independently retrieved by contents and blob; live and prior fixture state unchanged | Component proof only, no hosted/provider request or live repair claim |
+| Additional hardening | Escaped supplied credentials and credential-looking values rejected before quarantine. 46 offline tests pass, including existing reporting/safety tests; test logs contain no synthetic payload/credential | Separate private repair branch/PR requires review; not part of the already approved merges |
+| Reservation-safe recovery | Original uncertain request, one-use counters, both cost holds and original two proposal slots remain unchanged; closed profile/config-off preserved | No reset, refund, migration, new free proposal or automatic retry |
+| Actual implementation | No recovered model draft; seven content-review gates, generated implementation and staging remain unavailable | Manual evidence-based work may use the same preserved brief/IDs/lease; distinguish it from Claude output and require real review/staging/publication approval |
+
+No Claude request, hosted workflow dispatch, production change, outreach, secret,
+permission, spending-control or scheduler change occurred during this repair.
+The accepted GEO sample/citation unknowns, dated private Stripe baseline, Google
+reporting, Ads/consent/access gates and single Monday07 Chicago scheduler remain.
+Processed post-QA GA4 still waits for its complete-data eligibility gate; missing
+data is unavailable. Prior actual scheduled/manual delivery evidence remains
+valid; this repair does not substitute another manual run for a scheduled run.
+
+Private recovery plan and diagnosis/test/capture receipts retain exact evidence.
+A possible future diagnostic needs a separately reviewed append-only authorization,
+attempt and additional cost hold referencing the original proposal lease, while
+preserving the old records. That recovery execution mode is NOT implemented or
+authorized: design, concurrency/replay/month-boundary tests and review must precede
+any new live-test approval request. Do not reopen the consumed one-shot profile.
+Recurring AI stays disabled. Review the new offline hardening and sanitized docs;
+no new live-test approval or credential action is requested now.
+
+---
+
 ## Current remote outcome — November 30 scheduled delivery and consumed AI test
 
 This checkpoint supersedes earlier queued/first-schedule-pending instructions.
