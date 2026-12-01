@@ -1,5 +1,46 @@
 # MathNexa AI worker readiness — November 29, 2026 (America/Chicago)
 
+## Hosted synthetic capture verified; distinct bounded diagnostic proposed
+
+Private PR3/public docs PR74 merged at exact approved heads, remote file trees
+verified. The actual repaired capture path passed a private hosted SYNTHETIC job;
+normal Google/AI jobs skipped, no provider key/request. Malformed outer/inner and
+rejected grade output persisted privately, escaped credential echo rejected before
+storage. Five proof files independently verified through contents/blob hashes and
+fresh-process retrieval; complete new private logs passed bounded privacy scans.
+Original live/fixture/public proposal ledger blobs unchanged. Original precise
+post-receipt failure and absent draft remain unknown/unassessable.
+
+New separate manual diagnostic source/plan is implemented but unmerged, disabled,
+unapproved and not provider-tested. 55 offline tests pass. Fixed cost-only child
+inherits the original two IDs/lease and adds a full separate cost hold atomically
+to the SAME monthly budget. Old records/counts/month holds/profile are preserved.
+Tests reject concurrent, repeated, interrupted, expired and month-boundary/cap
+bypasses. New diagnostic job defaults false, owner/manual/main/run-attempt1 only,
+requires the exact merged source and fresh owner approval on the exact plan.
+Approval lookup is read-only; ephemeral job token issue/PR read is sufficient.
+No new personal credential/scope, paid service, purchase or recharge is proposed.
+
+Proposed one test: <=one free count + one claude-haiku-5-5 Message; <=12,000 input
+and max2,000 output. USD0.10/input-million + USD0.50/output-million gives additional
+maximum reserved token cost USD0.0022. Fresh primary references:
+[model](https://platform.claude.com/docs/en/models/overview),
+[pricing](https://platform.claude.com/docs/en/about-claude/pricing),
+[free counting](https://platform.claude.com/docs/en/build-with-claude/token-counting).
+Only two unchanged reviewed public-source captures enter the prompt; no tools,
+caching or fallback. USD5 workspace and GitHub USD0 Stop usage rechecked unchanged.
+Credit/key expiry, exact plan deadline, source/approval hashes and private run
+provenance stay private. Provider exhaustion/enforcement latency remains untested.
+
+Future approval sequence: merge exact reviewed private source/docs; expressly
+authorize recording the owner's plan-bound receipt; recheck fresh prerequisites;
+run one ordinary public manual audit (no ai_probe), then one private diagnostic
+dispatch bound to that exact parent. Independent body/receipt/state/blob retrieval
+and complete public/private log scans follow. Failure keeps all holds/counters,
+blocks replay and stops without another provider request. Rollback keeps Google
+reporting/scheduler and all state; recurring remains false after either outcome.
+No generated implementation/staging, release or outreach authority is implied.
+
 ## November 30 offline repair — no new live-test approval request
 
 Approved private #2/public documentation #73 merged normally at their exact

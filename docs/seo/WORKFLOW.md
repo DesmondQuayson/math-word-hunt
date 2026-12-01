@@ -2,6 +2,16 @@
 
 ## Current manual AI test boundary
 
+**Hosted recovery update:** approved private PR3/docs PR74 merged; real hosted
+synthetic capture and private retrieval/log checks passed with zero provider
+requests and unchanged original ledgers. A separate disabled cost-only diagnostic
+child is now implemented on a review branch; 55 offline tests pass. It inherits
+the same original proposal IDs/lease while adding its own full USD0.0022 month
+holds; original counters/receipt/holds/profile stay immutable. Exact owner approval
+must bind the reviewed merged source/plan before its owner/manual/main job can
+run. It cannot approve itself, write approval comments, publish or send. No live
+diagnostic authorized/run; recurring stays off. Read newest handoff/coverage.
+
 **Offline-repair update:** exact approved private #2/public documentation #73
 merged and remote file trees verified. Capture component proof used synthetic
 transport only, saved/retrieved privately with real state unchanged. Additional

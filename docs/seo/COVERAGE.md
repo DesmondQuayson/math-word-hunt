@@ -1,5 +1,21 @@
 # Original brief coverage — 2026-11-29
 
+## Hosted synthetic recovery / bounded diagnostic preparation — November 30
+
+| Requirement | Status | Evidence | Next action |
+| --- | --- | --- | --- |
+| Approved private PR3 / docs PR74 | Verified remotely merged | Exact owner-approved heads, normal protections, fetched file-tree equality; public merge eaf6490 | No repeated merge approval |
+| Repaired capture on cloud | Verified hosted synthetic | Real manual private job passed, no Claude key/request; Google/AI jobs skipped; three failed bodies retained, escaped credential rejected | Does not establish a usable live draft or original root cause |
+| Private retrieval and logs | Verified bounded evidence | Five private proof files contents/blob matched, fresh-process reverified; complete new private logs scanned; original ledger blobs unchanged | Future live logs/results still require their own verification |
+| Separate bounded diagnostic | Implemented in unmerged review branch, not authorized/run | Fixed cost-only child, exact owner-head/plan approval guard, default-false job; 55 offline tests pass, including concurrency/interruptions/replay/month/cap and old reporting | Review exact private head/plan + docs; separately approve one count/at-most-one Message, <=12k/2k tokens, extra USD0.0022 maximum token hold |
+| Shared reservations | Verified preserved | Same original two proposal IDs/lease, old attempt/counts/profile/cost holds unchanged; no new public writes | Diagnostic adds cost only, inherits exact current-cycle lease; changed work/cycle fails closed |
+| Live inference/content/staging | Unverified/not completed | No new real API call, no recovered original draft, no generated content implementation/staging | Obtain explicit bounded diagnostic approval; retain seven human review gates and production/outreach boundaries |
+| Reporting and other original work | Preserved / waiting for data | Existing actual Monday delivery valid; Google job unchanged; GA4 post-QA eligibility gate, accepted GEO/citation unknowns, unsent backlink drafts and dated Stripe baseline preserved | Keep USD5/USD0 stops and single scheduler; unavailable data is not zero |
+
+The current handoff and private bounded-diagnostic packet supersede older queued,
+unmerged or unimplemented recovery entries below. No owner credential task is
+needed; private approval reads use the job token, with no personal-scope expansion.
+
 ## November 30 offline-repair checkpoint — supersedes older pending instructions
 
 | Requirement | Status | Evidence | Next action / owner decision |
