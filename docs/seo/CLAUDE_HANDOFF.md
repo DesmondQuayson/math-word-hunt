@@ -1,5 +1,85 @@
 # MathNexa SEO / AEO / GEO / backlinks handoff
 
+## Current remote outcome — November 30 scheduled delivery and consumed AI test
+
+This checkpoint supersedes earlier queued/first-schedule-pending instructions.
+Read current remote refs and private outcome before any executor action. No
+automatic retry is authorized. Previous editing turn stopped; only this executor
+active. Public main remains the approved documentation merge; unrelated root
+auth/owner work and production are untouched.
+
+| Capability / step | Verified outcome and limits |
+| --- | --- |
+| First actual Monday delivery | [Public scheduled run 46424695451](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46424695451) is event=schedule, main, success. Started Nov30 07:04:19 Chicago, about four minutes after nominal 07:00, completed 07:05. Both public-checks and private-report-dispatch passed. This is actual scheduled evidence, not the earlier manual regression. |
+| Matching private delivery | Exact scheduled parent/private child/report provenance verified. Private report succeeded, AI skipped; keyless Google access and saved private report independently retrieved using contents and blob hashes. Complete public/private logs passed bounded privacy scans. Private run IDs, report hashes and analytics values remain private. |
+| Shared capacity before test | Latest remote report plus actual lease ledger verified current Nov30 cycle, weekly limit2, used0/remaining2, no previous live AI state. Initial exhausted allowance was retained, not reset. |
+| Authorized single hosted attempt | [Public manual probe 46555880921](https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46555880921) succeeded in audit/dispatch. Its private Google report passed; AI stage FAILED after storing an authentic model usage receipt. Actual workspace-bound Haiku API response is verified; usable draft production is not. No mock substituted. Detailed receipt/usage/cost stays private. |
+| Failure handling | One count and one Message attempt are retained in the private ledger, request uncertain. Full USD0.0022 hold remains in both adjacent UTC months; both current proposal slots remain held. Private probe profile closed-after-single-attempt, config off, recurring enable variable absent. No retry, reset, refund, fallback or extra provider call. |
+| Content review and implementation | Deployed worker did not retain the response body on post-receipt failure. No generated draft is available; facts, grades, mathematics, sources, originality, output privacy and usefulness are UNASSESSED. The precise parsing/shape/semantic/persistence cause is unavailable. No actual generated implementation/staging exists; no production review is requested for missing output. |
+| Prospective fix | Private draft PR prepares bounded private quarantine before parsing, immutable response/receipt retention, credential-echo rejection and allowlisted failure stage/codes. 43 local tests pass, including unchanged Google tests; synthetic cases are explicitly tests, not hosted evidence. Unmerged; it cannot recover the past response or prove a usable live draft. Exact private head/review is in private evidence. |
+
+Fresh prerequisites were checked before the sole call: GitHub private Actions
+USD0 Stop usage checked, dedicated Claude USD5 workspace limit read back, existing
+API-eligible credit and expiry inspected, secret metadata unchanged, model/pricing
+primary references checked. Current ShowMe immutable production deployment still
+matches the previously verified Grades1–8 release; public source captures were
+freshly re-fetched/reviewed. Private real state initialized once and independently
+retrieved before dispatch. Explicit workspace selection/count then Message ran
+only after durable proposal/cost holds. No paid tools, recharge, purchase, new
+credential, billing link, scope expansion or changed spending limit.
+
+**The old test approval is consumed, not queued.** Do not rerun the workflow with
+ai_probe or reopen the closed profile. Existing cost/phase/proposal records are
+immutable. A further live diagnostic would need a separately reviewed plan and
+explicit new owner approval, preserving all old records/limits. Do not infer it
+from approval to merge a capture fix. Recurring Claude remains disabled.
+
+The original two content candidates/IDs remain in NEXT_WEEK_IMPLEMENTATION_BRIEF:
+proposal:manual:grade-range-scope and proposal:manual:showme-relationship. They
+map to the same held plan, not two extra proposals. No manual registry entries,
+replacement model draft or new site proposal was added to bypass held capacity.
+The existing brief is preserved; actual generated output cannot be assessed or
+implemented from an absent body. Originality/factual review is not supplied by
+the token receipt or by successful fixture tests.
+
+Current independent work: actual Google reporting and QA exclusion verified;
+processed post-QA GA4 remains subject to the conservative eligibility gate.
+Unavailable data is not zero. Fresh separate LOCAL owner read-only GSC refresh
+verified its final-data boundary and comparable seven-/28-day windows; values
+and dates remain private. This does not change the cloud worker's conservative
+cutoff or make local OAuth an unattended connection. Testing-status OAuth expiry
+still applies locally; keyless recurring reporting is independent of it.
+
+Existing three backlink editorial/contact channels rechecked against primary
+pages; individualized unsent drafts/eligibility limits saved privately. No new
+link, editorial acceptance, referral, payment or SEO attribution is claimed.
+Accepted GEO12 sample/citation unknowns and dated Stripe baseline preserved.
+
+One active public scheduler remains Monday07 America/Chicago; private workflow
+dispatch-only. Google reporting stays separate from the disabled AI job. No
+website, Ads, consent, tracking, account/subscription/access-code or paid-content
+gate changed. No production publication or recipient-specific outreach occurred.
+
+Exact next review: private capture-fix draft and this sanitized documentation
+update at their reported heads. Do not merge either without its normal review
+and explicit authorization. Recurring scope is only a proposal: bounded reviewed
+public-source suggestions, same scheduler/shared allowance/USD5 stop, private
+output and human content/release/outreach gates. Usable live draft retention and
+a fresh-control/pricing mechanism are unverified; general recurring plan identity
+is not implemented by the consumed fixed one-shot plan. Do not enable it.
+
+Private records: CLAUDE_HOSTED_RESULT_2026-11-30.json, actual state/receipt snapshot,
+CLAUDE_PROBE_CLOSURE_2026-11-30.json, scheduled/probe delivery records, current GSC
+review and backlink recheck in protected AppData and ordinary PRIVATE Git evidence.
+Credit expiry and renewal details are private; no indefinite funding assumption.
+Claude key renewal remains owner-only, before its recorded Dec29 UI expiry:
+same workspace/same private secret, no chat entry, verify metadata and retire old
+key only after separately authorized replacement verification. Dispatch-token
+renewal remains before Feb27 with same Actions/Metadata-only scope. No ledger
+reset, recharge or new scheduler during rotation.
+
+---
+
 ## Latest execution checkpoint — approved merges/regression complete; test queued
 
 November 29, 2026, America/Chicago (UTC execution November 30). Owner explicitly
