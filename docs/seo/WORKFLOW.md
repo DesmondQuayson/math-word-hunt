@@ -2,6 +2,14 @@
 
 ## Current manual AI test boundary
 
+**November30 superseding status:** real Monday schedule/private Google delivery
+verified. The one approved manual probe is consumed: actual provider receipt
+persisted, AI draft stage failed without a retained body. Profile is closed,
+request uncertain, one-use counters and all cost/proposal holds retained. No
+retry/fallback or recurring activation. Google reporting remains operational.
+Private capture-fix draft/local tests are not evidence of a repaired live pipeline.
+Read newest handoff; earlier queued/approval-pending paragraphs are historical.
+
 **Approved execution update:** public #71 then private #1 merged at reviewed
 heads; public manual 46353838618 and its private child passed Google/report
 regression with AI skipped, independent private retrieval/privacy verification.

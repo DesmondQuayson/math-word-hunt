@@ -1,5 +1,24 @@
 # Original brief coverage — 2026-11-29
 
+## Current November 30 outcome — actual schedule and one consumed probe
+
+| Requirement | Status | Actual evidence | Next action / owner decision |
+| --- | --- | --- | --- |
+| Cloud work while owner devices are off | Verified operational | First real scheduled public run46424695451, schedule trigger, both jobs passed; matching private Google child/report, independent remote contents/blob retrieval | Preserve single Monday07 Chicago schedule; no replacement automation |
+| Log/privacy/private persistence | Verified bounded scans | Scheduled and manual-probe public/private logs scanned without exposing matches; private report and receipt independently retrieved | Future logs still need scans; no public private IDs/metrics/output |
+| Actual Claude authorization/model inference | Verified API response; pipeline incomplete | Exactly one count and one Message consumed; authentic workspace-bound model receipt saved privately; no mock result | No new call authorized by the consumed test approval |
+| Usable AI draft / seven review gates | Unavailable / blocked | AI job failed after receipt; raw response not retained by deployed code, no validated draft. Facts/grades/math/sources/originality/privacy/usefulness unassessed | Review private capture/diagnostic fix; exact original post-receipt cause unresolved |
+| Capture fix | Implemented in unmerged private draft | Private quarantine before parsing, immutable capture/receipt, credential-echo rejection, allowlisted failures; 43 local tests pass; no live retry | Owner review/merge of exact private fix head; no inference that tests prove live repair |
+| Shared allowance and cost holds | Verified retained | Prior current-cycle0/2 became two held slots for the same fixed plan. Full per-attempt hold in adjacent UTC months; counters not reset | No extra manual proposals/refunds/new plan merely to retry |
+| Recurring AI / one-shot closure | Verified disabled | One-shot private profile closed, config false, recurring variable absent. Current fixed plan cannot serve as a general recurring engine | Do not activate; proposed review-only scope needs usable live evidence and fresh-control design |
+| Website implementation/staging | Unfinished | No retained generated draft to review/implement. Original two-candidate brief/IDs preserved under same held plan | No production-release request for absent implementation; publication remains separately approved |
+| Google/GSC/GA4 | Operational APIs, private eligibility limits | Keyless hosted Google report passed despite AI failure; separate local read-only GSC final-boundary/comparable windows refreshed privately | Processed post-QA GA4 gate controls retrieval; missing is unavailable, not zero; local Testing expiry separate from keyless cloud |
+| GEO / backlinks / Stripe | Preserved dated baseline / drafts | Accepted GEO12/citation unknowns intact; three primary-source editorial channels rechecked, drafts private/unsent; Stripe dated snapshot | Recipient-specific send approval and verified bio/eligibility still required; no causal payment claim |
+| Funding and renewals | Verified private metadata / future owner-only rotation | USD5 workspace / USD0 GitHub controls unchanged; credit expiry and key/dispatch renewal recorded privately | No purchase/recharge or implicit extra test; rotate existing equally scoped secrets before recorded expiry |
+
+Latest handoff supersedes earlier queued/first-schedule-pending entries below.
+Actual private provider receipt/outcome is not a usable draft or app improvement.
+
 ## Latest verified execution — approved sequence
 
 | Requirement | Actual status | Evidence | Exact next action |
