@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "leases": [
+    {
+      "requestId": "7c7d8d794b2a95d4d056df6bdbc2d542f98c43fefda0f0b03e0eaac127a3fd7e",
+      "cycle": "2026-11-30",
+      "slots": 2,
+      "status": "held",
+      "reservedAt": "2026-12-01T01:45:58.755Z"
+    }
+  ]
+}
