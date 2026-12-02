@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "kind": "mathnexa-public-seo",
   "publicDataOnly": true,
-  "generatedAt": "2026-12-01T01:46:04.433Z",
+  "generatedAt": "2026-12-02T02:36:59.687Z",
   "mode": "live",
-  "sourceCommit": "fadfea1ec9a2a7210013ebee2a0e213b9c16b4cb",
-  "runUrl": "https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46555880921",
+  "sourceCommit": "a4cda8793be2ae813ec4e910c5f1b89594179ac7",
+  "runUrl": "https://github.com/DesmondQuayson/math-word-hunt/actions/runs/46796350513",
   "timezone": "America/Chicago",
   "status": "Verified",
   "audit": {
     "schemaVersion": 1,
-    "observedAt": "2026-12-01T01:45:58.755Z",
+    "observedAt": "2026-12-02T02:36:51.812Z",
     "requestsUsed": 12,
     "requestLimit": 30,
     "complete": true,
@@ -272,13 +272,13 @@
     "findings": []
   },
   "freshness": {
-    "observedAt": "2026-12-01T01:45:58.755Z",
-    "ageHours": 0.0015772222222222223,
+    "observedAt": "2026-12-02T02:36:51.812Z",
+    "ageHours": 0.0021875,
     "live": true
   },
   "comparison": {
-    "previousObservedAt": "2026-11-30T13:04:31.972Z",
-    "daysBetweenObservations": 0.5287822106481481,
+    "previousObservedAt": "2026-12-01T01:45:58.755Z",
+    "daysBetweenObservations": 1.0353363078703703,
     "comparableWeeklySnapshot": false,
     "newFindingIds": [],
     "note": "Point-in-time public checks only. This is not a seven-day traffic or revenue comparison."
@@ -312,7 +312,7 @@
       "firstSeenAt": "2026-11-27T10:13:50.205Z",
       "lastSeenAt": "2026-11-27T10:15:40.093Z",
       "status": "expected-access-control",
-      "checkedAt": "2026-12-01T01:45:58.755Z",
+      "checkedAt": "2026-12-02T02:36:51.812Z",
       "resolutionEvidence": "docs/showme-access-gate.md"
     },
     {
@@ -323,7 +323,7 @@
       "firstSeenAt": "2026-11-27T10:13:50.205Z",
       "lastSeenAt": "2026-11-27T10:15:40.093Z",
       "status": "expected-access-control",
-      "checkedAt": "2026-12-01T01:45:58.755Z",
+      "checkedAt": "2026-12-02T02:36:51.812Z",
       "resolutionEvidence": "docs/showme-access-gate.md"
     }
   ],
@@ -371,9 +371,5 @@
       "resolutionEvidence": "docs/seo/CLAUDE_HANDOFF.md#production-release-verification; PR #49 merged 765047f; production deployment dpl_2HX4ZnQ3N1qksrnr2Kgcqhoq2VGZ"
     }
   ],
-  "newProposalIds": [],
-  "aiProbe": {
-    "requestId": "7c7d8d794b2a95d4d056df6bdbc2d542f98c43fefda0f0b03e0eaac127a3fd7e",
-    "runId": "46555880921"
-  }
+  "newProposalIds": []
 }
