@@ -50,15 +50,20 @@ export async function run(origin, plan, outDir) {
       await protection.install(context, { unlock: token ? (ctx) => unlockStagingGate(ctx, origin, token) : undefined });
       for (const path of REGRESSION_PATHS) {
         const page = await context.newPage();
-        let consoleErrors = 0;
-        page.on("console", (m) => { if (m.type() === "error" && !/googletagmanager|google-analytics|vercel-insights|_vercel\/insights/i.test(m.text())) consoleErrors++; });
-        const response = await page.goto(`${origin}${path}`, { waitUntil: "networkidle", timeout: 60000 });
+        // Vercel Web Analytics serves its script only on production; on previews its proxied
+        // path (/<16-hex>/script.js) 404s on every page. That one path is the only exclusion.
+        const previewAnalytics = /\/[a-f0-9]{16}\/script\.js$/;
+        let consoleErrors = 0; const consoleMessages = [];
+        page.on("response", (r) => { if (r.status() >= 400 && new URL(r.url()).origin === origin && !previewAnalytics.test(new URL(r.url()).pathname)) { consoleErrors++; consoleMessages.push(`HTTP ${r.status()} ${new URL(r.url()).pathname}`); } });
+        page.on("console", (m) => { const t = m.text(); if (m.type() === "error" && !/^Failed to load resource/.test(t) && !(/Refused to execute script/.test(t) && /\/[a-f0-9]{16}\/script\.js/.test(t)) && !/googletagmanager|google-analytics|vercel-insights|_vercel\/insights/i.test(t)) { consoleErrors++; consoleMessages.push(t.replace(/[A-Za-z0-9_-]{24,}/g, "[redacted]").slice(0, 200)); } });
+        const response = await page.goto(`${origin}${path}`, { waitUntil: "load", timeout: 60000 });
+        await page.waitForTimeout(2000);
         const info = await page.evaluate(() => ({ h1: !!document.querySelector("h1"), overflowPx: document.documentElement.scrollWidth - window.innerWidth, text: document.querySelector("main")?.innerText ?? "" }));
         const wanted = plan.expected.filter((e) => e.path === path).map((e) => e.text);
         const visible = [];
         for (const text of wanted) if (await page.getByText(text, { exact: false }).first().isVisible().catch(() => false)) visible.push(text);
         await page.screenshot({ path: join(outDir, `${vp.name}${path === "/" ? "-home" : path.replaceAll("/", "-")}.png`), fullPage: true });
-        results.push({ viewport: vp.name, path, status: response?.status() ?? 0, h1: info.h1, overflowPx: info.overflowPx, consoleErrors, textVisible: visible });
+        results.push({ viewport: vp.name, path, status: response?.status() ?? 0, h1: info.h1, overflowPx: info.overflowPx, consoleErrors, consoleMessages, textVisible: visible });
         await page.close();
       }
       await context.close();
