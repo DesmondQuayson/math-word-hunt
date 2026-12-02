@@ -3,7 +3,8 @@
   "repository": "DesmondQuayson/math-word-hunt",
   "reportBranch": "seo-reports",
   "timezone": "America/Chicago",
-  "aiDraftReservationsEnabled": false,
+  "aiDraftReservationsEnabled": true,
+  "aiDraftReservationCycle": "2026-12-07",
   "manualProposals": [
     {
       "id": "proposal:manual:homework-public-example",

@@ -4,6 +4,7 @@ import { parseArgs } from 'node:util';
 import { auditPublicSites } from './public-audit.mjs';
 import { buildReport, renderReport } from './report.mjs';
 import { reserveAiPlan, AI_REQUEST_ID } from './proposal-reservations.mjs';
+import { aiReservationAllowed } from './ai-cycle.mjs';
 import { aiProbeRequested } from './ai-probe.mjs';
 
 const { values } = parseArgs({ options: {
@@ -27,7 +28,7 @@ try {
   const audit = values.offline ? JSON.parse(await readFile(resolve(values.snapshot), 'utf8')) : await auditPublicSites(config);
   const probe = aiProbeRequested(process.env);
   if(probe && values.offline)throw Error('Probe requires live public audit');
-  if(!values.offline && audit.complete && (config.aiDraftReservationsEnabled === true || probe))proposalReservations=reserveAiPlan(previous,proposalReservations,new Date(audit.observedAt));
+  if(!values.offline && audit.complete && (aiReservationAllowed(config, audit.observedAt) || probe))proposalReservations=reserveAiPlan(previous,proposalReservations,new Date(audit.observedAt));
   const runId = process.env.GITHUB_RUN_ID;
   const runUrl = /^\d+$/.test(runId ?? '') ? `https://github.com/DesmondQuayson/math-word-hunt/actions/runs/${runId}` : null;
   const commit = process.env.GITHUB_SHA;
