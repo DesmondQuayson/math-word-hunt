@@ -41,6 +41,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
+      - name: Publication script tests
+        run: node --test scripts/seo/publish/publish.test.mjs
       - name: Validate packet and apply at fixed anchors
         id: apply
         env:
@@ -52,8 +54,6 @@ jobs:
           changed="$(git diff --name-only | sort | tr '\n' ' ')"
           for f in $changed; do case "$f" in apps/platform-web/app/about/page.tsx|apps/platform-web/app/online-math-prep/page.tsx) ;; *) echo "unexpected change: $f"; exit 1;; esac; done
           echo "branch=$(node -e "console.log(require('/tmp/publish-plan.json').branch)")" >> "$GITHUB_OUTPUT"
-      - name: Publication script tests
-        run: node --test scripts/seo/publish/publish.test.mjs
       - name: Install pinned dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Typecheck, lint, production build
@@ -141,7 +141,7 @@ jobs:
 
   rehearsal-cleanup:
     needs: [implement, staging]
-    if: always() && inputs.mode == 'rehearsal' && needs.implement.outputs.branch != ''
+    if: always() && inputs.mode == 'rehearsal' && needs.implement.outputs.head != ''
     runs-on: ubuntu-24.04
     permissions:
       contents: write
