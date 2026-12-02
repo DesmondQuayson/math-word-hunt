@@ -33,11 +33,14 @@ test('clock rollback, non-Monday cycles, noninteger budgets and public private-d
   assert.throws(()=>capacity(old,{...ledger,privateDraft:'secret'},request.cycle));
   assert.throws(()=>capacity(old,{...ledger,leases:[{...ledger.leases[0],cost:1}]},request.cycle));
 });
-test('one monitor lease is shared, deduplicated across weeks and cannot be deleted',()=>{
+test('one monitor lease per week: deduplicated within a week, a new identity next week, never deleted',()=>{
   assert.equal(reserveAiPlan(old,null,new Date('2026-11-29T18:00:00Z')),null);
   const ledger=reserveAiPlan(old,null,new Date(request.now));
   assert.equal(ledger.leases.length,1);
-  assert.deepEqual(reserveAiPlan(old,ledger,new Date('2026-12-07T13:00:00Z')),ledger);
+  assert.deepEqual(reserveAiPlan(old,ledger,new Date(new Date(request.now).getTime()+86400000)),ledger);
+  const next=reserveAiPlan(old,ledger,new Date('2026-12-07T13:00:00Z'));
+  assert.equal(next.leases.length,2);assert.deepEqual(next.leases[0],ledger.leases[0]);assert.notEqual(next.leases[1].requestId,ledger.leases[0].requestId);
+  assert.deepEqual(reserveAiPlan(old,next,new Date('2026-12-08T13:00:00Z')),next);assertLeasesAppendOnly(ledger,next);
   assert.throws(()=>assertLeasesAppendOnly(ledger,null));
   assert.throws(()=>assertLeasesAppendOnly(ledger,{...ledger,leases:[{...ledger.leases[0],slots:1}]}));
   assertLeasesAppendOnly(ledger,ledger);

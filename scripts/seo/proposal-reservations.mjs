@@ -1,6 +1,14 @@
 // Public-safe capacity leases only. Drafts, analytics and provider costs stay private.
 import { createHash } from 'node:crypto';
 export const AI_REQUEST_ID = createHash('sha256').update(JSON.stringify({policy:'mathnexa-growth-v1',plan:['grade-scope','showme-relationship']})).digest('hex');
+// One request identity per Chicago week. The original 2026-11-30 identity is
+// kept so its consumed attempt, holds and lease can never be reopened or reused.
+export const LEGACY_AI_CYCLE = '2026-11-30';
+export function weeklyRequestId(cycle) {
+  if (!cycleValid(cycle)) throw Error('Invalid proposal cycle');
+  if (cycle < LEGACY_AI_CYCLE) throw Error('No AI requests before the original cycle');
+  return cycle === LEGACY_AI_CYCLE ? AI_REQUEST_ID : createHash('sha256').update(JSON.stringify({policy:'mathnexa-growth-weekly-v1',cycle,plan:['grade-scope','showme-relationship']})).digest('hex');
+}
 export function proposalWeek(date) {
   if (!Number.isFinite(+date)) throw Error('Invalid proposal clock');
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date);
@@ -57,9 +65,11 @@ export function reserveAiPlan(previous, ledger, now) {
   reservedSlots(ledger,cycle);
   // No initial bootstrap/reset and no new weekly reservation for the same plan.
   if(!previous)throw Error('Established report required for AI reservation');
-  if(ledger?.leases.some(l=>l.requestId===AI_REQUEST_ID))return ledger;
+  if(cycle<LEGACY_AI_CYCLE)return ledger;
+  const requestId=weeklyRequestId(cycle);
+  if(ledger?.leases.some(l=>l.requestId===requestId))return ledger;
   if(capacity(previous,ledger,cycle).remaining<2)return ledger;
-  return reserveSlots(previous,ledger,{requestId:AI_REQUEST_ID,cycle,slots:2,now:now.toISOString()}).ledger;
+  return reserveSlots(previous,ledger,{requestId,cycle,slots:2,now:now.toISOString()}).ledger;
 }
 export function assertLeasesAppendOnly(previous,next) {
   reservedSlots(previous,'');reservedSlots(next,'');

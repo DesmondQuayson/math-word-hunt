@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reservationOwner": "public-monitor",
-  "proposalAlgorithmSha256": "8479cff9a8b80debd0aba0b3ca9c108751695596ad13c14cbd51f98a88ec1cac",
+  "proposalAlgorithmSha256": "c951a73707bfff4a0e3cb540dd9d9da00d3a99771ec1be747a2b9935d5a43dd9",
   "proposalLedger": "reports/proposal-reservations.json",
   "publicReport": "reports/latest.json",
   "branch": "seo-reports",
