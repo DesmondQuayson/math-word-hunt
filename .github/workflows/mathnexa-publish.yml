@@ -173,7 +173,8 @@ jobs:
       - name: Release credential present
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: if [ -z "$VERCEL_TOKEN" ]; then echo "HELD: production release credential not configured"; exit 1; fi
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then echo "HELD: production release credential not configured"; exit 1; fi
       - name: Fast-forward main to the staging-verified commit
         run: |
           git fetch origin "${{ needs.implement.outputs.branch }}"
