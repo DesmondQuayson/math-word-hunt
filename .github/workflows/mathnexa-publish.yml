@@ -1,0 +1,191 @@
+name: MathNexa reviewed copy publication
+
+# Dispatch only (no schedule). Started by the owner or by the private coordinator after a
+# draft has passed every eligibility gate. Generated text is data: it is validated and
+# inserted as JSX strings at two fixed anchors by scripts/seo/publish/apply.mjs.
+on:
+  workflow_dispatch:
+    inputs:
+      packet_b64:
+        description: 'Base64 publication packet (validated; draft text only)'
+        type: string
+        required: true
+      mode:
+        description: 'rehearsal = staging only, branch deleted; production = merge, release, live verify'
+        type: choice
+        options: [rehearsal, production]
+        default: rehearsal
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mathnexa-publish
+  cancel-in-progress: false
+
+jobs:
+  implement:
+    if: github.repository == 'DesmondQuayson/math-word-hunt' && github.ref == 'refs/heads/main' && github.actor == 'DesmondQuayson'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    outputs:
+      branch: ${{ steps.apply.outputs.branch }}
+      head: ${{ steps.push.outputs.head }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Validate packet and apply at fixed anchors
+        id: apply
+        env:
+          PACKET_B64: ${{ inputs.packet_b64 }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          node -e "const p=JSON.parse(Buffer.from(process.env.PACKET_B64,'base64').toString('utf8')); if(p.mode!==process.env.MODE) throw Error('mode mismatch'); require('fs').writeFileSync('/tmp/packet.json',JSON.stringify(p))"
+          node scripts/seo/publish/apply.mjs /tmp/packet.json /tmp/publish-plan.json
+          changed="$(git diff --name-only | sort | tr '\n' ' ')"
+          for f in $changed; do case "$f" in apps/platform-web/app/about/page.tsx|apps/platform-web/app/online-math-prep/page.tsx) ;; *) echo "unexpected change: $f"; exit 1;; esac; done
+          echo "branch=$(node -e "console.log(require('/tmp/publish-plan.json').branch)")" >> "$GITHUB_OUTPUT"
+      - name: Publication script tests
+        run: node --test scripts/seo/publish/publish.test.mjs
+      - name: Install pinned dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Typecheck, lint, production build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          npm run typecheck
+          npm run lint
+          npm run build
+      - name: Reviewed copy unchanged by checks
+        run: |
+          git diff --name-only | sort > /tmp/after.txt
+          test "$(cat /tmp/after.txt | tr '\n' ' ')" != ""
+          for f in $(cat /tmp/after.txt); do case "$f" in apps/platform-web/app/about/page.tsx|apps/platform-web/app/online-math-prep/page.tsx|apps/platform-web/next-env.d.ts) ;; *) echo "checks changed $f"; exit 1;; esac; done
+          git checkout -- apps/platform-web/next-env.d.ts 2>/dev/null || true
+      - name: Push candidate branch (Vercel builds the staging preview)
+        id: push
+        run: |
+          git config user.name "mathnexa-publish"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "${{ steps.apply.outputs.branch }}"
+          git add apps/platform-web/app/about/page.tsx apps/platform-web/app/online-math-prep/page.tsx
+          git commit -m "content(seo): reviewed copy $(node -e "console.log(require('/tmp/publish-plan.json').draftSha256.slice(0,12))") (${{ inputs.mode }})" -m "Request $(node -e "console.log(require('/tmp/publish-plan.json').requestId)"); proposals proposal:manual:grade-range-scope, proposal:manual:showme-relationship."
+          git push origin "HEAD:refs/heads/${{ steps.apply.outputs.branch }}"
+          echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: publish-plan
+          path: /tmp/publish-plan.json
+
+  staging:
+    needs: implement
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      deployments: read
+    outputs:
+      preview: ${{ steps.preview.outputs.url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.implement.outputs.head }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: publish-plan
+          path: /tmp
+      - name: Wait for the Vercel staging preview of this exact commit
+        id: preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ needs.implement.outputs.head }}
+        run: |
+          for i in $(seq 1 90); do
+            id="$(gh api "repos/${GITHUB_REPOSITORY}/deployments?sha=${HEAD_SHA}" --jq '[.[]|select(.environment|test("Preview"))][0].id // empty')"
+            if [ -n "$id" ]; then
+              state="$(gh api "repos/${GITHUB_REPOSITORY}/deployments/${id}/statuses" --jq '.[0].state // empty')"
+              url="$(gh api "repos/${GITHUB_REPOSITORY}/deployments/${id}/statuses" --jq '.[0].environment_url // empty')"
+              if [ "$state" = "success" ] && [ -n "$url" ]; then echo "url=$url" >> "$GITHUB_OUTPUT"; exit 0; fi
+              if [ "$state" = "failure" ] || [ "$state" = "error" ]; then echo "preview build failed"; exit 1; fi
+            fi
+            sleep 10
+          done
+          echo "preview not ready in time"; exit 1
+      - name: Install pinned dependencies and Chromium
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Mobile and desktop staging checks
+        env:
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+          MVH_STAGING_ACCESS_TOKEN: ${{ secrets.MVH_STAGING_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_AUTOMATION_BYPASS_SECRET" ]; then echo "HELD: staging bypass secret not configured"; exit 1; fi
+          node scripts/seo/publish/staging-check.mjs "${{ steps.preview.outputs.url }}" /tmp/publish-plan.json /tmp/staging-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: staging-evidence
+          path: /tmp/staging-evidence
+
+  rehearsal-cleanup:
+    needs: [implement, staging]
+    if: always() && inputs.mode == 'rehearsal' && needs.implement.outputs.branch != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: true
+      - run: git push origin --delete "${{ needs.implement.outputs.branch }}"
+
+  production:
+    needs: [implement, staging]
+    if: inputs.mode == 'production'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: publish-plan
+          path: /tmp
+      - name: Release credential present
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: if [ -z "$VERCEL_TOKEN" ]; then echo "HELD: production release credential not configured"; exit 1; fi
+      - name: Fast-forward main to the staging-verified commit
+        run: |
+          git fetch origin "${{ needs.implement.outputs.branch }}"
+          test "$(git rev-parse origin/main)" = "$(git rev-parse FETCH_HEAD~1)" || { echo "main moved; not merging"; exit 1; }
+          git push origin "FETCH_HEAD:refs/heads/main"
+          git checkout --detach FETCH_HEAD
+      - name: Candidate, probe, promote, live verification (rollback on failure)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: node scripts/seo/publish/release.mjs /tmp/publish-plan.json /tmp/release-outcome.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: release-outcome
+          path: /tmp/release-outcome.json
