@@ -1,5 +1,37 @@
 # Original brief coverage — 2026-11-29
 
+## Tonight's engineering review — supersedes earlier approval packets
+
+| Requirement | Status | Evidence | Next action |
+| --- | --- | --- | --- |
+| Reconcile remote work and safeguards | Verified read-only | Approved merges/pending heads inventoried; original uncertain attempt/holds/lease unchanged; one scheduler/recurring off. Other PRs and owner work preserved | Exact latest heads/hashes in private final review receipt; no merge authorized tonight |
+| Diagnose actual failure | Partial | Original body absent; capture gap confirmed, five legacy hypotheses reproduce the retained signature | Exact old cause remains unknown; no fabricated draft |
+| Engineering repairs | Implemented in existing draft PR4 | Safe provider error/truncation enums, null/block validation, encoded-source guard, public-check env isolation, npm platform path planning | Review final diff; current candidate has no new hosted/provider test |
+| Full offline pipeline matrix | Verified offline/mocked | 64 passing checks, injected count/Message, private MemoryStore persistence, committed-write interruption/recovery, approval expiry, budgets/concurrency and no-network guard | Keep passing evidence; no actual API request tonight |
+| Publication/outreach controls | Partial / mock-only | Exact recipient/message/duplicates and staged-candidate/probe/rollback rehearsal; real draft-PR fixed-file/check guards reused | Real sender/publisher, recipient proof, durable delivery dedupe and actual new staging remain unavailable; no sends/releases |
+| One recommended live diagnostic | Prepared, blocked on owner review/approval | Existing plan unchanged, no child reserved, no approval receipt. <=one count/Message, <=12k/2k tokens, extra USD0.0022 held if approved | One combined code/plan/scope/test decision after owner returns; old approval consumed, no reset |
+| Recurring activation | Blocked / disabled | Fixed original/diagnostic identities cannot act as a general weekly engine | Review genuine recurring plan/scope/contracts and usable output first, same scheduler only; no flag flip |
+| Original SEO/AEO/GEO/backlinks/reporting | Preserved / dated waits | Prior hosted Google/synthetic evidence remains dated; accepted GEO unknowns/Stripe baseline/unsent drafts, QA exclusion and production safeguards unchanged | Eligible processed data only; no new attribution, setup repetition or outreach |
+
+Implementation and detailed review/resume docs stay together in private PR4; this
+existing public PR75 is the sanitized pointer/coverage update. No new docs-only PR.
+
+## Hosted synthetic recovery / bounded diagnostic preparation — November 30
+
+| Requirement | Status | Evidence | Next action |
+| --- | --- | --- | --- |
+| Approved private PR3 / docs PR74 | Verified remotely merged | Exact owner-approved heads, normal protections, fetched file-tree equality; public merge eaf6490 | No repeated merge approval |
+| Repaired capture on cloud | Verified hosted synthetic | Real manual private job passed, no Claude key/request; Google/AI jobs skipped; three failed bodies retained, escaped credential rejected | Does not establish a usable live draft or original root cause |
+| Private retrieval and logs | Verified bounded evidence | Five private proof files contents/blob matched, fresh-process reverified; complete new private logs scanned; original ledger blobs unchanged | Future live logs/results still require their own verification |
+| Separate bounded diagnostic | Implemented in unmerged review branch, not authorized/run | Fixed cost-only child, exact owner-head/plan approval guard, default-false job; 56 offline tests pass, including concurrency/interruptions/replay/month/cap and old reporting | Review exact private head/plan + docs; separately approve one count/at-most-one Message, <=12k/2k tokens, extra USD0.0022 maximum token hold |
+| Shared reservations | Verified preserved | Same original two proposal IDs/lease, old attempt/counts/profile/cost holds unchanged; no new public writes | Diagnostic adds cost only, inherits exact current-cycle lease; changed work/cycle fails closed |
+| Live inference/content/staging | Unverified/not completed | No new real API call, no recovered original draft, no generated content implementation/staging | Obtain explicit bounded diagnostic approval; retain seven human review gates and production/outreach boundaries |
+| Reporting and other original work | Preserved / waiting for data | Existing actual Monday delivery valid; Google job unchanged; GA4 post-QA eligibility gate, accepted GEO/citation unknowns, unsent backlink drafts and dated Stripe baseline preserved | Keep USD5/USD0 stops and single scheduler; unavailable data is not zero |
+
+The current handoff and private bounded-diagnostic packet supersede older queued,
+unmerged or unimplemented recovery entries below. No owner credential task is
+needed; private approval reads use the job token, with no personal-scope expansion.
+
 ## November 30 offline-repair checkpoint — supersedes older pending instructions
 
 | Requirement | Status | Evidence | Next action / owner decision |

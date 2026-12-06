@@ -1,5 +1,113 @@
 # MathNexa SEO / AEO / GEO / backlinks handoff
 
+## Tonight's engineering handoff — November 30, America/Chicago
+
+Read this checkpoint before older activation/approval requests below. The owner
+requested a complete offline review while away: no Claude API request, merge,
+production publication, outreach, permission expansion or recurring activation.
+Those boundaries remain in force. Existing private draft PR4 holds implementation
+AND the detailed engineering review/resume guide; this existing PR75 holds only
+the necessary sanitized public coverage/handoff update. No new review PR is needed.
+
+| Work | Verified state / evidence | Exact next resume point |
+| --- | --- | --- |
+| Remote reconciliation | Approved PR3/74 remain merged; pending private PR4/public PR75 reviewed. Original state/lease/receipts intact, recurring off, same one Monday07 Chicago schedule | Resolve exact latest heads from the private final review receipt; unrelated PR31/27 and root auth/owner work untouched |
+| Original failure | Missing-body capture defect confirmed; exact post-receipt cause UNKNOWN. Five realistic legacy cases reproduce the saved signature | Do not invent/recover a missing original draft or call a new error enum proof of its cause |
+| Supported engineering repairs | Safe HTTP/auth/rate/timeout/truncation categories, malformed receipt/block handling, encoded-source inspection, public build environment isolation and portable npm path planning | Review current private diff; no live provider result for these repairs |
+| Offline matrix | 64 tests pass with default fetch blocked and injected HTTP/private MemoryStores, including reused Google/safety/budget/concurrency checks | Full matrix and commands in private ai/ENGINEERING_REVIEW.md and ai/CLAUDE_ENGINEERING_HANDOFF.md; repeat only affected checks after changes |
+| Publication/outreach | Fixed-target draft-PR mocks plus mock-only recipient/message/dedupe/staging/probe/rollback rehearsals; never published or sent | No live publisher/sender, real recipient proof, durable send outbox or actual new staging; these cannot be claimed operational |
+| Live diagnostic | One recommendation remains prepared/unapproved; no approval receipt found, no child cost hold or API call | Owner returns to review exact source/plan/read scope and one bounded diagnostic; no decision needed tonight |
+
+Preserve original one-use counts, cost holds, closed profile, proposal IDs/lease,
+initial exhausted allowance and weekly shared limit. No replacement IDs or refund.
+The disabled diagnostic plan/date was not refreshed. Existing time/source/fact/
+approval gates must reject stale execution tomorrow. Fresh model documentation
+advertises the same Haiku5.5/rates, but no fresh account/API probe was permitted.
+
+Recommended later diagnostic stays <=one count/one Message, <=12k input/max2k output,
+extra full token hold USD0.0022, existing holds retained, no tools/cache/fallback/
+retry/purchase/recharge. Exact final code/doc commits, test hashes, privately saved
+receipts and safe resume commands are in the private final review record. Never
+use the superseded heads from earlier approval requests without re-review.
+
+No hosted run occurred tonight. Prior actual hosted synthetic capture and Google
+reporting evidence is retained at its original dated source heads, not relabeled
+as validation of tonight's exact candidate. Original precise failure remains
+unknown. The new rehearsal outputs are synthetic and not business measurements.
+
+Recurring is not ready for a flag flip: a reviewed general weekly identity/scope
+and fresh-control contract are still missing; fixed consumed IDs cannot become
+new free capacity. Keep it off after any diagnostic. Future activation must use
+the same scheduler and verify actual scheduled AI evidence after explicit approval.
+Disable AI alone on failure; keep Google reporting/scheduler and all state/holds.
+Actual production release/rollback and recipient-specific outreach remain owner
+decisions. No credential setup, key copying or consent repetition is needed now.
+
+Google source/report job, USD5/USD0 controls, Ads, consent, paid/access-code gates,
+accepted GEO/citation unknowns, dated private Stripe baseline and unsent backlink
+drafts remain intact. Post-QA GA4 still waits for complete eligible data; missing
+is unavailable, not zero. Claude may continue by reading the private engineering
+handoff tomorrow; no paid agent/session was automatically started or transferred.
+
+---
+
+## Latest recovery checkpoint — hosted synthetic capture and proposed diagnostic
+
+November30 America/Chicago. The owner-approved private PR3 and documentation
+[PR74](https://github.com/DesmondQuayson/math-word-hunt/pull/74) merged normally
+at their exact approved heads. Public merge eaf64907fb3d308a4d8c6494c43c8af9c6d4bac2;
+both approved file trees match fetched main. Prior editing agents stopped; only
+this executor active. Root auth/owner work remains untouched.
+
+| Requirement | Actual evidence and limits | Next resume point |
+| --- | --- | --- |
+| Hosted repaired capture | Actual manual private hosted SYNTHETIC job succeeded. Google and AI jobs skipped; no provider credential/request. Malformed outer/inner JSON and rejected grade bodies saved; escaped credential echo intentionally not retained | Exact private run/source/capture records stay private; this is not live inference or a usable generated draft |
+| Private persistence/privacy | Summary plus four synthetic case states independently retrieved through contents/blob hashes, then reverified in a fresh process. Complete job logs passed bounded payload/credential/private-ID scans | Original live, original fixture and public proposal ledger blobs unchanged; no new public workflow/logs this preparation |
+| New bounded diagnostic | Separate disabled manual cost-only child implemented and 56 offline tests pass, including old reporting/safety tests | Exact private source/plan and sanitized docs require review/merge approval, then distinct live-test approval; none authorized by the capture-proof instruction |
+| Original reservations | Original uncertain request/count1/message1, both cost holds, closed probe profile and original two held proposal IDs preserved | New diagnostic would add its own full cost hold under the same existing proposal lease; no counter reset, refund, new proposal or cross-cycle reuse |
+| Reporting/safeguards | Normal Google report job unchanged; single Monday07 Chicago coordinator/private dispatch-only, config off and recurring variable absent | Existing scheduled delivery remains verified; processed post-QA GA4 waits for eligible complete data; GEO citation unknowns and dated Stripe baseline preserved |
+
+Proposed diagnostic: at most one free token-count request and one Haiku5.5 Message,
+<=12,000 input/max2,000 output, additional full reserved token cost USD0.0022.
+Use only the two unchanged reviewed public source captures and no tools, caching,
+fallback, purchase, recharge, website publication or outreach. Fresh cost controls,
+credits/key metadata, model/rates, sources/facts and original lease are mandatory.
+Before any request, one private CAS adds the separate cost receipt/current+next
+UTC-month holds to the existing budget; old holds remain. Each phase is durably
+one-use. Concurrent, interrupted, repeated and month-boundary offline cases pass.
+
+The proposed job requires an exact fresh owner receipt binding the private merged
+head and plan hash. It can read approvals but cannot write them. Owner authorization
+must also cover recording the approved receipt; generic merge approval is not a
+call authorization. No new key or broader personal dispatch token is needed; the
+ephemeral job adds private issue/PR read access only for approval lookup. All
+diagnostic tests precede the credential-bearing step. Plan is time/cycle bounded;
+expired controls/source/approval must block rather than silently refresh an
+approved artifact. Full private approval packet records the exact deadline.
+
+After separately approved execution: independently retrieve private body, receipt,
+state and hashes; scan all logs. Any failure retains old/new holds and counters,
+closes the fixed diagnostic identity, and stops without retry. Successful output
+still needs all seven content gates and real implementation/staging/release review.
+Recurring remains off after either outcome. Capture exceptions and the original
+exact drafting cause remain explicit unknowns; no missing draft was reconstructed.
+
+The updated nested-escape guard also passed its affected hosted synthetic rerun;
+candidate adapter hash matched privately. The review bridge resolves a diagnostic
+child to its exact original proposal lease, with offline mutation rejection. This
+does not create a reviewed real draft or implementation; it preserves the existing
+human gates if an assessable new output is later produced.
+
+Exact next owner decision: review the new private diagnostic source/plan and this
+documentation update at final heads, then approve the single bounded manual
+sequence and approval-receipt recording. No live request has occurred in this turn.
+Private hosted proof, unchanged-state evidence, plan, controls and test records are
+saved outside the public repo and in ordinary private Git. USD5/USD0 stops and
+production/Ads/consent/access gates remain unchanged. Older checkpoints below are
+history and must not reopen the consumed probe.
+
+---
+
 ## Latest checkpoint — approved merges and offline repair, November 30
 
 This checkpoint supersedes pending-merge and queued-test instructions below.
