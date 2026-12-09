@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "policy": "owner-approved-topics-v1",
-  "approvedAt": null,
-  "approvedBy": null,
+  "approvedAt": "2026-12-09T03:05:28.861Z",
+  "approvedBy": "owner in chat (Claude Code session, 2026-12-09T03:05Z: Approve all six)",
   "note": "Owner-approved topics for automatic publication (mirrors the private worker catalog). Each approved topic becomes one section, under this fixed heading, on /about (grade-scope slot) or /online-math-prep (showme-relationship slot), at most once. Proposed topics are not publishable.",
   "items": [
     {
@@ -21,37 +21,37 @@
       "id": "about-how-lessons-work",
       "slot": "grade-scope",
       "heading": "How Online Math Prep teaches each idea",
-      "status": "proposed"
+      "status": "approved"
     },
     {
       "id": "prep-who-it-is-for",
       "slot": "showme-relationship",
       "heading": "Who Online Math Prep is for",
-      "status": "proposed"
+      "status": "approved"
     },
     {
       "id": "about-school-codes",
       "slot": "grade-scope",
       "heading": "Using a school code",
-      "status": "proposed"
+      "status": "approved"
     },
     {
       "id": "prep-printables",
       "slot": "showme-relationship",
       "heading": "Printable homework and quizzes",
-      "status": "proposed"
+      "status": "approved"
     },
     {
       "id": "about-math-tools",
       "slot": "grade-scope",
       "heading": "Practice with the math tools first",
-      "status": "proposed"
+      "status": "approved"
     },
     {
       "id": "prep-classroom-games",
       "slot": "showme-relationship",
       "heading": "Classroom games for the whole class",
-      "status": "proposed"
+      "status": "approved"
     }
   ]
 }

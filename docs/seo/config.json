@@ -4,7 +4,7 @@
   "reportBranch": "seo-reports",
   "timezone": "America/Chicago",
   "aiDraftReservationsEnabled": true,
-  "aiDraftReservationCycle": "2026-12-07",
+  "aiDraftReservationCycle": "weekly",
   "manualProposals": [
     {
       "id": "proposal:manual:homework-public-example",

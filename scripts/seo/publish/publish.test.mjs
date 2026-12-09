@@ -6,7 +6,7 @@ import { release, parseInspect } from "./release.mjs";
 import { evaluate } from "./staging-check.mjs";
 
 const files = async () => Object.fromEntries(await Promise.all(Object.values(TARGETS).map(async (p) => [p, (await readFile(new URL(`../../../${p}`, import.meta.url), "utf8")).replace(/\r\n/g, "\n")])));
-// Synthetic approved catalog; the checked-in docs/seo/ai-topics.json stays "proposed" until the owner approves.
+// Synthetic catalog (fixed statuses for these tests); the checked-in docs/seo/ai-topics.json is checked separately.
 const catalog = { schemaVersion: 1, policy: "owner-approved-topics-v1", approvedAt: "2026-12-09T00:00:00Z", approvedBy: "owner in chat (fixture)", items: [
   { id: "grade-scope-2026-12-07", slot: "grade-scope", status: "closed" },
   { id: "about-how-lessons-work", slot: "grade-scope", heading: "How Online Math Prep teaches each idea", status: "approved" },
@@ -38,7 +38,7 @@ test("generated text cannot inject markup, links, claims, other grades, the unco
     assert.notDeepEqual(checkText(slot, text), [], text);
   assert.deepEqual(checkText("showme-relationship", "The app opens after access is confirmed for learners."), []);
 });
-test("only approved topics in a recorded owner approval are publishable; the checked-in catalog publishes nothing yet", async () => {
+test("only approved topics in a recorded owner approval are publishable, in the fixture and in the checked-in catalog", async () => {
   assert.ok(validatePacket(await packet({ recommendations: [{ ...recs[1], topic: "prep-printables" }] }), catalog).includes("showme-relationship:topic-not-approved"));
   assert.ok(validatePacket(await packet({ recommendations: [{ ...recs[0], topic: "prep-who-it-is-for" }] }), catalog).includes("grade-scope:topic-not-approved"));
   assert.ok(validatePacket(await packet({ recommendations: [{ ...recs[0], topic: "grade-scope-2026-12-07" }] }), catalog).includes("grade-scope:topic-not-approved"));
@@ -46,7 +46,11 @@ test("only approved topics in a recorded owner approval are publishable; the che
   assert.ok(validatePacket(await packet(), { ...catalog, approvedAt: null }).includes("catalog-approval"));
   const checkedIn = JSON.parse(await readFile(new URL(`../../../${TOPICS_FILE}`, import.meta.url), "utf8"));
   assert.deepEqual(validateCatalog(checkedIn), []);
-  assert.ok(validatePacket(await packet(), checkedIn).some((r) => r.endsWith(":topic-not-approved")));
+  // Holds whatever the owner has approved so far: every topic that is not approved is refused.
+  for (const t of checkedIn.items.filter((item) => item.status !== "approved"))
+    assert.ok(validatePacket(await packet({ recommendations: [{ ...recs.find((r) => r.slot === t.slot), topic: t.id }] }), checkedIn).includes(`${t.slot}:topic-not-approved`), t.id);
+  for (const t of checkedIn.items.filter((item) => item.status === "approved"))
+    assert.ok(!validatePacket(await packet({ recommendations: [{ ...recs.find((r) => r.slot === t.slot), topic: t.id }] }), checkedIn).some((r) => r.includes("topic-not-approved")), t.id);
 });
 test("production requires real evidence for every gate and rejects self-review; hashes bind content", async () => {
   assert.deepEqual(validatePacket(await packet(), catalog), []);

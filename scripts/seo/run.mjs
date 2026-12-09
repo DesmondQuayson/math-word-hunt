@@ -4,8 +4,18 @@ import { parseArgs } from 'node:util';
 import { auditPublicSites } from './public-audit.mjs';
 import { buildReport, renderReport } from './report.mjs';
 import { reserveAiPlan, AI_REQUEST_ID } from './proposal-reservations.mjs';
-import { aiReservationAllowed } from './ai-cycle.mjs';
+import { aiReservationAllowed, pendingManualProposals } from './ai-cycle.mjs';
 import { aiProbeRequested } from './ai-probe.mjs';
+import { TARGETS, TOPICS_FILE, unpublishedTopics } from './publish/apply.mjs';
+
+// Owner-approved topics not yet published in the checked-out source; any read problem counts as none (no lease).
+async function weeklyTopicsLeft() {
+  try {
+    const catalog = JSON.parse(await readFile(resolve(TOPICS_FILE), 'utf8'));
+    const files = Object.fromEntries(await Promise.all(Object.values(TARGETS).map(async (p) => [p, (await readFile(resolve(p), 'utf8')).replace(/\r\n/g, '\n')])));
+    return unpublishedTopics(catalog, files).length;
+  } catch { return 0; }
+}
 
 const { values } = parseArgs({ options: {
   config: { type: 'string', default: 'docs/seo/config.json' },
@@ -28,7 +38,10 @@ try {
   const audit = values.offline ? JSON.parse(await readFile(resolve(values.snapshot), 'utf8')) : await auditPublicSites(config);
   const probe = aiProbeRequested(process.env);
   if(probe && values.offline)throw Error('Probe requires live public audit');
-  if(!values.offline && audit.complete && (aiReservationAllowed(config, audit.observedAt) || probe))proposalReservations=reserveAiPlan(previous,proposalReservations,new Date(audit.observedAt));
+  if (!values.offline && audit.complete) {
+    const aiGate = { manualPending: pendingManualProposals(config, previous), topicsLeft: config.aiDraftReservationCycle === 'weekly' ? await weeklyTopicsLeft() : 0 };
+    if (aiReservationAllowed(config, audit.observedAt, aiGate) || probe) proposalReservations = reserveAiPlan(previous, proposalReservations, new Date(audit.observedAt));
+  }
   const runId = process.env.GITHUB_RUN_ID;
   const runUrl = /^\d+$/.test(runId ?? '') ? `https://github.com/DesmondQuayson/math-word-hunt/actions/runs/${runId}` : null;
   const commit = process.env.GITHUB_SHA;

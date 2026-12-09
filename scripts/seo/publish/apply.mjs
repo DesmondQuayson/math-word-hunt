@@ -96,6 +96,13 @@ export function applyPacket(packet, files, catalog) {
   return { ok: true, files: next, changed, branch: `seo/publish-${packet.mode}-${packet.draftSha256.slice(0, 12)}`, expected: packet.recommendations.map((r) => ({ path: PAGES[r.slot], text: r.draft })) };
 }
 
+// Approved topics whose fixed section is not on its page yet. The weekly AI lease waits for one,
+// so an exhausted (or unapproved, or malformed) catalog leaves the shared proposals to SEO findings.
+export function unpublishedTopics(catalog, files) {
+  if (validateCatalog(catalog).length) return [];
+  return catalog.items.filter((t) => t.status === "approved" && !(files[ANCHORS[t.slot].file] ?? "").includes(`id="ai-${t.id}"`));
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const packet = JSON.parse(await readFile(process.argv[2], "utf8"));
   const catalog = JSON.parse(await readFile(TOPICS_FILE, "utf8"));
