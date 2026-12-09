@@ -1,39 +1,62 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { applyPacket, validatePacket, checkText, sha256, TARGETS } from "./apply.mjs";
+import { applyPacket, validatePacket, validateCatalog, checkText, sha256, TARGETS, TOPICS_FILE } from "./apply.mjs";
 import { release, parseInspect } from "./release.mjs";
 import { evaluate } from "./staging-check.mjs";
 
 const files = async () => Object.fromEntries(await Promise.all(Object.values(TARGETS).map(async (p) => [p, (await readFile(new URL(`../../../${p}`, import.meta.url), "utf8")).replace(/\r\n/g, "\n")])));
-const recs = [{ slot: "grade-scope", draft: "Online Math Prep lessons are organized by grade, from Grades 1–8, so families can start at the level a learner needs." }, { slot: "showme-relationship", draft: "Online Math Prep and the Worksheet Generator open in ShowMe Math, the MathNexa learning app, once your access is confirmed." }];
+// Synthetic approved catalog; the checked-in docs/seo/ai-topics.json stays "proposed" until the owner approves.
+const catalog = { schemaVersion: 1, policy: "owner-approved-topics-v1", approvedAt: "2026-12-09T00:00:00Z", approvedBy: "owner in chat (fixture)", items: [
+  { id: "grade-scope-2026-12-07", slot: "grade-scope", status: "closed" },
+  { id: "about-how-lessons-work", slot: "grade-scope", heading: "How Online Math Prep teaches each idea", status: "approved" },
+  { id: "prep-who-it-is-for", slot: "showme-relationship", heading: "Who Online Math Prep is for", status: "approved" },
+  { id: "prep-printables", slot: "showme-relationship", heading: "Printable homework and quizzes", status: "proposed" }] };
+const recs = [{ slot: "grade-scope", topic: "about-how-lessons-work", draft: "Each Online Math Prep idea moves from a narrated lesson to guided practice with hints, then independent practice and a quick check." }, { slot: "showme-relationship", topic: "prep-who-it-is-for", draft: "Teachers can use Online Math Prep for classroom instruction, and families can use it for extra practice at home." }];
 const gates = Object.fromEntries(["deterministic", "factualAccuracy", "gradeCoverage", "mathematics", "sources", "originality", "privacy", "usefulness"].map((g) => [g, { status: "pass", evidence: `evidence-${g}`, reviewer: "independent" }]));
 async function packet(over = {}) {
   const f = await files();
-  return { schemaVersion: 1, mode: "production", requestId: "a".repeat(64), proposalIds: ["proposal:manual:grade-range-scope", "proposal:manual:showme-relationship"], baseCommit: "b".repeat(40), baseFileHashes: Object.fromEntries(Object.entries(f).map(([k, v]) => [k, sha256(v)])), recommendations: recs, draftSha256: sha256(recs), sourceHashes: { "https://mathnexa.com/about": "c".repeat(64) }, eligibility: gates, ...over };
+  const recommendations = over.recommendations ?? recs;
+  return { schemaVersion: 1, mode: "production", requestId: "a".repeat(64), proposalIds: ["proposal:manual:grade-range-scope", "proposal:manual:showme-relationship"], baseCommit: "b".repeat(40), baseFileHashes: Object.fromEntries(Object.entries(f).map(([k, v]) => [k, sha256(v)])), recommendations, draftSha256: sha256(recommendations), sourceHashes: { "https://mathnexa.com/about": "c".repeat(64) }, eligibility: gates, ...over };
 }
 
-test("an eligible packet becomes two plain JSX paragraphs at the fixed anchors only", async () => {
-  const f = await files(); const r = applyPacket(await packet(), f);
+test("an eligible packet becomes one new section per approved topic, under its fixed heading, at fixed anchors only", async () => {
+  const f = await files(); const r = applyPacket(await packet(), f, catalog);
   assert.equal(r.ok, true); assert.deepEqual(r.changed.sort(), Object.values(TARGETS).sort());
-  assert.ok(r.files[TARGETS.about].includes(`<p>{${JSON.stringify(recs[0].draft)}}</p>`));
-  assert.ok(r.files[TARGETS.prep].includes('<h2 id="prep-showme">How MathNexa and ShowMe Math connect</h2>'));
+  assert.ok(r.files[TARGETS.about].includes(`<h2 id="ai-about-how-lessons-work">{"How Online Math Prep teaches each idea"}</h2>\n      <p>{${JSON.stringify(recs[0].draft)}}</p>\n    </section>\n    <section aria-labelledby="about-roadmap">`));
+  assert.ok(r.files[TARGETS.prep].includes('<section aria-labelledby="ai-prep-who-it-is-for">'));
+  assert.ok(r.files[TARGETS.prep].indexOf('aria-labelledby="prep-app"') < r.files[TARGETS.prep].indexOf('aria-labelledby="ai-prep-who-it-is-for"'), "after the live v1.2.71 section");
+  assert.equal(r.files[TARGETS.prep].includes("ShowMe Math"), false);
   for (const p of Object.values(TARGETS)) assert.equal(r.files[p].length - f[p].length > 0, true);
   assert.deepEqual(r.expected.map((e) => e.path), ["/about", "/online-math-prep"]);
+  // A topic is published once: the same topic again is refused.
+  const again = await packet(); again.baseFileHashes = Object.fromEntries(Object.entries(r.files).map(([k, v]) => [k, sha256(v)]));
+  assert.deepEqual(applyPacket(again, r.files, catalog).reasons, ["grade-scope:topic-already-published"]);
 });
-test("generated text cannot inject markup, links, claims, other grades or deny the relationship", () => {
-  for (const [slot, text] of [["grade-scope", "<script>alert(1)</script> padding padding"], ["grade-scope", "See https://example.com for Grades 1–8 lessons."], ["grade-scope", "Start a free trial today for Grades 1–8 learners."], ["grade-scope", "Lessons cover Grades 3–8 and also Grades 1–8."], ["grade-scope", "Lessons cover grades one through eight for learners."], ["showme-relationship", "MathNexa is independent of ShowMe Math in every way."], ["showme-relationship", "The app opens after access is confirmed for learners."], ["grade-scope", "Answers like 2 = 3 are checked for Grades 1–8 here."], ["grade-scope", "{process.env.SECRET} leaks for Grades 1–8 learners."]])
+test("generated text cannot inject markup, links, claims, other grades, the unconfirmed app name or deny the relationship", () => {
+  for (const [slot, text] of [["grade-scope", "<script>alert(1)</script> padding padding"], ["grade-scope", "See https://example.com for Grades 1–8 lessons."], ["grade-scope", "Start a free trial today for Grades 1–8 learners."], ["grade-scope", "Lessons cover Grades 3–8 and also Grades 1–8."], ["grade-scope", "Lessons cover grades one through eight for learners."], ["showme-relationship", "MathNexa is independent of the learning app in every way."], ["grade-scope", "Lessons open in ShowMe Math once access is confirmed."], ["showme-relationship", "The app is not the Show-Me State nickname, just an app."], ["grade-scope", "Answers like 2 = 3 are checked for Grades 1–8 here."], ["grade-scope", "{process.env.SECRET} leaks for Grades 1–8 learners."]])
     assert.notDeepEqual(checkText(slot, text), [], text);
+  assert.deepEqual(checkText("showme-relationship", "The app opens after access is confirmed for learners."), []);
+});
+test("only approved topics in a recorded owner approval are publishable; the checked-in catalog publishes nothing yet", async () => {
+  assert.ok(validatePacket(await packet({ recommendations: [{ ...recs[1], topic: "prep-printables" }] }), catalog).includes("showme-relationship:topic-not-approved"));
+  assert.ok(validatePacket(await packet({ recommendations: [{ ...recs[0], topic: "prep-who-it-is-for" }] }), catalog).includes("grade-scope:topic-not-approved"));
+  assert.ok(validatePacket(await packet({ recommendations: [{ ...recs[0], topic: "grade-scope-2026-12-07" }] }), catalog).includes("grade-scope:topic-not-approved"));
+  assert.ok(validatePacket(await packet({ recommendations: [{ slot: recs[0].slot, draft: recs[0].draft }] }), catalog).includes("recommendation-fields"));
+  assert.ok(validatePacket(await packet(), { ...catalog, approvedAt: null }).includes("catalog-approval"));
+  const checkedIn = JSON.parse(await readFile(new URL(`../../../${TOPICS_FILE}`, import.meta.url), "utf8"));
+  assert.deepEqual(validateCatalog(checkedIn), []);
+  assert.ok(validatePacket(await packet(), checkedIn).some((r) => r.endsWith(":topic-not-approved")));
 });
 test("production requires real evidence for every gate and rejects self-review; hashes bind content", async () => {
-  assert.deepEqual(validatePacket(await packet()), []);
-  assert.ok(validatePacket(await packet({ eligibility: { ...gates, usefulness: { status: "pass", evidence: "" } } })).includes("gate:usefulness"));
-  assert.ok(validatePacket(await packet({ eligibility: { ...gates, factualAccuracy: { status: "pass", evidence: "x", reviewer: "drafting-model" } } })).includes("self-review"));
-  assert.ok(validatePacket(await packet({ draftSha256: "d".repeat(64) })).includes("draft-hash"));
-  assert.ok(validatePacket(await packet({ proposalIds: ["proposal:new:one"] })).includes("proposal-ids"));
+  assert.deepEqual(validatePacket(await packet(), catalog), []);
+  assert.ok(validatePacket(await packet({ eligibility: { ...gates, usefulness: { status: "pass", evidence: "" } } }), catalog).includes("gate:usefulness"));
+  assert.ok(validatePacket(await packet({ eligibility: { ...gates, factualAccuracy: { status: "pass", evidence: "x", reviewer: "drafting-model" } } }), catalog).includes("self-review"));
+  assert.ok(validatePacket(await packet({ draftSha256: "d".repeat(64) }), catalog).includes("draft-hash"));
+  assert.ok(validatePacket(await packet({ proposalIds: ["proposal:new:one"] }), catalog).includes("proposal-ids"));
   const changedBase = await packet(); changedBase.baseFileHashes[TARGETS.about] = "e".repeat(64);
-  assert.ok(applyPacket(changedBase, await files()).reasons.some((r) => r.startsWith("base-changed")));
-  assert.deepEqual(validatePacket(await packet({ mode: "rehearsal", eligibility: undefined })), []);
+  assert.ok(applyPacket(changedBase, await files(), catalog).reasons.some((r) => r.startsWith("base-changed")));
+  assert.deepEqual(validatePacket(await packet({ mode: "rehearsal", eligibility: undefined }), catalog), []);
 });
 test("staging evaluation fails on status, layout overflow, console errors or missing copy", () => {
   const ok = (viewport, path, extra = {}) => ({ viewport, path, status: 200, h1: true, overflowPx: 0, consoleErrors: 0, textVisible: path === "/about" ? ["T"] : [], ...extra });

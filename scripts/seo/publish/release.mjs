@@ -28,7 +28,7 @@ export async function release(plan, { vercel, fetchImpl = fetch, sleep = (ms) =>
   const step = (name, data = {}) => { evidence.steps.push({ name, at: new Date().toISOString(), ...data }); log(name); };
   const inspect = (target) => parseInspect(vercel(["inspect", target, "--scope", SCOPE]));
   const probe = async (url) => { try { const r = await fetchImpl(url, { redirect: "manual", signal: AbortSignal.timeout(20000) }); return { status: r.status, text: r.status === 200 ? await r.text() : "" }; } catch { return { status: 0, text: "" }; } };
-  const has = (html, text) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;|&rsquo;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").includes(text);
+  const has = (html, text) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").includes(text);
 
   const before = inspect(ORIGIN);
   if (before.name !== PROJECT || !/Ready/.test(before.status ?? "")) return { ok: false, stage: "preflight", reason: "apex-not-serving-expected-project", evidence };
