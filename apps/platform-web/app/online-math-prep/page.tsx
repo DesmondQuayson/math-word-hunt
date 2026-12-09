@@ -76,6 +76,11 @@ export default function OnlineMathPrepPage() {
       <h2 id="prep-worksheets">Worksheet Generator</h2>
       <p>Create printable worksheets from the same question system, for practice on paper.</p>
     </section>
+    {/* Owner-reviewed 2026-12-08 (edited 2026-12-07 draft); the same fact as the Privacy page's Online Math Prep access section. */}
+    <section aria-labelledby="prep-app">
+      <h2 id="prep-app">Where Online Math Prep opens</h2>
+      <p>Online Math Prep and the Worksheet Generator open in MathNexa’s own learning app at showme.mathnexa.com once MathNexa confirms your access.</p>
+    </section>
     <Notice label="Independent product" tone="information">
       <strong>Formative practice, not an official assessment.</strong>
       <p>Online Math Prep helps students learn and build confidence. It is not an official assessment and does not predict test performance. {MISSOURI_NON_AFFILIATION}</p>

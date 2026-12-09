@@ -116,6 +116,15 @@ describe("public product pages", () => {
     expect(screen.getByText("Find the unit rate: 12 bars ÷ 3 cups = 4 bars per cup.")).toBeTruthy();
     expect(screen.getByText(/not affiliated with or endorsed by the Missouri Department of Elementary and Secondary Education/)).toBeTruthy();
     expect(screen.getByRole("region", { name: "How to get access" }).textContent).toContain("$5.99 USD a month");
+    // Owner-reviewed copy (2026-12-08): where the app opens, as the Privacy page states it. The address is plain
+    // text, never a link (the learning app answers only after MathNexa confirms access), and the app is not given
+    // a name the owner has not confirmed.
+    const app = screen.getByRole("region", { name: "Where Online Math Prep opens" });
+    expect(app.textContent).toBe("Where Online Math Prep opensOnline Math Prep and the Worksheet Generator open in MathNexa’s own learning app at showme.mathnexa.com once MathNexa confirms your access.");
+    expect(app.querySelector("a")).toBeNull();
+    expect(document.body.textContent).not.toContain("ShowMe Math");
+    // It sits after the Worksheet Generator section and before the independent-product notice.
+    expect(screen.getByRole("region", { name: "Worksheet Generator" }).compareDocumentPosition(app)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   it("Math Games lists the published games with grades and skills, and links only Math Tug of War", async () => {
