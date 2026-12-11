@@ -121,7 +121,7 @@ describe("where a visitor with access is sent", () => {
   });
 
   it("keeps a plain path on ShowMe, with its query string", () => {
-    for (const path of ["/", "/grades", "/grades/6", "/grades/6/ratios/unit-rates/practice", "/worksheets", "/assignment?a=AbC-123_x.y~z&x=1", "/teacher/groups/g-1", "/present/review?skill=g6.rp.1"]) {
+    for (const path of ["/", "/grades", "/grades/6", "/grades/6/ratios/unit-rates/practice", "/grades/9", "/grades/10", "/grades/11", "/grades/12", "/worksheets", "/assignment?a=AbC-123_x.y~z&x=1", "/teacher/groups/g-1", "/present/review?skill=g6.rp.1"]) {
       expect(safeShowMeReturnPath(path)).toBe(path);
       expect(showMeDestination("production", path)).toBe(`https://showme.mathnexa.com${path}`);
       expect(showMeDestination("staging", path)).toBe(`https://showme-staging.mathnexa.com${path}`);
@@ -158,7 +158,7 @@ describe("where a visitor with access is sent", () => {
 
 describe("remembering where the visitor wanted to go", () => {
   it("round-trips a site and a path", () => {
-    for (const [site, path] of [["production", "/assignment?a=AbC-123"], ["staging", "/grades/6"], ["production", "/"]] as const) {
+    for (const [site, path] of [["production", "/assignment?a=AbC-123"], ["staging", "/grades/6"], ["production", "/grades/12"], ["production", "/"]] as const) {
       expect(decodeShowMeReturn(encodeShowMeReturn(site, path))).toEqual({ site, path });
     }
   });

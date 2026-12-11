@@ -2,8 +2,8 @@
  * Online Math Prep's grades, as the homepage grade selector links to them.
  *
  * Online Math Prep is ShowMe Math (showme.mathnexa.com), whose grade pages
- * are /grades/1 to /grades/8 (ShowMe src/app/grades/[grade]/page.tsx; Grades
- * 1–2 since ShowMe v1.2.25). A grade link never names the ShowMe host: it goes
+ * are /grades/1 to /grades/12 (ShowMe src/app/grades/[grade]/page.tsx; Grades
+ * 1–2 since ShowMe v1.2.25, Grades 9–12 since ShowMe v1.2.29). A grade link never names the ShowMe host: it goes
  * through MathNexa's pass route (app/map-prep/pass/route.ts) with the grade's
  * path as `to`, so the same server-side check as every other Online Math Prep
  * entry decides what happens:
@@ -19,7 +19,7 @@
  * Plain logic, nothing secret: these are public addresses.
  */
 
-export const ONLINE_MATH_PREP_GRADES = Object.freeze([1, 2, 3, 4, 5, 6, 7, 8] as const);
+export const ONLINE_MATH_PREP_GRADES = Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const);
 export type OnlineMathPrepGrade = (typeof ONLINE_MATH_PREP_GRADES)[number];
 
 /** The grade's page on ShowMe: a path only, accepted unchanged by safeShowMeReturnPath. */

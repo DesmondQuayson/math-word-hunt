@@ -91,12 +91,15 @@
 }
 
 /* Grade selector: straight under the headline, inside the hero's text column
-   (on phones it follows the headline in reading order). Eight raised keys in
-   two columns, Grade 1 to Grade 8, teal through blue to purple. Each key is an
+   (on phones it follows the headline in reading order). Twelve raised keys,
+   Grade 1 to Grade 12, teal through blue to purple: three columns (four rows,
+   the height the eight keys had), or two columns (six rows) when the picker is
+   too narrow for "Grade 12" on one line in a third of it. Each key is an
    ordinary link (see GradeSelector in teacher-first-home.tsx). White labels
    keep at least 4.5:1 on the lightest part of every key. */
 .gradePicker {
   max-width: 34rem;
+  container: home-grades / inline-size;
 }
 
 .gradePickerTitle {
@@ -115,6 +118,12 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(0.8rem, 1.6vw, 1.15rem) clamp(0.75rem, 1.8vw, 1.25rem);
+}
+
+@container home-grades (min-width: 21rem) {
+  .gradeGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .gradeGrid li {
@@ -167,6 +176,10 @@
 .gradeKey[data-grade="6"] { --key-top: #4459b6; --key-bottom: #3949a0; --key-edge: #283373; }
 .gradeKey[data-grade="7"] { --key-top: #4c53b4; --key-bottom: #3f449e; --key-edge: #2c2f72; }
 .gradeKey[data-grade="8"] { --key-top: #5a49aa; --key-bottom: #4b3b95; --key-edge: #33286b; }
+.gradeKey[data-grade="9"] { --key-top: #6344a2; --key-bottom: #533890; --key-edge: #3a2767; }
+.gradeKey[data-grade="10"] { --key-top: #6b3f9a; --key-bottom: #5b3488; --key-edge: #3f2462; }
+.gradeKey[data-grade="11"] { --key-top: #743a90; --key-bottom: #632f7f; --key-edge: #45205b; }
+.gradeKey[data-grade="12"] { --key-top: #7c3686; --key-bottom: #6a2b75; --key-edge: #4a1d53; }
 
 /* Hover lifts the key without lightening it, so every label keeps 4.5:1. */
 .gradeKey:hover {

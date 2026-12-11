@@ -4,7 +4,8 @@
  * the footer, the access flow and the search snippet can never drift apart.
  *
  * Positioning (owner direction, 2026-09): the Online Math Prep product (Grades
- * 3–8 then, Grades 1–8 since ShowMe added Grades 1 and 2 on 2026-11-23) is
+ * 3–8 then, Grades 1–8 since ShowMe added Grades 1 and 2 on 2026-11-23, Grades
+ * 1–12 since ShowMe added Grades 9 to 12 on 2026-12-11) is
  * "online math prep" first; Missouri MAP alignment is a supported use case
  * inside it, not the identity. Route paths are deliberately NOT part of this change:
  * /games, /map-prep, /homework and /quizzes stay exactly as indexed and
@@ -15,7 +16,7 @@
 export const PLATFORM_HERO_EYEBROW = "Teacher-led math resources";
 export const PLATFORM_HERO_HEADLINE = "Make every math lesson clearer, more engaging, and ready to teach.";
 export const PLATFORM_HERO_DESCRIPTION =
-  "Math games, online math prep for Grades 1–8, Homework PDFs, Quiz PDFs, and a worksheet generator—all in one teacher-friendly platform.";
+  "Math games, online math prep for Grades 1–12, Homework PDFs, Quiz PDFs, and a worksheet generator—all in one teacher-friendly platform.";
 export const PLATFORM_HERO_AUDIENCE =
   "Built for teachers. Useful for families. Designed for classroom instruction, extra practice, and middle school math review.";
 
@@ -64,7 +65,7 @@ export const PLATFORM_PRODUCTS: readonly [PlatformProduct, PlatformProduct, Plat
   {
     href: "/map-prep",
     label: "Online Math Prep",
-    cardTitle: "Online Math Prep (Grades 1–8)",
+    cardTitle: "Online Math Prep (Grades 1–12)",
     features: "Learn · Practice · Review · Worksheet Generator"
   },
   { href: "/homework", label: "Homework PDFs", cardTitle: "Homework PDFs", features: "Practice · Print" },

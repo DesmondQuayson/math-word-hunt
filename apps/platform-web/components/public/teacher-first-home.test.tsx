@@ -32,11 +32,11 @@ const SUBSCRIPTION_GAMES = { "crosscalc": "/games/crosscalc/play", "number-logic
 describe("teacher-first public homepage", () => {
   it("leads with online math prep: eyebrow, one H1, and the owner's description and audience lines unchanged", () => {
     const { container } = render(<TeacherFirstHome />);
-    expect(screen.getByText("Online math prep · Grades 1–8")).toBeTruthy();
+    expect(screen.getByText("Online math prep · Grades 1–12")).toBeTruthy();
     expect(container.querySelectorAll("h1")).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1, name: HEADLINE })).toBeTruthy();
     // The hero lede is still the owner's exact sentence, the same text as the meta description.
-    expect(screen.getByText("Math games, online math prep for Grades 1–8, Homework PDFs, Quiz PDFs, and a worksheet generator—all in one teacher-friendly platform.")).toBeTruthy();
+    expect(screen.getByText("Math games, online math prep for Grades 1–12, Homework PDFs, Quiz PDFs, and a worksheet generator—all in one teacher-friendly platform.")).toBeTruthy();
     expect(screen.getByText(PLATFORM_HOMEPAGE_DESCRIPTION)).toBeTruthy();
     expect(screen.getByText("Built for teachers. Useful for families. Designed for classroom instruction, extra practice, and middle school math review.")).toBeTruthy();
     // The old Missouri-first hero wording is gone.
@@ -64,7 +64,7 @@ describe("teacher-first public homepage", () => {
     expect(decodeURIComponent(screen.getByAltText(/Math Vocabulary Hunt game artwork/).getAttribute("src") ?? "")).toContain("/media/games/math-vocabulary-hunt.webp");
     // New customer-facing names; the route paths behind them are the indexed originals.
     expect(screen.getByRole("link", { name: /Math Games Engage · Practice/ }).getAttribute("href")).toBe("/games");
-    expect(screen.getByRole("link", { name: /Online Math Prep \(Grades 1–8\) Learn · Practice · Review · Worksheet Generator/ }).getAttribute("href")).toBe("/map-prep");
+    expect(screen.getByRole("link", { name: /Online Math Prep \(Grades 1–12\) Learn · Practice · Review · Worksheet Generator/ }).getAttribute("href")).toBe("/map-prep");
     expect(screen.getByRole("link", { name: /Homework PDFs Practice · Print/ }).getAttribute("href")).toBe("/homework");
     expect(screen.getByRole("link", { name: /Quiz PDFs Assess · Print/ }).getAttribute("href")).toBe("/quizzes");
     // The shelf's introduction was removed (owner, 2026-11-24): the cards start the section.
@@ -148,7 +148,7 @@ describe("teacher-first public homepage", () => {
     expect(image.getAttribute("alt")).not.toMatch(/Missouri|MAP Prep/);
   });
 
-  it("puts \"Select your grade to start learning\" and Grade 1 to Grade 8 straight under the headline, for every visitor", () => {
+  it("puts \"Select your grade to start learning\" and Grade 1 to Grade 12 straight under the headline, for every visitor", () => {
     for (const authState of ["signed-out", "unconfirmed", "signed-in"] as const) {
       for (const entitled of [false, true]) {
         const { container } = render(<TeacherFirstHome authState={authState} entitled={entitled} />);
@@ -160,7 +160,7 @@ describe("teacher-first public homepage", () => {
         expect(heading.textContent).toBe(HEADLINE);
         expect(within(picker).queryByRole("heading")).toBeNull();
         const links = within(picker).getAllByRole("link");
-        expect(links.map((link) => link.textContent)).toEqual([1, 2, 3, 4, 5, 6, 7, 8].map((grade) => `Grade ${grade}`));
+        expect(links.map((link) => link.textContent)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((grade) => `Grade ${grade}`));
         links.forEach((link, index) => {
           const grade = index + 1;
           const href = link.getAttribute("href") ?? "";
@@ -170,10 +170,19 @@ describe("teacher-first public homepage", () => {
           expect(link.getAttribute("data-grade")).toBe(String(grade));
           expect(link.tagName).toBe("A");
         });
-        expect(container.querySelectorAll("[data-grade]")).toHaveLength(8);
+        expect(container.querySelectorAll("[data-grade]")).toHaveLength(12);
         cleanup();
       }
     }
+  });
+
+  it("gives every grade key its own colour and lays the twelve keys out in whole rows", () => {
+    const css = readFileSync(resolve(process.cwd(), "components/public/home/home.module.css"), "utf8");
+    // Grade 1 uses the base key colours; every other grade has its own, so no key falls back to Grade 1's teal.
+    for (let grade = 2; grade <= 12; grade += 1) expect(css, `Grade ${grade}`).toContain(`.gradeKey[data-grade="${grade}"] { --key-top:`);
+    // Two columns (six rows) on a narrow picker, three columns (four rows) otherwise: never a short last row.
+    expect(css).toMatch(/\.gradeGrid \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
+    expect(css).toMatch(/@container home-grades \(min-width: 21rem\) \{\s*\.gradeGrid \{\s*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/);
   });
 
   it("shows the worked example with no manual controls (owner, after v1.2.27): it replays on its own", () => {
@@ -416,7 +425,7 @@ describe("teacher-first public homepage", () => {
     for (const authState of ["signed-out", "signed-in"] as const) {
       const { container } = render(<TeacherFirstHome authState={authState} />);
       const hrefs = new Set([...container.querySelectorAll("a")].map((link) => link.getAttribute("href")));
-      for (const href of hrefs) expect([...[1, 2, 3, 4, 5, 6, 7, 8].map((grade) => `/map-prep/pass?to=/grades/${grade}`), "/sign-up?entry=account", "/sign-up?next=/subscription", "/pricing", "/sign-in", "/subscription", "/account", "/games", "/map-prep", "/homework", "/quizzes", "/worksheets", "/games/polygon-showdown/play", "/games/math-tug-of-war/play", "/games/math-bingo-live/host", "/games/math-race-champions/play", "/join", "/math-games"], `${authState} ${href}`).toContain(href);
+      for (const href of hrefs) expect([...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((grade) => `/map-prep/pass?to=/grades/${grade}`), "/sign-up?entry=account", "/sign-up?next=/subscription", "/pricing", "/sign-in", "/subscription", "/account", "/games", "/map-prep", "/homework", "/quizzes", "/worksheets", "/games/polygon-showdown/play", "/games/math-tug-of-war/play", "/games/math-bingo-live/host", "/games/math-race-champions/play", "/join", "/math-games"], `${authState} ${href}`).toContain(href);
       cleanup();
     }
   });

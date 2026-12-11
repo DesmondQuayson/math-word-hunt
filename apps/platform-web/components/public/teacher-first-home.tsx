@@ -84,7 +84,7 @@ function HeroActions({ authState, entitled, heroCta }: Readonly<{ authState: Hom
 
 /**
  * "Select your grade to start learning", straight under the headline: one link
- * per Online Math Prep grade, Grade 1 to Grade 8 (lib/showme-access/grades).
+ * per Online Math Prep grade, Grade 1 to Grade 12 (lib/showme-access/grades).
  * Each goes through MathNexa's ShowMe pass route, the same server-side check as
  * the shelf's Online Math Prep card: with a trial, a subscription or a school
  * code the visitor lands on that grade; otherwise they are sent to sign in,
@@ -147,7 +147,7 @@ function ProductShelf() {
             sizes={SHELF_FEATURE_SIZES}
           />
         </span>
-        <span className={styles.shelfCaption}><strong>{mathPrep.cardTitle}</strong><CaptionFeatures features={mathPrep.features} /><span className={styles.shelfNote}>Lessons, practice and review for Grades 1–8, with a worksheet generator for printing practice.</span><span className={styles.shelfAction}>Open Online Math Prep <span aria-hidden="true">→</span></span></span>
+        <span className={styles.shelfCaption}><strong>{mathPrep.cardTitle}</strong><CaptionFeatures features={mathPrep.features} /><span className={styles.shelfNote}>Lessons, practice and review for Grades 1–12, with a worksheet generator for printing practice.</span><span className={styles.shelfAction}>Open Online Math Prep <span aria-hidden="true">→</span></span></span>
       </Link>
       <Link className={styles.shelfCard} href={games.href} data-product="games">
         <span className={styles.shelfImage}>

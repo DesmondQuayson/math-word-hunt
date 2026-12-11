@@ -168,6 +168,13 @@ test("ShowMe Math opens only with a pass: none without access, one for a code ho
   await page.goto("/account");
   expect(await page.evaluate(() => document.cookie)).not.toContain("mathnexa-showme-pass");
 
+  // The homepage's Grade 9 and Grade 12 keys (ShowMe v1.2.29) open the same way with the access code.
+  for (const grade of [9, 12]) {
+    const answer = await page.request.get(`/map-prep/pass?to=/grades/${grade}`, { maxRedirects: 0 });
+    expect(answer.status(), `grade ${grade}`).toBe(307);
+    expect(answer.headers()["location"], `grade ${grade}`).toBe(`https://showme.mathnexa.com/grades/${grade}`);
+  }
+
   // A hostile return address still lands on ShowMe.
   for (const to of ["//evil.example", "https://evil.example/", "/\\evil.example"]) {
     const answer = await page.request.get(`/map-prep/pass?to=${encodeURIComponent(to)}`, { maxRedirects: 0 });

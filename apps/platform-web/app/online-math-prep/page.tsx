@@ -28,9 +28,9 @@ export default function OnlineMathPrepPage() {
   const label = platformProductLabel("/map-prep");
   return <ProductLanding
     path={PATH}
-    eyebrow={`${label} · Grades 1–8`}
-    title="Online Math Prep for Grades 1–8"
-    description="Visual lessons, guided and independent practice, and quick checks for Grades 1–8 math, plus a worksheet generator for printing practice."
+    eyebrow={`${label} · Grades 1–12`}
+    title="Online Math Prep for Grades 1–12"
+    description="Visual lessons, guided and independent practice, and quick checks for Grades 1–12 math, plus a worksheet generator for printing practice."
     // "Start free trial" creates the account with Online Math Prep as its
     // destination: after confirming, /map-prep re-checks access and offers the
     // trial, and a finished Checkout continues into Online Math Prep. A signed-in
@@ -55,8 +55,9 @@ export default function OnlineMathPrepPage() {
       </ol>
     </section>
     <section aria-labelledby="prep-grades">
-      <h2 id="prep-grades">Grades 1 to 8</h2>
-      <p>Eight grade levels, from Grade 1 to Grade 8. Each has lessons, guided and independent practice, quick checks and reviews.</p>
+      <h2 id="prep-grades">Grades 1 to 12</h2>
+      <p>Twelve grade levels, from Grade 1 to Grade 12. Each has lessons, guided and independent practice, quick checks and reviews.</p>
+      <p>Grades 9 to 12 are high school courses: Grade 9 Algebra I, Grade 10 Geometry, Grade 11 Algebra II, and Grade 12 Precalculus and Trigonometry.</p>
       <p>{MISSOURI_ALIGNMENT_NOTE}</p>
     </section>
     <section aria-labelledby="prep-example">

@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { GameCatalogSummary, PdfLibrarySummary } from "@/lib/seo/catalog-summaries";
+import { MISSOURI_ALIGNMENT_NOTE } from "@/lib/seo/platform-positioning";
 import { productPageTrail, type ProductPagePath } from "@/lib/seo/product-pages";
 import { breadcrumbStructuredData } from "@/lib/seo/structured-data";
 
@@ -103,7 +104,7 @@ describe("public product pages", () => {
 
   it("Online Math Prep explains the method, the grades and the worked example, and opens the product", async () => {
     await renderPage(OnlineMathPrepPage);
-    expect(screen.getByRole("heading", { level: 1, name: "Online Math Prep for Grades 1–8" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Online Math Prep for Grades 1–12" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Open Online Math Prep" }).getAttribute("href")).toBe("/map-prep");
     // The trial is offered at the top (2026-11 funnel fix): account creation that returns to Online Math Prep.
     expect(screen.getByRole("link", { name: "Start free trial" }).getAttribute("href")).toBe("/sign-up?next=/map-prep");
@@ -113,6 +114,15 @@ describe("public product pages", () => {
     expect(offer?.compareDocumentPosition(screen.getByRole("region", { name: "How each idea is taught" })) ?? 0).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     const method = within(screen.getByRole("region", { name: "How each idea is taught" })).getAllByRole("listitem").map((item) => item.querySelector("strong")?.textContent);
     expect(method).toEqual(["Learn", "Guided practice", "Independent practice", "Quick check", "Mastery"]);
+    // Grades 1 to 12 since ShowMe v1.2.29 (2026-12-11), with the four high school courses named. The only
+    // standards wording is the MAP-style Grades 3–8 note: nothing here says Grade 12 follows Missouri standards.
+    const grades = screen.getByRole("region", { name: "Grades 1 to 12" });
+    expect([...grades.querySelectorAll("p")].map((paragraph) => paragraph.textContent)).toEqual([
+      "Twelve grade levels, from Grade 1 to Grade 12. Each has lessons, guided and independent practice, quick checks and reviews.",
+      "Grades 9 to 12 are high school courses: Grade 9 Algebra I, Grade 10 Geometry, Grade 11 Algebra II, and Grade 12 Precalculus and Trigonometry.",
+      MISSOURI_ALIGNMENT_NOTE
+    ]);
+    expect(document.body.textContent).not.toMatch(/Grades 1–8|Grade 1 to Grade 8|Eight grade levels|Missouri Learning Standards/);
     expect(screen.getByText("Find the unit rate: 12 bars ÷ 3 cups = 4 bars per cup.")).toBeTruthy();
     expect(screen.getByText(/not affiliated with or endorsed by the Missouri Department of Elementary and Secondary Education/)).toBeTruthy();
     expect(screen.getByRole("region", { name: "How to get access" }).textContent).toContain("$5.99 USD a month");

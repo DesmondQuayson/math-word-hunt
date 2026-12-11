@@ -224,7 +224,7 @@ describe("where the visitor is sent", () => {
   });
 });
 
-describe("the homepage grade links (Grade 1 to Grade 8)", () => {
+describe("the homepage grade links (Grade 1 to Grade 12)", () => {
   const gradeQuery = (grade: (typeof ONLINE_MATH_PREP_GRADES)[number]) => {
     const href = onlineMathPrepGradeHref(grade);
     expect(href.startsWith("/map-prep/pass?")).toBe(true);
@@ -232,7 +232,7 @@ describe("the homepage grade links (Grade 1 to Grade 8)", () => {
   };
 
   it("name a ShowMe grade page the route accepts unchanged, and never the staging site or a host", () => {
-    expect([...ONLINE_MATH_PREP_GRADES]).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect([...ONLINE_MATH_PREP_GRADES]).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
     for (const grade of ONLINE_MATH_PREP_GRADES) {
       const query = new URLSearchParams(gradeQuery(grade));
       expect([...query.keys()]).toEqual(["to"]);
@@ -269,6 +269,42 @@ describe("the homepage grade links (Grade 1 to Grade 8)", () => {
         const remembered = written.find((entry) => entry.name === "mathnexa-showme-return");
         expect(decodeShowMeReturn(remembered!.value), `${label} ${grade}`).toEqual({ site: "production", path: `/grades/${grade}` });
       }
+    }
+  });
+
+  // Grades 9 to 12 (ShowMe v1.2.29): the same route and the same checks as Grades 1 to 8, no grade cap anywhere.
+  it("open Grade 9 and Grade 12 on the ShowMe host for a subscriber and for a school access code", async () => {
+    for (const [label, entitled] of [
+      ["paid subscription", SUBSCRIBER()],
+      ["school access code", view("anonymous", { state: "subscription-active", periodEndsAt: later }, { source: "school-access" })]
+    ] as const) {
+      for (const grade of [9, 12] as const) {
+        jar.clear();
+        written.length = 0;
+        mocks.getGameAccessView.mockResolvedValue(entitled);
+        const answer = await ask(gradeQuery(grade));
+        expect(answer.status, `${label} ${grade}`).toBe(307);
+        expect(answer.location, `${label} ${grade}`).toBe(`https://showme.mathnexa.com/grades/${grade}`);
+        expect(passWritten(), `${label} ${grade}`).toHaveLength(1);
+        expect(verifyShowMePass(passWritten()[0]!.value, SECRET), `${label} ${grade}`).toBe(true);
+      }
+    }
+  });
+
+  it("keep Grade 9 or Grade 12 through sign-in: the return cookie brings the visitor back to that grade", async () => {
+    for (const grade of [9, 12] as const) {
+      jar.clear();
+      written.length = 0;
+      mocks.getGameAccessView.mockResolvedValue(ANONYMOUS());
+      expect((await ask(gradeQuery(grade))).location, `grade ${grade}`).toBe("/access?next=/map-prep");
+      expect(decodeShowMeReturn(jar.get("mathnexa-showme-return")), `grade ${grade}`).toEqual({ site: "production", path: `/grades/${grade}` });
+      // Signed in now; Online Math Prep's own entry comes back through the ShowMe home page.
+      mocks.getGameAccessView.mockResolvedValue(SUBSCRIBER());
+      written.length = 0;
+      const answer = await ask("?to=/");
+      expect(answer.location, `grade ${grade}`).toBe(`https://showme.mathnexa.com/grades/${grade}`);
+      expect(passWritten(), `grade ${grade}`).toHaveLength(1);
+      expect(jar.has("mathnexa-showme-return"), `grade ${grade}`).toBe(false);
     }
   });
 });
