@@ -4,12 +4,14 @@ import type { ConsumerContext } from "@/lib/auth/consumer-context";
 import type { CommercialConsentDecision } from "@/lib/commercial/policy";
 
 import { parseConsumerBillingConfiguration } from "./consumer-config";
-import type { ConsumerBillingProvider } from "./consumer-provider";
+import type { ConsumerBillingSubscription } from "./consumer-models";
+import { ConsumerBillingProviderError, type ConsumerBillingProvider } from "./consumer-provider";
 import type { SupabaseConsumerBillingRepository } from "./consumer-repository";
 import {
   activateConsumerSetupCheckout,
   createConsumerPortal,
-  createConsumerSetupCheckout
+  createConsumerSetupCheckout,
+  subscriptionCreationKey
 } from "./consumer-service";
 
 const USER_ID = "90000000-0000-0000-0000-000000000001";
@@ -442,5 +444,91 @@ describe("consumer Setup Checkout and subscription activation", () => {
     });
     await expect(createConsumerPortal({ context: context(), config: liveConfig, ...deps }))
       .rejects.toMatchObject({ code: "provider-resource-invalid" });
+  });
+});
+
+describe("simultaneous activations start one subscription (B1)", () => {
+  // Stripe as it behaves for subscriptions.create: a key already in flight is
+  // refused, a finished key returns its subscription for the same parameters
+  // and is refused for different ones. Every call takes real time, so two
+  // activations started together both list the customer before either creates.
+  function stripeLike(existing: ConsumerBillingSubscription[] = []) {
+    const subscriptions = [...existing];
+    const keys = new Map<string, { params: string; result: ConsumerBillingSubscription | null }>();
+    const tick = () => new Promise((resolve) => setTimeout(resolve, 5));
+    let next = 1;
+    return {
+      subscriptions,
+      listCustomerSubscriptions: vi.fn(async () => { await tick(); return subscriptions.map((item) => ({ ...item })); }),
+      retrieveSubscription: vi.fn(async (id: string) => subscriptions.find((item) => item.id === id)),
+      createSubscription: vi.fn(async (input: { customerId: string; paymentMethodId: string; trialEndsAt: string | null; idempotencyKey: string }) => {
+        const params = JSON.stringify([input.customerId, input.paymentMethodId, input.trialEndsAt]);
+        const seen = keys.get(input.idempotencyKey);
+        if (seen && (seen.result === null || seen.params !== params)) throw new ConsumerBillingProviderError("unavailable");
+        if (seen) return seen.result;
+        keys.set(input.idempotencyKey, { params, result: null });
+        await tick();
+        const created: ConsumerBillingSubscription = {
+          id: `sub_concurrent${next++}`, customerId: input.customerId, livemode: false, status: "active", price, quantity: 1,
+          currentPeriodStart: "2026-12-01T00:00:00.000Z", currentPeriodEnd: "2027-01-01T00:00:00.000Z", cancelAtPeriodEnd: false,
+          canceledAt: null, endedAt: null, trialStart: null, trialEnd: null, latestInvoiceId: null, ownerUserId: USER_ID
+        };
+        subscriptions.push(created);
+        keys.set(input.idempotencyKey, { params, result: created });
+        return created;
+      })
+    };
+  }
+  const session = (suffix: string) => ({
+    id: `cs_concurrent${suffix}`, customerId: "cus_fixture123456", ownerUserId: USER_ID, status: "complete" as const,
+    livemode: false, url: null, setupIntentId: `seti_concurrent${suffix}`, paymentMethodId: `pm_concurrent${suffix}`
+  });
+  const live = (stripe: ReturnType<typeof stripeLike>) =>
+    stripe.subscriptions.filter((item) => item.status !== "canceled" && item.status !== "incomplete_expired");
+
+  function wire(stripe: ReturnType<typeof stripeLike>) {
+    const deps = dependencies("2026-07-01T00:00:00.000Z");
+    Object.assign(deps.provider, {
+      listCustomerSubscriptions: stripe.listCustomerSubscriptions,
+      retrieveSubscription: stripe.retrieveSubscription,
+      createSubscription: stripe.createSubscription
+    });
+    const activate = (suffix: string) => activateConsumerSetupCheckout({ session: session(suffix), eventCreatedAt: "2026-12-01T00:00:00.000Z", config, ...deps });
+    return activate;
+  }
+
+  it("two setup sessions completing together create one subscription; the other's retry reuses it", async () => {
+    const stripe = stripeLike();
+    const activate = wire(stripe);
+    const results = await Promise.allSettled([activate("A"), activate("B")]);
+    expect(live(stripe)).toHaveLength(1);
+    expect(results.filter((result) => result.status === "fulfilled")).toHaveLength(1);
+    // The refused activation's webhook fails retryably; Stripe redelivers it.
+    const retried = await activate(results[0]!.status === "rejected" ? "A" : "B");
+    expect(retried.id).toBe(live(stripe)[0]!.id);
+    expect(live(stripe)).toHaveLength(1);
+  });
+
+  it("the same request twice at once (same session, same card) also creates one", async () => {
+    const stripe = stripeLike();
+    const activate = wire(stripe);
+    const results = await Promise.allSettled([activate("A"), activate("A")]);
+    expect(live(stripe)).toHaveLength(1);
+    expect(results.some((result) => result.status === "fulfilled")).toBe(true);
+  });
+
+  it("a later subscription after the last one ended gets a new key and is created", async () => {
+    const ended: ConsumerBillingSubscription = {
+      id: "sub_concurrent_old", customerId: "cus_fixture123456", livemode: false, status: "canceled", price, quantity: 1,
+      currentPeriodStart: "2026-10-01T00:00:00.000Z", currentPeriodEnd: "2026-11-01T00:00:00.000Z", cancelAtPeriodEnd: false,
+      canceledAt: "2026-10-20T00:00:00.000Z", endedAt: "2026-11-01T00:00:00.000Z", trialStart: null, trialEnd: null, latestInvoiceId: null, ownerUserId: USER_ID
+    };
+    const stripe = stripeLike([ended]);
+    const activate = wire(stripe);
+    const created = await activate("C");
+    expect(created.id).not.toBe(ended.id);
+    expect(live(stripe)).toHaveLength(1);
+    expect(subscriptionCreationKey(USER_ID, "cus_fixture123456", 1)).not.toBe(subscriptionCreationKey(USER_ID, "cus_fixture123456", 0));
+    expect(subscriptionCreationKey(USER_ID, "cus_fixture123456", 0)).toMatch(/^mvh-consumer-subscription-[0-9a-f]{48}$/);
   });
 });

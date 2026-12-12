@@ -192,6 +192,24 @@ export async function createConsumerSetupCheckout(input: Readonly<{
   return { url: session.url, trialEligible };
 }
 
+/**
+ * The Stripe idempotency key for starting a customer's next subscription.
+ *
+ * It is scoped to the customer and to how many subscriptions Stripe already
+ * holds for it, not to the setup session. Asking Stripe first (above) stops a
+ * retry or a second session that arrives after a subscription exists, but two
+ * activations running at the same moment (two setup sessions completing
+ * together) can both see none. With a per-session key both then created a
+ * billed subscription. With this key they send the same key: Stripe performs
+ * one create and refuses the other (in progress, or different parameters),
+ * the refused webhook fails retryably, and its retry finds the subscription
+ * and reuses it. A legitimate later subscription, after the last one ended,
+ * sees one more subscription at Stripe and so gets a new key.
+ */
+export function subscriptionCreationKey(ownerUserId: string, customerId: string, subscriptionsAtProvider: number): string {
+  return billingIdempotencyKey("consumer-subscription", ownerUserId, `customer:${customerId}:generation:${subscriptionsAtProvider}`);
+}
+
 export async function activateConsumerSetupCheckout(input: Readonly<{
   session: ConsumerSetupSession;
   eventCreatedAt: string;
@@ -221,7 +239,8 @@ export async function activateConsumerSetupCheckout(input: Readonly<{
   // 24 hours while it retries webhooks for days. Two setup sessions opened
   // before either completed reach here too. Ask Stripe before creating, so a
   // retry or a second session never starts a second billed subscription.
-  const providerCurrent = (await input.provider.listCustomerSubscriptions(mapping.stripeCustomerId))
+  const providerSubscriptions = await input.provider.listCustomerSubscriptions(mapping.stripeCustomerId);
+  const providerCurrent = providerSubscriptions
     .filter((subscription) => subscription.status !== "canceled" && subscription.status !== "incomplete_expired");
   if (providerCurrent.length > 0) return providerCurrent[0]!;
   const checkoutHash = createHash("sha256").update(input.session.id).digest("hex");
@@ -246,7 +265,7 @@ export async function activateConsumerSetupCheckout(input: Readonly<{
     paymentMethodId: input.session.paymentMethodId,
     priceId: input.config.priceId,
     trialEndsAt,
-    idempotencyKey: billingIdempotencyKey("consumer-subscription", mapping.ownerUserId, input.session.id)
+    idempotencyKey: subscriptionCreationKey(mapping.ownerUserId, mapping.stripeCustomerId, providerSubscriptions.length)
   });
   if (!validSubscription(subscription, {
     userId: mapping.ownerUserId,
