@@ -345,6 +345,10 @@ test("only a fresh recovery link may set a new password", async ({ page, browser
     }, { timeout: 20_000 }).not.toBe("");
     await recoveryPage.goto(link);
     await expect(recoveryPage).toHaveURL(/\/update-password$/);
+    // The Next dev server reports request.url as localhost, so the callback's
+    // redirect leaves 127.0.0.1, where it set the session cookie. Production
+    // serves one host; come back to the cookie's host before submitting.
+    await recoveryPage.goto("/update-password");
     await recoveryPage.locator("#new-password").fill(newPassword);
     await recoveryPage.locator("#new-password-confirmation").fill(newPassword);
     await recoveryPage.getByRole("button", { name: "Update password" }).click();
