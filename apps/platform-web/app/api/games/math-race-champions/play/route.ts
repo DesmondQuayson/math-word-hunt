@@ -1,7 +1,6 @@
-import { clientAddress, resolveLimiterSecret } from "@/lib/auth/rate-limit";
 import { getGameAccessView } from "@/lib/game-access/server";
 import { isInteger, readJsonBody, refused, reply, startTiming, timed, withServerTiming, type Json, type RequestTiming } from "@/lib/games/math-bingo-live/http";
-import { isToken, newToken, normalizeRoomCode, subjectHash } from "@/lib/games/math-bingo-live/server";
+import { isToken, liveGameSubject, newToken, normalizeRoomCode } from "@/lib/games/math-bingo-live/server";
 import {
   GAME_KEY,
   ONLINE_SPEC,
@@ -10,7 +9,7 @@ import {
   isMathRaceChampionsAvailable,
   isRoomRecord,
   judgeAnswer,
-  liveRoomGameForCode,
+  lookupLiveRoom,
   newRacerState,
   seatQuestion,
   toRoomPayload,
@@ -84,7 +83,11 @@ async function handle(request: Request, timing: RequestTiming): Promise<Response
     const code = normalizeRoomCode(body.code);
     if (!code) return refused("invalid-code", 400);
     // A code that belongs to another live game is not a failed guess here.
-    const owner = await liveRoomGameForCode(code);
+    // The lookup refuses a network that has spent its code-guessing budget; a
+    // miss is counted by race_join_room below, so it is not counted twice.
+    const subject = liveGameSubject(request.headers);
+    const owner = await lookupLiveRoom(code, subject, false);
+    if (owner === "rate-limited") return refused("rate-limited", 429);
     if (owner && owner !== "math_race_champions") return reply({ result: "other-game", game: owner, href: `/join?code=${code}` });
     const name = sanitizeDisplayName(body.name);
     if (!name.ok) return refused(name.error, 400);
@@ -99,7 +102,7 @@ async function handle(request: Request, timing: RequestTiming): Promise<Response
       p_emoji: emoji.emoji,
       p_colour: colour,
       p_token_hash: hashToken("player", token),
-      p_subject_hash: subjectHash(resolveLimiterSecret(), clientAddress(request.headers)),
+      p_subject_hash: subject,
       p_user: account,
       p_state: newRacerState()
     });

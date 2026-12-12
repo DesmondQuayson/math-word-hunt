@@ -18,7 +18,9 @@ import {
 } from "@/public/internal-games/math-bingo-live/src/engine/pacing.js";
 import { buildAnswerPool, buildDeck, dealRules, modeLabel, revealText } from "@/public/internal-games/math-bingo-live/src/engine/questions.js";
 import { ATTEMPTS_PER_QUESTION, normalizeSettings, type BingoSettings } from "@/public/internal-games/math-bingo-live/src/engine/settings.js";
+import { clientAddress, resolveLimiterSecret } from "@/lib/auth/rate-limit";
 import { PRODUCTION_PUBLIC_CANONICAL_HOST, PRODUCTION_PUBLIC_WWW_HOST } from "@/lib/environment/production-public";
+import { networkBucket } from "@/lib/school-access/rate-limit";
 import { isStagingAccessRequired } from "@/lib/staging-access/server";
 import { createServiceSupabaseClient } from "@/lib/supabase/service";
 
@@ -91,6 +93,16 @@ export function ownerHash(secret: string | null, principal: Readonly<{ kind: str
 export function subjectHash(secret: string | null, address: string): string {
   const material = `math-bingo-live\njoin\n${address}`;
   return secret ? createHmac("sha256", secret).update(material).digest("hex") : createHash("sha256").update(material).digest("hex");
+}
+
+/**
+ * The code-guessing limiter's subject for a request: its network, not its exact
+ * address. An IPv6 subscriber or cloud host is routinely handed a whole /64, so
+ * keying on the full address gave one guesser 2^64 fresh budgets. IPv4 is
+ * unchanged (a school NAT was already one subject, and only failures count).
+ */
+export function liveGameSubject(requestHeaders: Headers): string {
+  return subjectHash(resolveLimiterSecret(), networkBucket(clientAddress(requestHeaders)));
 }
 
 // ------------------------------------------------------------- availability

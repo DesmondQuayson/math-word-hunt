@@ -128,17 +128,6 @@ export function resetAvailabilityCacheForTests(): void {
   availabilityCache = null;
 }
 
-export type LiveRoomGame = "polygon_showdown" | "math_bingo_live" | null;
-
-/** Which live game owns an open room code. Shared by /join and the join APIs. */
-export async function liveRoomGameForCode(code: string): Promise<LiveRoomGame> {
-  const client = createServiceSupabaseClient();
-  if (!client) return null;
-  const { data, error } = await client.rpc("live_room_game_for_code", { p_code: code });
-  if (error) return null;
-  return data === "polygon_showdown" || data === "math_bingo_live" ? data : null;
-}
-
 // ------------------------------------------------------------------- games
 
 /** A new Solo run: four shapes, then the Pentagon as the run progresses. */

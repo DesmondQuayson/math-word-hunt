@@ -4,8 +4,8 @@ import { renderMathBingoLivePlayerDocument } from "@/features/games/math-bingo-l
 import { renderMathRaceChampionsJoinDocument } from "@/features/games/math-race-champions/document";
 import { renderPolygonShowdownJoinDocument } from "@/features/games/polygon-showdown/document";
 import { createInternalDocumentResponse } from "@/lib/games/internal-registry";
-import { isMathBingoLiveAvailable, normalizeRoomCode } from "@/lib/games/math-bingo-live/server";
-import { isMathRaceChampionsAvailable, liveRoomGameForCode } from "@/lib/games/math-race-champions/server";
+import { isMathBingoLiveAvailable, liveGameSubject, normalizeRoomCode } from "@/lib/games/math-bingo-live/server";
+import { isMathRaceChampionsAvailable, lookupLiveRoom } from "@/lib/games/math-race-champions/server";
 import { isPolygonShowdownAvailable } from "@/lib/games/polygon-showdown/server";
 
 export const dynamic = "force-dynamic";
@@ -18,10 +18,15 @@ export const dynamic = "force-dynamic";
 // screen it has always been, and every Bingo code keeps working; a code typed
 // there that belongs to another live game is sent back here with the code.
 // While a game is a catalog DRAFT it is served only under its owner preview.
+//
+// Which screen answers tells the caller whether a code is a live room, so the
+// lookup is counted: a code that matches nothing spends the network's
+// code-guessing budget, and a network that has spent it gets the default
+// screen whatever it asks for (the join itself then refuses it).
 export async function GET(request: Request) {
   const code = normalizeRoomCode(new URL(request.url).searchParams.get("code"));
   const [polygonAvailable, raceAvailable] = await Promise.all([isPolygonShowdownAvailable(), isMathRaceChampionsAvailable()]);
-  const owner = code && (polygonAvailable || raceAvailable) ? await liveRoomGameForCode(code) : null;
+  const owner = code && (polygonAvailable || raceAvailable) ? await lookupLiveRoom(code, liveGameSubject(request.headers), true) : null;
   if (owner === "polygon_showdown" && polygonAvailable) {
     return createInternalDocumentResponse(renderPolygonShowdownJoinDocument(), "'self'");
   }

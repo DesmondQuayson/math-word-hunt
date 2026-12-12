@@ -1,4 +1,3 @@
-import { clientAddress, resolveLimiterSecret } from "@/lib/auth/rate-limit";
 import { isInteger, readJsonBody, refused, reply, startTiming, timed, withServerTiming, type Json, type RequestTiming } from "@/lib/games/math-bingo-live/http";
 import {
   cellLabel,
@@ -7,12 +6,12 @@ import {
   isMathBingoLiveAvailable,
   isRoomRecord,
   isToken,
+  liveGameSubject,
   newToken,
   normalizeRoomCode,
-  subjectHash,
   toPlayerState
 } from "@/lib/games/math-bingo-live/server";
-import { isMathRaceChampionsAvailable, liveRoomGameForCode } from "@/lib/games/math-race-champions/server";
+import { isMathRaceChampionsAvailable, lookupLiveRoom } from "@/lib/games/math-race-champions/server";
 import { isPolygonShowdownAvailable } from "@/lib/games/polygon-showdown/server";
 import { createServiceSupabaseClient } from "@/lib/supabase/service";
 import { normalizeEmoji } from "@/public/internal-games/math-bingo-live/src/engine/emoji.js";
@@ -93,8 +92,12 @@ async function handle(request: Request, timing: RequestTiming): Promise<Response
     if (!emoji.ok) return refused(emoji.error, 400);
     // One join page serves every live game: a code owned by a Polygon Showdown
     // room goes there, before it can count as a failed Bingo code.
-    // The same holds for a Math Race Champions room.
-    const owner = await liveRoomGameForCode(code);
+    // The same holds for a Math Race Champions room. The lookup refuses a
+    // network that has spent its code-guessing budget; a miss is counted by
+    // bingo_join_room below, so it is not counted twice.
+    const subject = liveGameSubject(request.headers);
+    const owner = await lookupLiveRoom(code, subject, false);
+    if (owner === "rate-limited") return refused("rate-limited", 429);
     if (owner === "polygon_showdown" && (await isPolygonShowdownAvailable())) {
       return reply({ result: "other-game", game: "polygon_showdown", href: `/join?code=${code}` });
     }
@@ -107,7 +110,7 @@ async function handle(request: Request, timing: RequestTiming): Promise<Response
       p_code: code,
       p_name: name.name,
       p_token_hash: tokenHash,
-      p_subject_hash: subjectHash(resolveLimiterSecret(), clientAddress(request.headers)),
+      p_subject_hash: subject,
       p_emoji: emoji.emoji
     });
     if (!data || !isRoomRecord(data)) return roomReply(data);

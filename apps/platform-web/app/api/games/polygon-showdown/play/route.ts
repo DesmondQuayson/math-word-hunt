@@ -1,7 +1,6 @@
-import { clientAddress, resolveLimiterSecret } from "@/lib/auth/rate-limit";
 import { getGameAccessView } from "@/lib/game-access/server";
 import { isInteger, readJsonBody, refused, reply, startTiming, timed, withServerTiming, type Json, type RequestTiming } from "@/lib/games/math-bingo-live/http";
-import { isToken, newToken, normalizeRoomCode, subjectHash } from "@/lib/games/math-bingo-live/server";
+import { isToken, liveGameSubject, newToken, normalizeRoomCode } from "@/lib/games/math-bingo-live/server";
 import { GAME_KEY, hashToken, isPolygonShowdownAvailable, isRoomRecord, parseMoves, replayBatch, toRoomPayload } from "@/lib/games/polygon-showdown/server";
 import { createServiceSupabaseClient } from "@/lib/supabase/service";
 import { normalizeEmoji } from "@/public/internal-games/math-bingo-live/src/engine/emoji.js";
@@ -85,7 +84,7 @@ async function handle(request: Request, timing: RequestTiming): Promise<Response
       p_name: name.name,
       p_emoji: emoji.emoji,
       p_token_hash: hashToken("player", token),
-      p_subject_hash: subjectHash(resolveLimiterSecret(), clientAddress(request.headers)),
+      p_subject_hash: liveGameSubject(request.headers),
       p_user: account
     });
     return roomReply(data, { token });

@@ -333,13 +333,25 @@ export { COUNTDOWN_MS, newRacerState };
 
 export type LiveRoomGame = "math_race_champions" | "polygon_showdown" | "math_bingo_live" | null;
 
-/** Which live game owns an open room code. Shared by /join and the join APIs. */
-export async function liveRoomGameForCode(code: string): Promise<LiveRoomGame> {
+export type LiveRoomLookup = LiveRoomGame | "rate-limited";
+
+/**
+ * Which live game owns an open room code. Shared by /join and the join APIs.
+ *
+ * The answer tells a caller whether a six-digit code is a live room, so it is
+ * never asked uncounted: `live_room_lookup` first refuses a network that has
+ * spent its code-guessing budget (the same failures-only budget the three join
+ * functions share, so a classroom typing the right code never spends it), and
+ * with `countMiss` it records a code that matched nothing as a failure. A join
+ * route passes `countMiss: false`, because its own join function counts the
+ * miss that follows; /join passes true, because nothing else will.
+ */
+export async function lookupLiveRoom(code: string, subject: string, countMiss: boolean): Promise<LiveRoomLookup> {
   const client = createServiceSupabaseClient();
   if (!client) return null;
-  const { data, error } = await client.rpc("live_room_game_for_code", { p_code: code });
+  const { data, error } = await client.rpc("live_room_lookup", { p_code: code, p_subject_hash: subject, p_count_miss: countMiss });
   if (error) return null;
-  return data === "math_race_champions" || data === "polygon_showdown" || data === "math_bingo_live" ? data : null;
+  return data === "rate-limited" || data === "math_race_champions" || data === "polygon_showdown" || data === "math_bingo_live" ? data : null;
 }
 
 export type RoomRecord = Json & {
