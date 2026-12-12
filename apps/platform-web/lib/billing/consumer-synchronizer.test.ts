@@ -170,6 +170,53 @@ describe("customer-wide synchronization order", () => {
     expect(result.state).toBe("subscription-active");
   });
 
+  describe("a stale invoice.paid is still payment evidence (B2)", () => {
+    const staleRepository = () => ({
+      synchronizeSubscription: vi.fn(async (input: { source: string }) => input.source === "webhook" ? "stale_ignored" : "subscription-active"),
+      recordSubscriptionConversions: vi.fn(async () => [])
+    }) as unknown as SupabaseConsumerBillingRepository;
+    const run = (repo: SupabaseConsumerBillingRepository, eventType: string, latestInvoice: ConsumerBillingInvoice | null) =>
+      synchronizeCustomerSubscriptions({
+        source: "webhook", ownerUserId: USER_ID, customerId: customer.id, customer, subscriptions: [subscription],
+        primary: { subscription, eventRecordId: "70000000-0000-0000-0000-000000000001", eventType, observedAt: "2026-08-01T00:06:00.000Z" },
+        latestInvoice, config, repository: repo, correlationId: "evt_test", now: new Date("2026-09-03T00:00:00.000Z")
+      });
+    const calls = (repo: SupabaseConsumerBillingRepository) =>
+      (repo.synchronizeSubscription as ReturnType<typeof vi.fn>).mock.calls.map((call) => call[0]);
+
+    it("keeps the event ignored, then records the paid time with the snapshot fetched now", async () => {
+      const repo = staleRepository();
+      const result = await run(repo, "invoice.paid", paidInvoice);
+      expect(result.state).toBe("stale_ignored");
+      const [event, evidence] = calls(repo);
+      expect(event).toMatchObject({ source: "webhook", eventType: "invoice.paid", observedAt: "2026-08-01T00:06:00.000Z" });
+      expect(evidence).toMatchObject({
+        source: "reconciliation", eventRecordId: null, eventType: null, subscription,
+        observedAt: "2026-09-03T00:00:00.000Z", latestInvoicePaidAt: paidInvoice.paidAt
+      });
+      expect(calls(repo)).toHaveLength(2);
+    });
+
+    it("records nothing more for a stale event that is not a real payment", async () => {
+      for (const [eventType, invoice] of [
+        ["customer.subscription.updated", paidInvoice],
+        ["invoice.payment_failed", { ...paidInvoice, paid: false, status: "open", paidAt: null }],
+        ["invoice.paid", { ...paidInvoice, amountPaidMinorUnits: 0 }],
+        ["invoice.paid", { ...paidInvoice, subscriptionId: "sub_other" }]
+      ] as const) {
+        const repo = staleRepository();
+        await run(repo, eventType, invoice);
+        expect(calls(repo), `${eventType}`).toHaveLength(1);
+      }
+    });
+
+    it("records nothing more when the event was applied", async () => {
+      const repo = repository();
+      await run(repo, "invoice.paid", paidInvoice);
+      expect(calls(repo)).toHaveLength(1);
+    });
+  });
+
   it("never synchronizes a primary subscription that fails validation", async () => {
     const repo = repository();
     const result = await synchronizeCustomerSubscriptions({

@@ -102,12 +102,17 @@ export const SYNCHRONIZATION_NON_STATE_RESULTS = new Set([
  * database synchronizer and reports it. Returns the projected entitlement state
  * or one of the non-state results above.
  */
-export async function synchronizeConsumerSubscription(request: SubscriptionSynchronizationRequest): Promise<string> {
-  const { subscription, latestInvoice } = request;
-  const paidEvidence = latestInvoice && latestInvoice.paid && latestInvoice.subscriptionId === subscription.id &&
+/** The paid time of an invoice that is genuine payment evidence for this subscription, else null. */
+function paymentEvidence(subscription: ConsumerBillingSubscription, latestInvoice: ConsumerBillingInvoice | null): string | null {
+  return latestInvoice && latestInvoice.paid && latestInvoice.subscriptionId === subscription.id &&
     (latestInvoice.amountPaidMinorUnits === null || latestInvoice.amountPaidMinorUnits > 0)
     ? latestInvoice.paidAt
     : null;
+}
+
+export async function synchronizeConsumerSubscription(request: SubscriptionSynchronizationRequest): Promise<string> {
+  const { subscription, latestInvoice } = request;
+  const paidEvidence = paymentEvidence(subscription, latestInvoice);
   const eventType = projectionEventType(request);
   const state = await request.repository.synchronizeSubscription({
     source: request.source,
@@ -261,6 +266,7 @@ export async function synchronizeCustomerSubscriptions(request: CustomerSynchron
         correlationId: request.correlationId
       });
       states[request.primary.subscription.id] = state;
+      await recordStalePaymentEvidence(request, state, observedAt);
     }
   } else {
     const live = request.subscriptions.filter((subscription) => !isTerminalConsumerSubscriptionStatus(subscription.status));
@@ -268,4 +274,41 @@ export async function synchronizeCustomerSubscriptions(request: CustomerSynchron
     state = authoritative ? states[authoritative.id] ?? null : null;
   }
   return Object.freeze({ state, states: Object.freeze(states), skipped: Object.freeze(skipped) });
+}
+
+/**
+ * A stale invoice.paid is still proof of payment.
+ *
+ * The database ignores a webhook snapshot older than the newest one it applied,
+ * and returns before it reads any payment evidence. So when a first payment's
+ * invoice.paid arrived (or was retried) after a newer subscription event, the
+ * subscription never got `first_paid_at`, and a later renewal failure was
+ * treated as a first-charge failure: no renewal grace for a paying customer.
+ *
+ * The event's own state change stays ignored (its receipt is already
+ * `ignored`). What is recorded instead is the subscription snapshot this
+ * request fetched from Stripe just now, as a reconciliation at fetch time,
+ * carrying the invoice's paid time — exactly what the daily reconciliation
+ * would apply, so it can never roll anything backwards — and the database
+ * stamps first/last payment from it.
+ */
+async function recordStalePaymentEvidence(request: CustomerSynchronizationRequest, state: string, observedAt: string): Promise<void> {
+  const primary = request.primary;
+  if (!primary || state !== "stale_ignored" || request.source !== "webhook") return;
+  if (primary.eventType !== "invoice.paid" && primary.eventType !== "invoice.payment_succeeded") return;
+  if (!paymentEvidence(primary.subscription, request.latestInvoice)) return;
+  const recorded = await synchronizeConsumerSubscription({
+    source: "reconciliation",
+    eventRecordId: null,
+    eventType: null,
+    observedAt,
+    ownerUserId: request.ownerUserId,
+    customerId: request.customerId,
+    subscription: primary.subscription,
+    latestInvoice: request.latestInvoice,
+    config: request.config,
+    repository: request.repository,
+    correlationId: request.correlationId
+  });
+  safeBillingLog("stale-invoice-paid-evidence-recorded", { result: recorded });
 }
