@@ -9,12 +9,20 @@ in `config.json`, using actual activation timestamps. If the scheduled audit has
 already consumed capacity, reconcile existing proposals or defer these. Closing
 another proposal does not refund a slot. Keep the Ads CSP draft separately held.
 
+**December 11 update:** Online Math Prep now covers Grades 1–12. ShowMe v1.2.29
+(production 2026-12-11, 233 high-school skills: Grade 9 Algebra I, Grade 10
+Geometry, Grade 11 Algebra II, Grade 12 Precalculus and Trigonometry) and MathNexa
+v1.2.72 (homepage Grade 9–12 buttons, "Grades 1–12" wording) are live. The
+automated publishing check (`scripts/seo/publish/apply.mjs`) now accepts only
+"Grades 1–12" for Online Math Prep and refuses the old "Grades 1–8". Missouri
+MAP-style practice stays Grades 3–8. Earlier sections below are dated records.
+
 ## Verified production facts
 
 | Fact | Evidence and limits |
 | --- | --- |
-| Online Math Prep currently serves Grades 1–8 | November 29 owner-authorized read-only review: production alias matches certified ShowMe v1.2.28; frozen artifact digest and five open build fingerprints match. All eight deployed grade pages return authorized HTTP 200 and match the certified bytes; the runtime release registry activates Grades 1–8 with published skills. Anonymous root/grade checks remain 401/noindex. Private proof: `PRODUCTION_GRADE_AVAILABILITY_2026-11-29.json`. This is availability evidence, not a new full correctness/customer-session audit. |
-| Grade ranges have different scopes | [Current positioning source](../../apps/platform-web/lib/seo/platform-positioning.ts) and [v1.2.66 release record](../releases/mathnexa-v1.2.66-release-record.md): Online Math Prep is Grades 1–8; MAP-style practice is Grades 3–8. Individual games and PDF catalogs have their own coverage. Unreleased grade-expansion work and a designed future range do not establish live availability. |
+| Online Math Prep served Grades 1–8 (Nov 29; Grades 1–12 since Dec 11, see the update above) | November 29 owner-authorized read-only review: production alias matches certified ShowMe v1.2.28; frozen artifact digest and five open build fingerprints match. All eight deployed grade pages return authorized HTTP 200 and match the certified bytes; the runtime release registry activates Grades 1–8 with published skills. Anonymous root/grade checks remain 401/noindex. Private proof: `PRODUCTION_GRADE_AVAILABILITY_2026-11-29.json`. This is availability evidence, not a new full correctness/customer-session audit. |
+| Grade ranges have different scopes | [Current positioning source](../../apps/platform-web/lib/seo/platform-positioning.ts) and [v1.2.66 release record](../releases/mathnexa-v1.2.66-release-record.md): Online Math Prep was Grades 1–8 (now Grades 1–12); MAP-style practice is Grades 3–8. Individual games and PDF catalogs have their own coverage. Unreleased grade-expansion work and a designed future range do not establish live availability. |
 | ShowMe is part of MathNexa's product/access path | [Access design](../showme-access-gate.md) and [v1.2.52 release record](../releases/mathnexa-v1.2.52-release-record.md): MathNexa's `/map-prep` and `/worksheets` entries check access before opening the ShowMe learning app at `showme.mathnexa.com`. Current production/gate evidence confirms this deployed host. No paid page needs to become crawlable. |
 
 Current public HTML was checked November 29 and already describes Online Math
@@ -31,11 +39,11 @@ Supporting target: `/online-math-prep#prep-grades`. Priority P2.
 Exact proposed edits:
 
 - After the resource list on `/about`, add: **“Grade availability varies by
-  resource. Online Math Prep currently covers Grades 1–8. For Homework PDFs and
+  resource. Online Math Prep currently covers Grades 1–12. For Homework PDFs and
   Quiz PDFs, use each catalog to see the grades and topics currently published.”**
   Link the two PDF names to `/homework-pdfs` and `/quiz-pdfs`.
-- On `/online-math-prep`, replace the first paragraph under “Grades 1 to 8” with:
-  **“Online Math Prep currently covers Grades 1–8. Each grade includes lessons,
+- On `/online-math-prep`, replace the first paragraph under “Grades 1 to 12” with:
+  **“Online Math Prep currently covers Grades 1–12. Each grade includes lessons,
   guided and independent practice, quick checks and reviews.”**
 - Preserve the existing MAP-style Grades 3–8 note, non-affiliation language,
   owner-approved headings, homepage/SEO descriptions, game-specific bands and

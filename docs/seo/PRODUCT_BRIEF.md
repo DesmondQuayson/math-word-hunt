@@ -5,6 +5,14 @@ Updated November 26, 2026, against refreshed source commit
 not a verified live product catalog. Recheck production before using any claim
 in public copy.
 
+**December 11 update:** Online Math Prep now covers Grades 1–12. ShowMe v1.2.29
+(production 2026-12-11, 233 high-school skills: Grade 9 Algebra I, Grade 10
+Geometry, Grade 11 Algebra II, Grade 12 Precalculus and Trigonometry) and MathNexa
+v1.2.72 (homepage Grade 9–12 buttons, "Grades 1–12" wording) are live. The
+automated publishing check (`scripts/seo/publish/apply.mjs`) now accepts only
+"Grades 1–12" for Online Math Prep and refuses the old "Grades 1–8". Missouri
+MAP-style practice stays Grades 3–8. Earlier sections below are dated records.
+
 **November 29 production-availability addendum:** active ShowMe v1.2.28 was
 checked against its certified artifact and live served fingerprints. Authorized
 static reads of all eight deployed grade pages match their certified bytes and
@@ -20,7 +28,7 @@ clarifications are deferred in [the next-cycle brief](NEXT_WEEK_IMPLEMENTATION_B
 | --- | --- | --- |
 | Main brand/domain | `apps/platform-web/app/sitemap.ts` uses `https://mathnexa.com` | Verified in source; live delivery checked separately |
 | Intended audience | `components/public/teacher-first-home.tsx`: teacher-led resources, useful for families | Verified source messaging |
-| Resource families | `lib/seo/platform-positioning.ts`: Math Games, Online Math Prep for Grades 1–8, Homework PDFs, Quiz PDFs, worksheet generator | Verified source messaging; published inventory remains dynamic |
+| Resource families | `lib/seo/platform-positioning.ts`: Math Games, Online Math Prep for Grades 1–12 (Grades 1–8 until v1.2.72), Homework PDFs, Quiz PDFs, worksheet generator | Verified source messaging; published inventory remains dynamic |
 | Math prep positioning | Online Math Prep is the product; Missouri MAP-style Grades 3–8 alignment is a supported use case | Preserve broader positioning and independent-product/non-affiliation language |
 | Games | Homepage and public game pages derive published/free games from the catalog and access policy | Do not infer current publication or free access from old screenshots/source branches |
 | Homework and quizzes | `lib/resources/catalog.ts` loads published taxonomy/resources and answer-key file roles | Available grades/topics/files require live catalog evidence |

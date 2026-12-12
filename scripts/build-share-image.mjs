@@ -1,20 +1,24 @@
 // Builds the 1200x630 link-preview card for mathnexa.com:
-//   apps/platform-web/public/media/social/mathnexa-share-grades-1-8.png
+//   apps/platform-web/public/media/social/mathnexa-share-grades-1-12.png
 // from the owner-approved app icon art (apps/platform-web/assets/brand/mathnexa-app-icon-source.jpg)
 // and copy the homepage already shows. The art is cropped to the rabbit only, so the icon's
 // older "MAP Prep" label never appears. Usage: node scripts/build-share-image.mjs
 //
-// The card took a new name when Online Math Prep became Grades 1-8 (2026-11-23), so link
-// previews cached with the old Grades 3-8 card are fetched again; the old name keeps
-// answering with the same new card for anything that still asks for it.
+// The card takes a new name each time Online Math Prep's grade range changes (Grades 1-8 on
+// 2026-11-23, Grades 1-12 on 2026-12-11), so link previews cached with an older card are
+// fetched again; the older names keep answering with the same new card for anything that
+// still asks for them.
 import { copyFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
 import sharp from "sharp";
 
 const SOURCE = resolve("apps/platform-web/assets/brand/mathnexa-app-icon-source.jpg");
-const OUT = resolve("apps/platform-web/public/media/social/mathnexa-share-grades-1-8.png");
-const LEGACY = resolve("apps/platform-web/public/media/social/mathnexa-share.png");
+const OUT = resolve("apps/platform-web/public/media/social/mathnexa-share-grades-1-12.png");
+const LEGACY = [
+  resolve("apps/platform-web/public/media/social/mathnexa-share-grades-1-8.png"),
+  resolve("apps/platform-web/public/media/social/mathnexa-share.png"),
+];
 const WIDTH = 1200;
 const HEIGHT = 630;
 
@@ -59,7 +63,7 @@ const text = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH
       <text x="530" y="378">not just the answer.</text>
     </g>
     <g font-size="24" font-weight="600" fill="${MIST}">
-      <text x="530" y="448">Math games · Online Math Prep for Grades 1–8</text>
+      <text x="530" y="448">Math games · Online Math Prep for Grades 1–12</text>
       <text x="530" y="482">Homework PDFs · Quiz PDFs</text>
     </g>
     <text x="530" y="552" font-size="28" font-weight="800" fill="${SUN}">mathnexa.com</text>
@@ -71,6 +75,6 @@ await sharp(background)
   .composite([{ input: portrait, left: PORTRAIT_LEFT, top: PORTRAIT_TOP }, { input: text, left: 0, top: 0 }])
   .png({ compressionLevel: 9 })
   .toFile(OUT);
-copyFileSync(OUT, LEGACY);
+for (const legacy of LEGACY) copyFileSync(OUT, legacy);
 const meta = await sharp(OUT).metadata();
 console.log(`${OUT}: ${meta.width}x${meta.height} ${meta.format}`);

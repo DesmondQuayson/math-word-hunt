@@ -22,13 +22,16 @@ const TOPIC_ID = /^[a-z0-9]+(?:-[a-z0-9]+){1,6}$/;
 const HEADING = /^[A-Z][A-Za-z0-9 ,’'–-]{3,58}[A-Za-z0-9]$/;
 
 // Mirrors the private validator's hard rules; a second, independent line of defence.
+// Grade wording follows the live site: Online Math Prep is Grades 1–12 since v1.2.72 (2026-12-11);
+// before that it was Grades 1–8, which is now refused as out of date.
+export const OMP_GRADE_RANGE = "Grades 1–12";
 export function checkText(slot, text) {
   const reasons = [];
   if (typeof text !== "string" || text.trim() !== text || text.length < 20 || text.length > 600) reasons.push("length-or-whitespace");
   if (/[<>`{}=×÷*$%\\]/u.test(text ?? "") || /https?:|www\.|@/i.test(text ?? "")) reasons.push("markup-url-symbol-or-contact");
   if (/free trial|price|percent|guarantee|rank(?:ing)?s? #?1|subscriber|students? improved|proven|best\b|official/i.test(text ?? "")) reasons.push("unsupported-claim");
-  if (/\bgrades?\b/i.test(text ?? "") && !/Grades 1–8/.test(text ?? "")) reasons.push("grade-wording");
-  if ([...(text ?? "").matchAll(/\bGrades?\s+(\d+)\s*(?:[–-]|to)\s*(\d+)/gi)].some((m) => m[1] !== "1" || m[2] !== "8")) reasons.push("other-grade-range");
+  if (/\bgrades?\b/i.test(text ?? "") && !(text ?? "").includes(OMP_GRADE_RANGE)) reasons.push("grade-wording");
+  if ([...(text ?? "").matchAll(/\bGrades?\s+(\d+)\s*(?:[–-]|to)\s*(\d+)/gi)].some((m) => m[1] !== "1" || m[2] !== "12")) reasons.push("other-grade-range");
   // Owner decision 2026-12-08: "ShowMe Math" is not a confirmed name and appears nowhere on the site.
   if (/\bShowMe Math\b|Show-Me State|state nickname|not affiliated|unaffiliated|independent of|separate from/i.test(text ?? "")) reasons.push("app-name-or-relationship");
   if (!(slot in ANCHORS)) reasons.push("slot");
