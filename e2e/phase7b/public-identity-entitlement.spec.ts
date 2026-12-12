@@ -300,3 +300,64 @@ test("consumer identity and access states retain accessible interaction", async 
   // MathNexa resource, not only games) without updating this assertion.
   await expect(page.getByRole("status", { name: "Access status" })).toHaveCount(1);
 });
+
+// ON-03: a password can be set only from a fresh recovery link. An ordinary
+// signed-in session (a borrowed or stolen one) is refused, and the real
+// recovery journey still works end to end through the local mail catcher.
+test("only a fresh recovery link may set a new password", async ({ page, browser }) => {
+  const mailApi = process.env.SUPABASE_TEST_MAIL_URL ?? "http://127.0.0.1:55324";
+  const recoveryEmail = `${run}-recovery@example.test`;
+  const newPassword = "SyntheticReset42!";
+  const created = await admin.auth.admin.createUser({ email: recoveryEmail, password, email_confirm: true });
+  if (created.error || !created.data.user) throw created.error ?? new Error("Synthetic recovery account was not created.");
+  const recoveryUser = created.data.user;
+  const anon = createClient(url, publicKey, { auth: { autoRefreshToken: false, persistSession: false } });
+  try {
+    // 1. Signed in with a password: /update-password refuses and the password is unchanged.
+    await page.goto("/sign-in");
+    await page.getByLabel("Email address").fill(recoveryEmail);
+    await page.locator("input[name=\"password\"]").fill(password);
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL("/");
+    await page.goto("/update-password");
+    await page.locator("#new-password").fill(newPassword);
+    await page.locator("#new-password-confirmation").fill(newPassword);
+    await page.getByRole("button", { name: "Update password" }).click();
+    await expect(page.getByText(/needs a recovery message from the last hour/)).toBeVisible();
+    expect((await anon.auth.signInWithPassword({ email: recoveryEmail, password })).error).toBeNull();
+
+    // 2. The recovery link, opened in a fresh browser, sets the new password.
+    const context = await browser.newContext({ baseURL: "http://127.0.0.1:3000" });
+    const recoveryPage = await context.newPage();
+    const before = Date.now();
+    await recoveryPage.goto("/forgot-password");
+    await recoveryPage.getByLabel("Email address").fill(recoveryEmail);
+    await recoveryPage.getByRole("button", { name: "Send recovery message" }).click();
+    await expect(recoveryPage.getByText(/^If that account exists,/)).toBeVisible();
+    let link = "";
+    await expect.poll(async () => {
+      const list = await (await fetch(`${mailApi}/api/v1/search?query=${encodeURIComponent(`to:${recoveryEmail}`)}`)).json() as { messages?: Array<{ ID: string; Created: string }> };
+      const message = list.messages?.find((item) => Date.parse(item.Created) >= before - 5000);
+      if (!message) return "";
+      const full = await (await fetch(`${mailApi}/api/v1/message/${message.ID}`)).json() as { HTML?: string; Text?: string };
+      link = ((full.HTML ?? "") + (full.Text ?? "")).match(/https?:\/\/[^\s"'<>]+\/auth\/v1\/verify\?[^\s"'<>]+/)?.[0]?.replace(/&amp;/g, "&") ?? "";
+      return link;
+    }, { timeout: 20_000 }).not.toBe("");
+    await recoveryPage.goto(link);
+    await expect(recoveryPage).toHaveURL(/\/update-password$/);
+    await recoveryPage.locator("#new-password").fill(newPassword);
+    await recoveryPage.locator("#new-password-confirmation").fill(newPassword);
+    await recoveryPage.getByRole("button", { name: "Update password" }).click();
+    await expect(recoveryPage).toHaveURL(/\/account\?password=updated$/);
+    expect((await anon.auth.signInWithPassword({ email: recoveryEmail, password: newPassword })).error).toBeNull();
+    expect((await anon.auth.signInWithPassword({ email: recoveryEmail, password })).error).not.toBeNull();
+
+    // 3. The used link cannot be replayed into a second change.
+    await recoveryPage.goto(link);
+    await expect(recoveryPage).not.toHaveURL(/\/update-password$/);
+    await context.close();
+  } finally {
+    const deleted = await admin.auth.admin.deleteUser(recoveryUser.id);
+    if (deleted.error) throw deleted.error;
+  }
+});
