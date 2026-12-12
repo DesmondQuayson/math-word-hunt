@@ -144,7 +144,26 @@ test("owner requires TOTP, receives a short server session, and is denied immedi
   await page.getByRole("button", { name: "Verify and open admin" }).click();
   await expect(page).toHaveURL(/\/admin$/);
   await expect(page.getByRole("heading", { name: "MathNexa Super Admin" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Admin modules" }).getByRole("link")).toHaveCount(12);
+  // The exact module list, in order, so an unexpected link fails here. The
+  // thirteenth, Subscriber funnel, was added by 8acb2f7 (2026-11-21).
+  const adminModuleLinks = page.getByRole("navigation", { name: "Admin modules" }).getByRole("link");
+  await expect(adminModuleLinks).toHaveCount(13);
+  expect(await adminModuleLinks.evaluateAll((links) =>
+    links.map((link) => [link.querySelector("strong")?.textContent ?? "", link.getAttribute("href") ?? ""]))).toEqual([
+    ["Dashboard", "/admin"],
+    ["Games", "/admin?section=games"],
+    ["MAP Prep", "/admin?section=map-prep"],
+    ["Homework", "/admin?section=homework"],
+    ["Quizzes", "/admin?section=quizzes"],
+    ["Users", "/admin?section=users"],
+    ["Subscriptions", "/admin?section=subscriptions"],
+    ["Subscriber funnel", "/admin?section=funnel"],
+    ["Analytics", "/admin?section=analytics"],
+    ["Media Library", "/admin?section=media-library"],
+    ["CMS", "/admin?section=cms"],
+    ["Settings", "/admin?section=settings"],
+    ["Audit Log", "/admin?section=audit-log"]
+  ]);
   await expect(
     page.getByRole("navigation", { name: "Admin modules" }).getByRole("link", { name: /MAP Prep/ }),
   ).toBeVisible();
