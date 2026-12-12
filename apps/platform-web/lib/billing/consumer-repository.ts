@@ -71,6 +71,8 @@ export type ReconciliationSweepCandidate = Readonly<{
   lastSynchronizedAt: string | null;
 }>;
 
+export type StuckWebhookReceipts = Readonly<{ retryable: number; processing: number; unclaimed: number; manualReview: number }>;
+
 const SUBSCRIPTION_COLUMNS = "id, stripe_subscription_id, subscription_status, current_period_start, current_period_end, cancel_at_period_end, canceled_at, ended_at, trial_end, first_paid_at, last_paid_at, last_payment_failed_at, renewal_grace_ends_at, latest_invoice_id, last_synchronized_at, last_synchronization_source, latest_authoritative_event_created_at, updated_at";
 
 type SubscriptionRow = Record<string, unknown>;
@@ -206,6 +208,35 @@ export class SupabaseConsumerBillingRepository {
   /** @deprecated Kept for existing callers; delegates to the authoritative selection. */
   async getLatestSubscription(ownerUserId: string): Promise<ConsumerSubscriptionProjection | null> {
     return this.getAuthoritativeSubscription(ownerUserId);
+  }
+
+  /**
+   * Webhook receipts that no longer progress on their own, counted (never
+   * listed, never changed). `retryable` failed and has not been retried since
+   * `stuckBefore`; `processing` holds a lease that has expired; `unclaimed` was
+   * registered and never claimed; `manualReview` waits for a person. Stripe
+   * retries a failed delivery for about three days, so anything still here
+   * after that is lost unless someone looks.
+   */
+  async countStuckWebhookReceipts(input: Readonly<{ stuckBefore: string; now: string }>): Promise<StuckWebhookReceipts> {
+    const count = async (state: string, column: "last_attempt_at" | "lease_expires_at" | "received_at" | null, before: string | null) => {
+      let query = this.client
+        .from("billing_webhook_events")
+        .select("id", { count: "exact", head: true })
+        .eq("stripe_environment", this.environment)
+        .eq("processing_state", state);
+      if (column && before) query = query.lt(column, before);
+      const { count: total, error } = await query;
+      if (error || typeof total !== "number") throw new Error("Consumer billing receipts unavailable");
+      return total;
+    };
+    const [retryable, processing, unclaimed, manualReview] = await Promise.all([
+      count("retryable_failure", "last_attempt_at", input.stuckBefore),
+      count("processing", "lease_expires_at", input.now),
+      count("received", "received_at", input.stuckBefore),
+      count("manual_review", null, null)
+    ]);
+    return Object.freeze({ retryable, processing, unclaimed, manualReview });
   }
 
   /**

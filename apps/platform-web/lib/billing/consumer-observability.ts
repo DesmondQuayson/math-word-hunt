@@ -22,6 +22,7 @@ export const BILLING_LIFECYCLE_EVENTS = {
   WEBHOOK_API_VERSION_DRIFT: { code: "webhook-api-version-drift", severity: "warning" },
   WEBHOOK_MANUAL_REVIEW: { code: "webhook-manual-review", severity: "warning" },
   WEBHOOK_PROCESSING_FAILED: { code: "webhook-processing-failed", severity: "error" },
+  WEBHOOK_RECEIPTS_STUCK: { code: "webhook-receipts-stuck", severity: "error" },
   RECONCILIATION_SWEEP_COMPLETED: { code: "reconciliation-sweep-completed", severity: "info" },
   CONFIRMATION_EMAIL_SENT: { code: "confirmation-email-sent", severity: "info" },
   CONFIRMATION_EMAIL_SKIPPED: { code: "confirmation-email-skipped", severity: "info" },

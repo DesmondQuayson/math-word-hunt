@@ -68,7 +68,8 @@ function harness(options: Readonly<{
     getSubscriptions,
     claimReconciliationAttempt: vi.fn(async () => options.claimed ?? true),
     synchronizeSubscription: vi.fn(async () => "subscription-active"),
-    listSubscriptionsDueForReconciliation: vi.fn(async () => [])
+    listSubscriptionsDueForReconciliation: vi.fn(async () => []),
+    countStuckWebhookReceipts: vi.fn(async () => ({ retryable: 0, processing: 0, unclaimed: 0, manualReview: 0 }))
   } as unknown as SupabaseConsumerBillingRepository;
   const provider = {
     retrieveCustomer: vi.fn(async () => { if (options.providerFailure) throw new Error("stripe unavailable"); return customer; }),
@@ -152,8 +153,56 @@ describe("scheduled reconciliation sweep", () => {
       { ownerUserId: USER_ID, stripeSubscriptionId: "sub_fixture_dup", status: "active", currentPeriodEnd: "2026-09-01T00:00:00.000Z", lastSynchronizedAt: null }
     ]);
     const summary = await runConsumerReconciliationSweep({ ...deps, config, limit: 50, now });
-    expect(summary).toEqual({ checked: 1, synchronized: 1, repaired: 1, manualReview: 0, unavailable: 0, noSubscriptions: 0, candidates: 2, truncated: false });
-    expect(Object.keys(summary).sort()).toEqual(["candidates", "checked", "manualReview", "noSubscriptions", "repaired", "synchronized", "truncated", "unavailable"]);
+    expect(summary).toEqual({ checked: 1, synchronized: 1, repaired: 1, manualReview: 0, unavailable: 0, noSubscriptions: 0, candidates: 2, truncated: false, stuckReceipts: { retryable: 0, processing: 0, unclaimed: 0, manualReview: 0 } });
+    expect(Object.keys(summary).sort()).toEqual(["candidates", "checked", "manualReview", "noSubscriptions", "repaired", "stuckReceipts", "synchronized", "truncated", "unavailable"]);
+  });
+});
+
+describe("stuck webhook receipts (B3)", () => {
+  it("counts receipts that will not progress on their own, alerts, and resolves none", async () => {
+    const deps = harness();
+    const stuck = { retryable: 2, processing: 1, unclaimed: 1, manualReview: 3 };
+    (deps.repository.countStuckWebhookReceipts as ReturnType<typeof vi.fn>).mockResolvedValueOnce(stuck);
+    const info = vi.spyOn(console, "info").mockImplementation(() => undefined);
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    try {
+      const summary = await runConsumerReconciliationSweep({ ...deps, config, limit: 50, now });
+      expect(summary.stuckReceipts).toEqual(stuck);
+      expect(deps.repository.countStuckWebhookReceipts).toHaveBeenCalledWith({
+        stuckBefore: new Date(now.getTime() - 60 * 60 * 1000).toISOString(), now: now.toISOString()
+      });
+      const logged = [...info.mock.calls, ...error.mock.calls, ...warn.mock.calls].map((call) => String(call[0])).join("\n");
+      expect(logged).toContain("webhook-receipts-stuck");
+    } finally {
+      info.mockRestore(); error.mockRestore(); warn.mockRestore();
+    }
+    const repository = deps.repository as unknown as Record<string, unknown>;
+    expect(repository.finishEvent).toBeUndefined();
+    expect(repository.claimEvent).toBeUndefined();
+  });
+
+  it("raises no stuck alert for manual-review receipts alone, which wait for a person", async () => {
+    const deps = harness();
+    (deps.repository.countStuckWebhookReceipts as ReturnType<typeof vi.fn>).mockResolvedValueOnce({ retryable: 0, processing: 0, unclaimed: 0, manualReview: 4 });
+    const spies = (["info", "error", "warn"] as const).map((level) => vi.spyOn(console, level).mockImplementation(() => undefined));
+    try {
+      const summary = await runConsumerReconciliationSweep({ ...deps, config, limit: 50, now });
+      expect(summary.stuckReceipts?.manualReview).toBe(4);
+      expect(spies.flatMap((spy) => spy.mock.calls).map((call) => String(call[0])).join("\n")).not.toContain("webhook-receipts-stuck");
+    } finally {
+      for (const spy of spies) spy.mockRestore();
+    }
+  });
+
+  it("still completes the sweep when receipts cannot be counted", async () => {
+    const deps = harness();
+    (deps.repository.countStuckWebhookReceipts as ReturnType<typeof vi.fn>).mockRejectedValueOnce(new Error("database down"));
+    (deps.repository.listSubscriptionsDueForReconciliation as ReturnType<typeof vi.fn>).mockResolvedValueOnce([
+      { ownerUserId: USER_ID, stripeSubscriptionId: renewed.id, status: "active", currentPeriodEnd: "2026-09-01T00:00:00.000Z", lastSynchronizedAt: null }
+    ]);
+    const summary = await runConsumerReconciliationSweep({ ...deps, config, limit: 50, now });
+    expect(summary).toMatchObject({ checked: 1, synchronized: 1, stuckReceipts: null });
   });
 });
 
@@ -188,7 +237,8 @@ describe("the scheduled sweep is read-only at Stripe", () => {
     expect(new Set(providerCalls)).toEqual(READ_METHODS);
     // recordSubscriptionConversions is the Google Ads conversion ledger: the
     // paid invoice the sweep read is offered to it. It writes no billing state.
-    expect(new Set(repositoryCalls)).toEqual(new Set(["listSubscriptionsDueForReconciliation", "getCustomerMapping", "getSubscriptions", "synchronizeSubscription", "recordSubscriptionConversions"]));
+    // countStuckWebhookReceipts only counts receipts (B3); it changes none.
+    expect(new Set(repositoryCalls)).toEqual(new Set(["listSubscriptionsDueForReconciliation", "getCustomerMapping", "getSubscriptions", "synchronizeSubscription", "recordSubscriptionConversions", "countStuckWebhookReceipts"]));
   });
 
   it("has no route from the sweep or the synchronizer to a provider write", async () => {

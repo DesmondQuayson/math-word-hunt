@@ -8,6 +8,7 @@ import { emitBillingLifecycleEvent, redactProviderReference } from "./consumer-o
 import { ConsumerBillingProviderError, type ConsumerBillingProvider } from "./consumer-provider";
 import type {
   ConsumerSubscriptionProjection,
+  StuckWebhookReceipts,
   SubscriptionSynchronizationSource,
   SupabaseConsumerBillingRepository
 } from "./consumer-repository";
@@ -72,7 +73,12 @@ export type ReconciliationSweepSummary = Readonly<{
   noSubscriptions: number;
   candidates: number;
   truncated: boolean;
+  /** Webhook receipts that will not progress on their own; null when they could not be counted. */
+  stuckReceipts: StuckWebhookReceipts | null;
 }>;
+
+/** A failed or unclaimed receipt untouched for this long is reported as stuck. */
+export const STUCK_RECEIPT_AGE_MS = 60 * 60 * 1000;
 
 /**
  * Scheduled drift detection: re-check every live subscription whose recorded
@@ -94,7 +100,7 @@ export async function runConsumerReconciliationSweep(input: Readonly<{
     limit: input.limit
   });
   const owners = [...new Set(candidates.map((candidate) => candidate.ownerUserId))];
-  const summary = { checked: 0, synchronized: 0, repaired: 0, manualReview: 0, unavailable: 0, noSubscriptions: 0, candidates: candidates.length, truncated: candidates.length >= input.limit };
+  const summary = { checked: 0, synchronized: 0, repaired: 0, manualReview: 0, unavailable: 0, noSubscriptions: 0, candidates: candidates.length, truncated: candidates.length >= input.limit, stuckReceipts: null as StuckWebhookReceipts | null };
   for (const ownerUserId of owners) {
     const outcome = await reconcileConsumerBilling({
       ownerUserId, config: input.config, provider: input.provider, repository: input.repository,
@@ -106,8 +112,47 @@ export async function runConsumerReconciliationSweep(input: Readonly<{
     else if (outcome.outcome === "unavailable") summary.unavailable += 1;
     else if (outcome.outcome === "no-subscriptions" || outcome.outcome === "no-customer") summary.noSubscriptions += 1;
   }
-  emitBillingLifecycleEvent("RECONCILIATION_SWEEP_COMPLETED", { ...summary }, `sweep-${now.toISOString().slice(0, 10)}`);
+  summary.stuckReceipts = await reportStuckWebhookReceipts(input.repository, now);
+  const { stuckReceipts, ...counts } = summary;
+  emitBillingLifecycleEvent("RECONCILIATION_SWEEP_COMPLETED", {
+    ...counts,
+    stuckRetryable: stuckReceipts?.retryable ?? null,
+    stuckProcessing: stuckReceipts?.processing ?? null,
+    stuckUnclaimed: stuckReceipts?.unclaimed ?? null,
+    manualReviewReceipts: stuckReceipts?.manualReview ?? null
+  }, `sweep-${now.toISOString().slice(0, 10)}`);
   return Object.freeze(summary);
+}
+
+/**
+ * Webhook receipts stuck in retryable_failure, an expired processing lease, or
+ * never claimed are REPORTED by the daily sweep, never re-driven or resolved.
+ *
+ * Why reporting only: the state those events carry is already repaired by this
+ * sweep, which re-reads Stripe for every live subscription near or past its
+ * boundary or unconfirmed for two days, and Stripe itself redelivers a failed
+ * event for about three days (a redelivery re-claims a retryable or expired
+ * receipt). Re-driving a receipt here would need the event re-fetched from
+ * Stripe and a second processing path for checkout activation, which is more
+ * risk than a stuck receipt is. What the sweep cannot repair is an event with
+ * no local subscription yet (a Checkout whose activation never completed), and
+ * that is what this count makes visible. Manual-review receipts are counted and
+ * left exactly as they are: they wait for a person.
+ */
+async function reportStuckWebhookReceipts(repository: SupabaseConsumerBillingRepository, now: Date): Promise<StuckWebhookReceipts | null> {
+  try {
+    const stuck = await repository.countStuckWebhookReceipts({
+      stuckBefore: new Date(now.getTime() - STUCK_RECEIPT_AGE_MS).toISOString(),
+      now: now.toISOString()
+    });
+    if (stuck.retryable + stuck.processing + stuck.unclaimed > 0) {
+      emitBillingLifecycleEvent("WEBHOOK_RECEIPTS_STUCK", { ...stuck }, `stuck-receipts-${now.toISOString().slice(0, 10)}`);
+    }
+    return stuck;
+  } catch {
+    emitBillingLifecycleEvent("SUBSCRIPTION_RECONCILIATION_UNAVAILABLE", { source: "reconciliation", reason: "receipt_count" }, `stuck-receipts-${now.toISOString().slice(0, 10)}`);
+    return null;
+  }
 }
 
 /**
