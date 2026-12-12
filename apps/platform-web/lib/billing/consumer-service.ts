@@ -215,6 +215,15 @@ export async function activateConsumerSetupCheckout(input: Readonly<{
   if (existing.length > 0) {
     return input.provider.retrieveSubscription(existing[0]!.stripeSubscriptionId);
   }
+  // The local projection can lag Stripe: a webhook retry can arrive after the
+  // subscription was created but before any event wrote it locally (a later
+  // step failed), and Stripe keeps the create idempotency key for only about
+  // 24 hours while it retries webhooks for days. Two setup sessions opened
+  // before either completed reach here too. Ask Stripe before creating, so a
+  // retry or a second session never starts a second billed subscription.
+  const providerCurrent = (await input.provider.listCustomerSubscriptions(mapping.stripeCustomerId))
+    .filter((subscription) => subscription.status !== "canceled" && subscription.status !== "incomplete_expired");
+  if (providerCurrent.length > 0) return providerCurrent[0]!;
   const checkoutHash = createHash("sha256").update(input.session.id).digest("hex");
   if (!await input.repository.hasCurrentCommercialAcceptance(mapping.ownerUserId, checkoutHash)) {
     throw new ConsumerBillingOperationError("commercial-consent-required");

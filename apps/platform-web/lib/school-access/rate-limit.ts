@@ -54,8 +54,28 @@ function compact(value: string | null, maximum: number): string {
  */
 export function schoolAccessRateLimitSubject(secret: string, ip: string): string {
   return createHmac("sha256", secret)
-    .update(`school-access\n${compact(ip, 128)}`)
+    .update(`school-access\n${networkBucket(compact(ip, 128))}`)
     .digest("hex");
+}
+
+/**
+ * The network a caller's address belongs to, for budgeting.
+ *
+ * An IPv4 address is its own bucket. An IPv6 address is reduced to its /64:
+ * one subscriber line or cloud host is routinely handed a whole /64, so keying
+ * on the full address gave a single attacker 2^64 fresh budgets. An
+ * IPv4-mapped IPv6 address (::ffff:a.b.c.d) is treated as the IPv4 address.
+ */
+export function networkBucket(ip: string): string {
+  const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(ip);
+  if (mapped && isIP(mapped[1]!) === 4) return mapped[1]!;
+  if (isIP(ip) !== 6) return ip;
+  const [head = "", tail = ""] = ip.toLowerCase().split("::", 2);
+  const left = head ? head.split(":") : [];
+  const right = ip.includes("::") ? (tail ? tail.split(":") : []) : [];
+  // An embedded IPv4 tail occupies the last two groups; a /64 never reaches it.
+  const groups = ip.includes("::") ? [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right] : left;
+  return `${groups.slice(0, 4).map((group) => group.replace(/^0+(?=.)/, "")).join(":")}::/64`;
 }
 
 async function subject(secret: string): Promise<string> {

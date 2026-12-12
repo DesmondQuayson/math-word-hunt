@@ -270,6 +270,91 @@ describe("consumer Setup Checkout and subscription activation", () => {
     }));
   });
 
+  it("reuses a live Stripe subscription the local projection has not recorded yet", async () => {
+    const deps = dependencies();
+    const createdAt = "2026-07-31T16:05:06.000Z";
+    const live = {
+      id: "sub_fixture777777",
+      customerId: deps.mapping.stripeCustomerId,
+      livemode: false,
+      status: "trialing" as const,
+      price,
+      quantity: 1,
+      currentPeriodStart: createdAt,
+      currentPeriodEnd: "2026-08-01T16:05:06.000Z",
+      cancelAtPeriodEnd: false,
+      canceledAt: null,
+      endedAt: null,
+      trialStart: createdAt,
+      trialEnd: "2026-08-01T16:05:06.000Z",
+      latestInvoiceId: null,
+      ownerUserId: USER_ID
+    };
+    const ended = { ...live, id: "sub_fixture000001", status: "canceled" as const };
+    (deps.provider.listCustomerSubscriptions as ReturnType<typeof vi.fn>).mockResolvedValue([ended, live]);
+    await expect(activateConsumerSetupCheckout({
+      session: {
+        id: "cs_fixture777777",
+        customerId: deps.mapping.stripeCustomerId,
+        ownerUserId: USER_ID,
+        status: "complete",
+        livemode: false,
+        url: null,
+        setupIntentId: "seti_fixture777777",
+        paymentMethodId: "pm_fixture777777"
+      },
+      eventCreatedAt: createdAt,
+      config,
+      ...deps
+    })).resolves.toEqual(live);
+    expect(deps.provider.listCustomerSubscriptions).toHaveBeenCalledWith(deps.mapping.stripeCustomerId);
+    expect(deps.provider.createSubscription).not.toHaveBeenCalled();
+    expect(deps.repository.claimTrial).not.toHaveBeenCalled();
+  });
+
+  it("still creates a subscription when Stripe holds only ended ones", async () => {
+    const deps = dependencies();
+    const createdAt = "2026-07-31T16:05:06.000Z";
+    const trialEnd = "2026-08-01T16:05:06.000Z";
+    const ended = {
+      id: "sub_fixture000002",
+      customerId: deps.mapping.stripeCustomerId,
+      livemode: false,
+      status: "incomplete_expired" as const,
+      price,
+      quantity: 1,
+      currentPeriodStart: createdAt,
+      currentPeriodEnd: trialEnd,
+      cancelAtPeriodEnd: false,
+      canceledAt: null,
+      endedAt: createdAt,
+      trialStart: null,
+      trialEnd: null,
+      latestInvoiceId: null,
+      ownerUserId: USER_ID
+    };
+    (deps.provider.listCustomerSubscriptions as ReturnType<typeof vi.fn>).mockResolvedValue([ended]);
+    (deps.provider.createSubscription as ReturnType<typeof vi.fn>).mockResolvedValue({
+      ...ended, id: "sub_fixture888888", status: "trialing", endedAt: null, trialStart: createdAt, trialEnd
+    });
+    await activateConsumerSetupCheckout({
+      session: {
+        id: "cs_fixture888888",
+        customerId: deps.mapping.stripeCustomerId,
+        ownerUserId: USER_ID,
+        status: "complete",
+        livemode: false,
+        url: null,
+        setupIntentId: "seti_fixture888888",
+        paymentMethodId: "pm_fixture888888"
+      },
+      eventCreatedAt: createdAt,
+      config,
+      ...deps
+    });
+    expect(deps.provider.createSubscription).toHaveBeenCalledOnce();
+  });
+
   it("rejects cross-account setup completion and Portal ownership conflicts", async () => {
     const deps = dependencies();
     await expect(activateConsumerSetupCheckout({

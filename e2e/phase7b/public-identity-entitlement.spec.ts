@@ -26,6 +26,12 @@ async function signIn(page: Page) {
   await page.getByRole("button", { name: "Sign in" }).click();
   // b13ce5e: a completed sign-in lands on Home (POST_AUTH_DESTINATION), not the account page.
   await expect(page).toHaveURL("/");
+  // The Supabase session cookies are HttpOnly: no page script (a tag manager tag, injected code)
+  // can read the access or refresh token.
+  const authCookies = (await page.context().cookies()).filter((cookie) => /^sb-.+-auth-token/.test(cookie.name));
+  expect(authCookies.length).toBeGreaterThan(0);
+  expect(authCookies.every((cookie) => cookie.httpOnly && cookie.sameSite === "Lax")).toBe(true);
+  expect(await page.evaluate(() => document.cookie)).not.toMatch(/sb-.+-auth-token/);
 }
 
 test.beforeAll(async () => {

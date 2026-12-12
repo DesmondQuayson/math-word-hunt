@@ -3,6 +3,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
+import { supabaseAuthCookieOptions } from "./cookie-options";
 import { createUncachedFetch } from "./fetch";
 import { getSupabasePublicConfig } from "./public-config";
 
@@ -19,6 +20,7 @@ export async function createServerSupabaseClient(options: Readonly<{ uncached?: 
 
   return createServerClient(config.url, config.publishableKey, {
     ...(options.uncached ? { global: { fetch: createUncachedFetch() } } : {}),
+    cookieOptions: supabaseAuthCookieOptions(),
     cookies: {
       getAll() {
         return cookieStore.getAll();

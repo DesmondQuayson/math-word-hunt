@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+import { supabaseAuthCookieOptions } from "./cookie-options";
 import { getSupabasePublicConfig } from "./public-config";
 import { isProductionPublicMode } from "@/lib/environment/production-public";
 
@@ -11,6 +12,7 @@ export async function refreshSupabaseSession(request: NextRequest) {
 
   let response = NextResponse.next({ request });
   const supabase = createServerClient(config.url, config.publishableKey, {
+    cookieOptions: supabaseAuthCookieOptions(),
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(cookiesToSet) {

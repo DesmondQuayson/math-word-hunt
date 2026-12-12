@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { schoolAccessRateLimitSubject } from "./rate-limit";
+import { networkBucket, schoolAccessRateLimitSubject } from "./rate-limit";
 
 describe("authorized-code rate-limit identity", () => {
   it("creates a stable keyed pseudonymous subject without retaining network data", () => {
@@ -15,6 +15,21 @@ describe("authorized-code rate-limit identity", () => {
     expect(first).toBe(schoolAccessRateLimitSubject(secret, "203.0.113.8"));
     expect(first).not.toContain("203.0.113.8");
     expect(first).not.toBe(schoolAccessRateLimitSubject(secret, "203.0.113.9"));
+  });
+
+  it("gives one IPv6 /64 a single budget, so rotating addresses inside it mints none", () => {
+    const secret = "school-access-session-test-secret-32-bytes-minimum";
+    expect(networkBucket("2001:db8:1:2:aaaa:bbbb:cccc:dddd")).toBe("2001:db8:1:2::/64");
+    expect(networkBucket("2001:0db8:0001:0002::1")).toBe("2001:db8:1:2::/64");
+    expect(networkBucket("2001:db8::1")).toBe("2001:db8:0:0::/64");
+    expect(networkBucket("::1")).toBe("0:0:0:0::/64");
+    expect(networkBucket("::ffff:203.0.113.8")).toBe("203.0.113.8");
+    expect(networkBucket("203.0.113.8")).toBe("203.0.113.8");
+    expect(networkBucket("unavailable")).toBe("unavailable");
+    expect(schoolAccessRateLimitSubject(secret, "2001:db8:1:2::1"))
+      .toBe(schoolAccessRateLimitSubject(secret, "2001:db8:1:2:ffff:ffff:ffff:ffff"));
+    expect(schoolAccessRateLimitSubject(secret, "2001:db8:1:2::1"))
+      .not.toBe(schoolAccessRateLimitSubject(secret, "2001:db8:1:3::1"));
   });
 
   it("takes no caller-controlled input, so a header change mints no new budget", () => {
