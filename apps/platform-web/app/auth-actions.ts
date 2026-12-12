@@ -7,6 +7,7 @@ import { rememberAdClickForAccount } from "@/lib/analytics/ad-attribution";
 import type { AuthFormState, EmailConfirmationState } from "@/lib/auth/form-state";
 import { POST_AUTH_DESTINATION, signUpDestination } from "@/lib/auth/access-intent";
 import { getAppBaseUrl, safeInternalRedirect } from "@/lib/auth/safe-redirect";
+import { isRecentRecoverySession } from "@/lib/auth/recovery-session";
 import { RESEND_COOLDOWN_SECONDS, providerResendWaitSeconds, resendCooldownMessage, resendCooldownRemaining } from "@/lib/email/resend-cooldown";
 import { getAuthEmailExperience } from "@/lib/email/server";
 import { isProductionPublicMode } from "@/lib/environment/production-public";
@@ -393,6 +394,14 @@ export async function updatePasswordAction(_previous: AuthFormState, formData: F
   if (!supabase) return unavailable;
   const { data } = await supabase.auth.getUser();
   if (!data.user) return { status: "error", message: "The recovery session is missing or expired. Request a new recovery message." };
+  // Only a recovery link may set a new password without the current one, and
+  // only for an hour after it was used (ON-03). An ordinary signed-in session,
+  // including a borrowed or stolen one, is refused before Supabase is asked.
+  const { data: claimsData } = await supabase.auth.getClaims();
+  if (!isRecentRecoverySession(claimsData?.claims)) {
+    await recordSecurityEvent("AUTHORIZATION_DENIED", { scope: "password-change", reason: "not-recent-recovery" });
+    return { status: "error", message: "For your security, a new password needs a recovery message from the last hour. Request a new recovery message." };
+  }
   const { error } = await supabase.auth.updateUser({ password });
   if (error) return { status: "error", message: "The password could not be updated. Request a new recovery message." };
 
@@ -410,17 +419,9 @@ export async function updatePasswordAction(_previous: AuthFormState, formData: F
   // that already controls the account and has no use for a rate limit.
   if (data.user.email) await clearConsumerAuthAttempts("sign-in", data.user.email);
 
-  // Containment. This action accepts any authenticated session, not only one
-  // that came from a recovery link, and it does not ask for the current
-  // password — so whoever holds a session can set a new one. Revoking every
-  // OTHER session means a stolen or borrowed session can no longer be turned
-  // into a permanent takeover that locks the real owner out: the moment a
-  // password changes, every other device is signed out.
-  //
-  // This is deliberately the containment half. Requiring re-authentication for a
-  // non-recovery change is the complete fix and is recorded as OWNER-GATED in
-  // the security debt register, because it alters the password-recovery journey
-  // and cannot be verified end to end without a live Supabase session.
+  // Containment, kept alongside the recovery-only check above: the moment a
+  // password changes, every other session is signed out, so a session that was
+  // open on another device cannot outlive the change.
   //
   // Best-effort AND bounded: a failure here must not strand a user whose
   // password already changed successfully, and neither must a slow provider.

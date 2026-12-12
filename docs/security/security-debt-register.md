@@ -171,29 +171,28 @@ asset means a takedown or correction cannot be propagated.
 
 ## Owner-gated
 
-### ON-03 — Password change accepts any session — OWNER-GATED
+### ON-03 — Password change accepts any session — RESOLVED IN APP; HOSTED SETTING OWNER-GATED
 
-`updatePasswordAction` accepts any authenticated session, not only one from a
-recovery link, and never asks for the current password. Whoever holds a session
-can set a new one — turning a borrowed or stolen session into a permanent
-takeover.
+**Application (2026-12-12 closeout):** `updatePasswordAction` now refuses any
+session whose `amr` claim lacks a `recovery` entry from the last hour
+(`lib/auth/recovery-session.ts`). The only password journey MathNexa offers is
+the recovery link, so no legitimate flow asks for the current password. Other
+sessions are still revoked on a successful change (containment kept).
 
-**Containment is shipped**: every *other* session is now revoked on a successful
-change, so the window closes the moment the password changes, and the event is
-recorded.
+**Direct API path:** a session holder can call `PUT /auth/v1/user` without the
+app. Supabase Auth (hosted v2.199.0) closes this with the email-provider setting
+"Require current password when updating" (`security_update_password_require_current_password`),
+which exempts recovery sessions. Tested on an isolated Auth server (v2.195.0,
+same code path): with it off, a password session changes the password directly;
+with it on, that is refused (`current_password_required`), a wrong current
+password is refused, the correct current password works, a PKCE recovery session
+still works, a used link and a reused PKCE code are refused, and expired or
+tampered tokens are refused. Enabling it in the dashboard is the owner's step
+(staging first, then production) after this release is live.
 
-**The complete fix requires an owner decision**, because it changes the password
-recovery journey and cannot be verified end to end without a live Supabase
-session. Two workable designs:
-
-1. Require the current password whenever the session is not a recovery session,
-   distinguishing the two from the session's `amr` claim.
-2. Have `/auth/callback` set a short-lived signed recovery-intent cookie when it
-   exchanges a recovery code, and require either that cookie or the current
-   password.
-
-Design 2 depends only on values this application controls and is the safer of the
-two to implement without live testing.
+Residual: a refreshed recovery session keeps its `recovery` claim, so Supabase
+itself exempts it for the session's lifetime; the app's one-hour window applies
+only to the app path.
 
 ### ON-12 — Security events have no read path — OWNER-GATED
 
