@@ -78,3 +78,89 @@ describe("subscription confirmation sending", () => {
     expect((await pending).outcome).toBe("failed");
   });
 });
+
+describe("sent once per subscription, beyond Resend's 24-hour key (B4)", () => {
+  // Resend as it behaves: a repeated Idempotency-Key is absorbed only within 24 hours.
+  function resend() {
+    const seen = new Map<string, number>();
+    const delivered: string[] = [];
+    const fetchImpl = vi.fn(async (_url: string, init: RequestInit) => {
+      const key = (init.headers as Record<string, string>)["Idempotency-Key"]!;
+      const at = seen.get(key);
+      if (at === undefined || Date.now() - at >= 24 * 60 * 60 * 1000) { seen.set(key, Date.now()); delivered.push(key); }
+      return new Response("{\"id\":\"e1\"}", { status: 200 });
+    });
+    return { fetchImpl, delivered };
+  }
+  // The billing_confirmation_emails table: one row per subscription, the insert is the claim.
+  function ledger(available = true) {
+    const rows = new Set<string>();
+    return {
+      rows,
+      claim: vi.fn(async (id: string, environment: string) => {
+        if (!available) return "unavailable" as const;
+        const key = `${environment}/${id}`;
+        if (rows.has(key)) return "already-sent" as const;
+        rows.add(key);
+        return "claimed" as const;
+      }),
+      release: vi.fn(async (id: string, environment: string) => { rows.delete(`${environment}/${id}`); })
+    };
+  }
+  const deliver = (provider: ReturnType<typeof resend>, store: ReturnType<typeof ledger>, fetchImpl?: typeof fetch) =>
+    sendSubscriptionConfirmationEmail({ ownerUserId: base.ownerUserId!, subscription: base, config, correlationId: "evt_test" }, {
+      fetch: fetchImpl ?? (provider.fetchImpl as unknown as typeof fetch), recipientFor: async () => "teacher@example.test", source: enabled,
+      claim: store.claim, release: store.release
+    });
+
+  it("does not send again when the same subscription is confirmed a day and more later", async () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date("2026-12-01T10:00:00.000Z"));
+      const provider = resend();
+      const store = ledger();
+      expect(await deliver(provider, store)).toBe("sent");
+      vi.setSystemTime(new Date("2026-12-02T10:30:00.000Z"));
+      expect(await deliver(provider, store)).toBe("skipped");
+      expect(provider.delivered).toHaveLength(1);
+      expect(provider.fetchImpl).toHaveBeenCalledTimes(1);
+      expect(store.claim).toHaveBeenCalledWith(base.id, "test");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("frees the claim when the provider refuses, so a later trigger can still send", async () => {
+    const provider = resend();
+    const store = ledger();
+    const refused = vi.fn(async () => new Response("no", { status: 422 })) as unknown as typeof fetch;
+    expect(await deliver(provider, store, refused)).toBe("failed");
+    expect(store.rows.size).toBe(0);
+    expect(await deliver(provider, store)).toBe("sent");
+    expect(store.rows.size).toBe(1);
+  });
+
+  it("keeps the claim after a timeout or network failure, when the provider may have sent it", async () => {
+    const provider = resend();
+    const store = ledger();
+    const down = vi.fn(async () => { throw new Error("network down"); }) as unknown as typeof fetch;
+    expect(await deliver(provider, store, down)).toBe("failed");
+    expect(store.release).not.toHaveBeenCalled();
+    expect(await deliver(provider, store)).toBe("skipped");
+  });
+
+  it("falls back to the Resend key alone when the claim store cannot be reached", async () => {
+    const provider = resend();
+    expect(await deliver(provider, ledger(false))).toBe("sent");
+    expect(provider.delivered).toHaveLength(1);
+  });
+
+  it("claims nothing while sending is off or there is no confirmed address", async () => {
+    const store = ledger();
+    await sendSubscriptionConfirmationEmail({ ownerUserId: base.ownerUserId!, subscription: base, config, correlationId: "evt_test" },
+      { fetch: vi.fn() as unknown as typeof fetch, recipientFor: async () => "teacher@example.test", source: {}, claim: store.claim, release: store.release });
+    await sendSubscriptionConfirmationEmail({ ownerUserId: base.ownerUserId!, subscription: base, config, correlationId: "evt_test" },
+      { fetch: vi.fn() as unknown as typeof fetch, recipientFor: async () => null, source: enabled, claim: store.claim, release: store.release });
+    expect(store.claim).not.toHaveBeenCalled();
+  });
+});

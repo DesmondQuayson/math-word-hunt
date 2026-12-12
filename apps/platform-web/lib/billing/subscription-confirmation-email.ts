@@ -11,9 +11,14 @@ import { renderSubscriptionConfirmation, type ConfirmationKind } from "./subscri
  *
  * Off unless MVH_BILLING_EMAILS=enabled and a Resend key is present. Sending
  * never throws and never changes billing or access: a failure is logged
- * (without the address) and the subscription carries on. Resend's
- * Idempotency-Key, derived from the subscription id, makes a retried webhook
- * send nothing new.
+ * (without the address) and the subscription carries on.
+ *
+ * Sent once per subscription, twice over: a durable claim in
+ * billing_confirmation_emails (one row per subscription, inserted just before
+ * the send) stops a trigger arriving days later, and Resend's Idempotency-Key,
+ * derived from the subscription id, stops a concurrent duplicate within its 24
+ * hours. If the claim store cannot be reached the send relies on the key alone,
+ * exactly as before the store existed.
  */
 
 export const RESEND_API_BASE_URL = "https://api.resend.com";
@@ -51,11 +56,48 @@ export function confirmationKind(subscription: ConsumerBillingSubscription): Con
 
 export type ConfirmationOutcome = "sent" | "skipped" | "failed";
 
+/**
+ * "claimed": this call owns the one send. "already-sent": another call claimed
+ * it earlier. "unavailable": the store could not be asked.
+ */
+export type ConfirmationClaim = "claimed" | "already-sent" | "unavailable";
+
 type Dependencies = Readonly<{
   fetch: typeof fetch;
   recipientFor: (ownerUserId: string) => Promise<string | null>;
+  claim: (subscriptionId: string, environment: string) => Promise<ConfirmationClaim>;
+  release: (subscriptionId: string, environment: string) => Promise<void>;
   source: Source;
 }>;
+
+async function defaultClaim(subscriptionId: string, environment: string): Promise<ConfirmationClaim> {
+  try {
+    const { createServiceSupabaseClient } = await import("@/lib/supabase/service");
+    const client = createServiceSupabaseClient();
+    if (!client) return "unavailable";
+    const { data, error } = await client
+      .from("billing_confirmation_emails")
+      .upsert({ stripe_environment: environment, stripe_subscription_id: subscriptionId },
+        { onConflict: "stripe_environment,stripe_subscription_id", ignoreDuplicates: true })
+      .select("stripe_subscription_id");
+    if (error || !Array.isArray(data)) return "unavailable";
+    return data.length === 1 ? "claimed" : "already-sent";
+  } catch {
+    return "unavailable";
+  }
+}
+
+async function defaultRelease(subscriptionId: string, environment: string): Promise<void> {
+  try {
+    const { createServiceSupabaseClient } = await import("@/lib/supabase/service");
+    const client = createServiceSupabaseClient();
+    if (!client) return;
+    await client.from("billing_confirmation_emails").delete()
+      .eq("stripe_environment", environment).eq("stripe_subscription_id", subscriptionId);
+  } catch {
+    // A claim that cannot be released only means no second attempt is made.
+  }
+}
 
 async function defaultRecipient(ownerUserId: string): Promise<string | null> {
   const { createServiceSupabaseClient } = await import("@/lib/supabase/service");
@@ -70,7 +112,9 @@ export async function sendSubscriptionConfirmationEmail(
   input: Readonly<{ ownerUserId: string; subscription: ConsumerBillingSubscription; config: ConsumerBillingConfiguration; correlationId: string }>,
   dependencies: Partial<Dependencies> = {}
 ): Promise<ConfirmationOutcome> {
-  const deps: Dependencies = { fetch: globalThis.fetch.bind(globalThis), recipientFor: defaultRecipient, source: process.env, ...dependencies };
+  const deps: Dependencies = {
+    fetch: globalThis.fetch.bind(globalThis), recipientFor: defaultRecipient, claim: defaultClaim, release: defaultRelease, source: process.env, ...dependencies
+  };
   const subscriptionSuffix = redactProviderReference(input.subscription.id);
   const report = (outcome: ConfirmationOutcome, reason: string, kind: ConfirmationKind | null) => {
     emitBillingLifecycleEvent(outcome === "sent" ? "CONFIRMATION_EMAIL_SENT" : outcome === "skipped" ? "CONFIRMATION_EMAIL_SKIPPED" : "CONFIRMATION_EMAIL_FAILED",
@@ -92,6 +136,9 @@ export async function sendSubscriptionConfirmationEmail(
       supportEmail: input.config.supportEmail
     });
     if (!message) return report("failed", "render-refused", kind);
+    const environment = input.config.stripeMode === "live" ? "live" : "test";
+    const claim = await deps.claim(input.subscription.id, environment);
+    if (claim === "already-sent") return report("skipped", "already-sent", kind);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
     try {
@@ -112,7 +159,11 @@ export async function sendSubscriptionConfirmationEmail(
           html: message.html
         })
       });
-      return response.ok ? report("sent", "accepted", kind) : report("failed", `provider-${response.status}`, kind);
+      if (response.ok) return report("sent", "accepted", kind);
+      // Refused outright, so nothing was sent: free the claim for a later trigger.
+      // A timeout keeps it, because the provider may have sent the message.
+      if (claim === "claimed") await deps.release(input.subscription.id, environment);
+      return report("failed", `provider-${response.status}`, kind);
     } finally {
       clearTimeout(timer);
     }
