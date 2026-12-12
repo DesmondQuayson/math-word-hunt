@@ -34,10 +34,12 @@ jobs:
       branch: ${{ steps.apply.outputs.branch }}
       head: ${{ steps.push.outputs.head }}
     steps:
+      # The write token is not left in .git/config while npm install, typecheck,
+      # lint and build run; only the push step below receives it.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
-          persist-credentials: true
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
@@ -71,13 +73,17 @@ jobs:
           git checkout -- apps/platform-web/next-env.d.ts 2>/dev/null || true
       - name: Push candidate branch (Vercel builds the staging preview)
         id: push
+        env:
+          PUSH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "mathnexa-publish"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "${{ steps.apply.outputs.branch }}"
           git add apps/platform-web/app/about/page.tsx apps/platform-web/app/online-math-prep/page.tsx
           git commit -m "content(seo): reviewed copy $(node -e "console.log(require('/tmp/publish-plan.json').draftSha256.slice(0,12))") (${{ inputs.mode }})" -m "Request $(node -e "console.log(require('/tmp/publish-plan.json').requestId)"); proposals proposal:manual:grade-range-scope, proposal:manual:showme-relationship."
-          git push origin "HEAD:refs/heads/${{ steps.apply.outputs.branch }}"
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH_HEADER"
+          git -c "http.https://github.com/.extraheader=$AUTH_HEADER" push origin "HEAD:refs/heads/${{ steps.apply.outputs.branch }}"
           echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
