@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { rememberAdClickForAccount } from "@/lib/analytics/ad-attribution";
+import { rememberCampaignForAccount } from "@/lib/analytics/campaign-attribution";
 import { resolveTeacherContext } from "@/lib/auth/teacher-context";
 import { authorizeOwnedCapability } from "@/lib/capabilities/server";
 import { parseCheckoutIntent } from "@/lib/billing/contracts";
@@ -42,6 +43,7 @@ async function startConsumerCheckout(formData: FormData) {
     // Checkout, whatever the provider then answers. Never throws; the first
     // click wins.
     await rememberAdClickForAccount(context.userId, "checkout");
+    await rememberCampaignForAccount(context.userId, "checkout");
     const result = await createConsumerSetupCheckout({
       context,
       config,

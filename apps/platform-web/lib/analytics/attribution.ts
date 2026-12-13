@@ -132,8 +132,12 @@ export function classifyEntrySource(search: string, referrer: string, ownHost: s
     params = new URLSearchParams();
   }
   if (["gclid", "gbraid", "wbraid"].some((key) => (params.get(key) ?? "").trim().length > 0)) return "google-ads";
-  const campaign = CAMPAIGN_SOURCES[(params.get("utm_source") ?? "").trim().toLowerCase()];
-  return campaign ?? classifyReferrer(referrer, ownHost);
+  return campaignSourceClass(params.get("utm_source") ?? "") ?? classifyReferrer(referrer, ownHost);
+}
+
+/** The source class a campaign tag (utm_source) names, or null for any other value. */
+export function campaignSourceClass(utmSource: string): SourceClass | null {
+  return Object.hasOwn(CAMPAIGN_SOURCES, utmSource.trim().toLowerCase()) ? CAMPAIGN_SOURCES[utmSource.trim().toLowerCase()]! : null;
 }
 
 export function isSourceClass(value: unknown): value is SourceClass {

@@ -1,4 +1,4 @@
-import { FUNNEL_PERIODS, type FunnelMetric, type FunnelSummary, type SubscriberFunnelSnapshot } from "@/lib/admin/subscriber-funnel-model";
+import { FUNNEL_PERIODS, type FunnelCampaignReport, type FunnelMetric, type FunnelSummary, type SubscriberFunnelSnapshot } from "@/lib/admin/subscriber-funnel-model";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const formatValue = (value: number | null, format?: "count" | "usd") => value === null ? "Not recorded" : format === "usd" ? usd.format(value / 100) : value.toLocaleString("en-US");
@@ -29,6 +29,28 @@ function PeriodForm({ snapshot }: Readonly<{ snapshot: SubscriberFunnelSnapshot 
     <label>Through (custom)<input name="to" type="date" defaultValue={period.toDate} /></label>
     <button className="admin-secondary-action" type="submit">Show</button>
   </form>;
+}
+
+const SOURCE_LABELS: Readonly<Record<string, string>> = { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", pinterest: "Pinterest", reddit: "Reddit", linkedin: "LinkedIn", x: "X" };
+
+function CampaignTable({ report }: Readonly<{ report: FunnelCampaignReport }>) {
+  const cell = (value: number | null) => formatValue(value);
+  return <section aria-labelledby="funnel-campaigns">
+    <div className="admin-section-heading"><div><p className="admin-eyebrow">Tagged social posts (utm_campaign)</p><h2 id="funnel-campaigns">Social campaigns</h2></div></div>
+    {report.state === "partial" ? <div className="admin-state-banner admin-state-danger" role="alert">Some campaign records could not be read, so those columns say Not recorded. Nothing has been estimated.</div> : null}
+    {report.rows.length === 0
+      ? <p className="admin-funnel-glance-note">No landings or accounts from a tagged post in this period.</p>
+      : <div className="admin-table-scroll"><table className="admin-resource-table admin-funnel-summary-table" aria-labelledby="funnel-campaigns">
+        <thead><tr>
+          <th scope="col">Campaign</th><th scope="col">Content</th><th scope="col">Source</th><th scope="col">Landings</th>
+          <th scope="col">Accounts created</th><th scope="col">Emails confirmed</th><th scope="col">Trials started</th><th scope="col">First payments</th>
+        </tr></thead>
+        <tbody>{report.rows.map((row) => <tr key={`${row.source}-${row.campaign}-${row.content ?? ""}`} data-campaign-row={row.campaign}>
+          <th scope="row">{row.campaign}</th><td>{row.content ?? "—"}</td><td>{SOURCE_LABELS[row.source] ?? row.source}</td><td>{cell(row.landings)}</td>
+          <td>{cell(row.accounts)}</td><td>{cell(row.confirmed)}</td><td>{cell(row.trials)}</td><td>{cell(row.firstPayments)}</td>
+        </tr>)}</tbody>
+      </table></div>}
+  </section>;
 }
 
 function MetricGroup({ id, eyebrow, title, metrics }: Readonly<{ id: string; eyebrow: string; title: string; metrics: readonly FunnelMetric[] }>) {
@@ -69,6 +91,7 @@ export function AdminSubscriberFunnel({ snapshot }: Readonly<{ snapshot: Subscri
     <MetricGroup id="funnel-payments" eyebrow="Step 3" title="Payments" metrics={snapshot.payments} />
     <MetricGroup id="funnel-current" eyebrow="Now" title="Subscriptions right now" metrics={snapshot.current} />
     <MetricGroup id="funnel-sources" eyebrow="Where they came from" title="Sources" metrics={snapshot.sources} />
+    {snapshot.campaigns.state !== "off" ? <CampaignTable report={snapshot.campaigns} /> : null}
     <section aria-labelledby="funnel-rates">
       <div className="admin-section-heading"><div><p className="admin-eyebrow">Accounts created in this period</p><h2 id="funnel-rates">Conversion rates</h2></div></div>
       <div className="admin-metric-grid">{snapshot.rates.map((rate) => <article className="admin-metric" key={rate.key}>
