@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { HomeFooterSocial } from "@/components/home-footer-social";
 import { Container } from "@/components/layout/container";
 import { isProductionPublicMode } from "@/lib/environment/production-public";
 import { isProductionPlatformMode } from "@/lib/environment/production-platform";
@@ -53,6 +54,7 @@ function PlatformFooter({ legalLabels }: Readonly<{ legalLabels: ReadonlyMap<str
         <p className="footer-attribution">
           Author: Desmond Quayson · Contact: <a href="mailto:quaysondesmond@yahoo.com">quaysondesmond@yahoo.com</a>
         </p>
+        <HomeFooterSocial />
         <p className="footer-copyright">© {new Date().getFullYear()} MathNexa</p>
       </Container>
     </footer>
