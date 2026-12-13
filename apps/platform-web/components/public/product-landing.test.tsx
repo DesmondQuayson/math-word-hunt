@@ -224,7 +224,7 @@ describe("public product pages", () => {
     expect(screen.getByRole("link", { name: "Play for free" }).getAttribute("href")).toBe("/games/math-tug-of-war/play");
     const modes = within(screen.getByRole("region", { name: "Three ways to play" })).getAllByRole("listitem").map((item) => item.querySelector("strong")?.textContent);
     expect(modes).toEqual(["VS Robot", "Two Teams", "Online Match"]);
-    expect(screen.getByText(/shares its 5-character code/)).toBeTruthy();
+    expect(within(screen.getByRole("region", { name: "Three ways to play" })).getByText(/shares its 5-character code/)).toBeTruthy();
     expect(screen.getByText("The first side to pull the rope 7 steps from the center wins.")).toBeTruthy();
     const skills = within(screen.getByRole("region", { name: "Six skills to choose from" })).getAllByRole("listitem").map((item) => item.querySelector("strong")?.textContent);
     expect(skills).toEqual(["Addition", "Subtraction", "Multiplication", "Addition & Subtraction of Integers", "Opposite of Integers", "Absolute Value"]);
@@ -232,6 +232,26 @@ describe("public product pages", () => {
     const access = screen.getByRole("region", { name: "How to get access" });
     expect(access.textContent).toContain("You do not need a trial or subscription to play it.");
     expect(access.textContent).not.toContain("$5.99");
+  });
+
+  it("Math Tug of War answers the questions people search with, from the game's own rules", async () => {
+    await renderPage(MathTugOfWarPage);
+    expect(screen.getByText(/Free to play online with a free MathNexa account: no trial or payment needed\./)).toBeTruthy();
+    const questions = screen.getByRole("region", { name: "Questions teachers ask" });
+    expect(within(questions).getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      "Is Math Tug of War free?",
+      "Do students need their own accounts?",
+      "Can two players play online?",
+      "Which skills does it practice?",
+      "Does it work on a smart board, tablet or phone?",
+      "Is there more practice after the game?"
+    ]);
+    expect(questions.textContent).toContain("You do not need a trial, a subscription or a payment method to play.");
+    expect(questions.textContent).toContain("shares its 5-character code");
+    expect(questions.textContent).toContain("Each room holds two players.");
+    // The only price on the page is the subscription bridge, from the shared commercial policy.
+    expect(questions.textContent).toContain("a free 24-hour trial, then $5.99 USD a month until you cancel.");
+    expect(within(questions).getByRole("link", { name: "Online Math Prep" }).getAttribute("href")).toBe("/online-math-prep");
   });
 
   it("the PDF pages list the live grades and topics, and claim answer keys only when every PDF has one", async () => {
