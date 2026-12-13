@@ -16,7 +16,8 @@ param(
 #   -Stage migrate   dry run, then apply 20261213100000 and verify it
 #   -Stage verify    read-only: RLS, grants, function security, trigger
 #   -Stage smoke     every database rule with one synthetic account; everything created is deleted
-#   -Stage review    real browsers against -Origin, -ExpectFlag off or on (synthetic accounts, deleted)
+#   -Stage review    real browsers against -Origin, -ExpectFlag off or on (synthetic accounts, deleted),
+#                    then the clean stage removes the landing rows it created and checks nothing is left
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/invoke-campaign-attribution-staging.ps1 -Stage identify
 $ErrorActionPreference = 'Stop'
@@ -31,7 +32,7 @@ function Open-SecureValue {
 }
 $stagingNames = switch ($Stage) {
   'smoke' { @('SUPABASE_DB_PASSWORD', 'SUPABASE_SECRET_KEY', 'SUPABASE_PUBLISHABLE_KEY') }
-  'review' { @('SUPABASE_SECRET_KEY', 'SUPABASE_PUBLISHABLE_KEY', 'VERCEL_AUTOMATION_BYPASS_SECRET') }
+  'review' { @('SUPABASE_SECRET_KEY', 'SUPABASE_PUBLISHABLE_KEY', 'VERCEL_AUTOMATION_BYPASS_SECRET', 'SUPABASE_DB_PASSWORD') }
   default { @('SUPABASE_DB_PASSWORD') }
 }
 $vault = Import-Clixml -LiteralPath $VaultPath
@@ -53,7 +54,12 @@ try {
     $env:REVIEW_PROJECTS = $Projects
     $env:EVIDENCE_DIR = $EvidenceDir
     & node --no-warnings scripts/review-campaign-attribution-staging.mjs
-    exit $LASTEXITCODE
+    $reviewExit = $LASTEXITCODE
+    # Remove the landing rows the review created (and any left by an earlier run), then check.
+    & node --no-warnings scripts/run-campaign-attribution-migration.mjs '--target=staging' '--stage=clean'
+    $cleanExit = $LASTEXITCODE
+    if ($reviewExit -ne 0) { exit $reviewExit }
+    exit $cleanExit
   }
   & node --no-warnings scripts/run-campaign-attribution-migration.mjs '--target=staging' "--stage=$Stage"
   exit $LASTEXITCODE

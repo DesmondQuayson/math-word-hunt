@@ -271,12 +271,11 @@ try {
   }
   const leftUsers = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
   evidence.syntheticAccountsLeft = (leftUsers.data?.users ?? []).filter((user) => user.email?.startsWith(`campaign-review-${run}-`)).length;
-  const cleared = await admin.from("campaign_landing_counts").delete().like("campaign", `review\\_${run}%`).select("campaign");
-  evidence.landingRowsRemoved = cleared.error ? (flag === "off" ? "table not present or nothing to remove" : `error: ${cleared.error.message}`) : (cleared.data ?? []).length;
-  const leftRows = await admin.from("campaign_landing_counts").select("campaign", { count: "exact", head: true }).like("campaign", `review\\_${run}%`);
-  evidence.landingRowsLeft = leftRows.error ? null : leftRows.count;
+  // The service role may only read the counts (by design); the launcher removes this run's
+  // landing rows afterwards through the database connection (--stage=clean) and checks it.
+  const rows = await admin.from("campaign_landing_counts").select("campaign", { count: "exact", head: true }).like("campaign", `review\\_${run}%`);
+  evidence.landingRowsForCleanStage = rows.error ? null : rows.count;
   if (evidence.syntheticAccountsLeft !== 0) failures.push("synthetic accounts left behind");
-  if (flag === "on" && evidence.landingRowsLeft !== 0) failures.push("landing rows left behind");
   exitCode = failures.length === 0 ? 0 : 1;
 } catch (error) {
   failures.push(redact(error instanceof Error ? error.message : String(error)).split("\n")[0]);

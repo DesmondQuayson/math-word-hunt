@@ -19,6 +19,9 @@
  *   --stage=smoke     STAGING ONLY: every rule through the service and browser keys
  *                     with one synthetic account; everything created is deleted and
  *                     the deletion is checked.
+ *   --stage=clean     STAGING ONLY: deletes landing rows under the synthetic review_ and
+ *                     smoke_ prefixes (the service role may not delete them) and checks
+ *                     that no synthetic row or account is left.
  *   --stage=check     non-mutating behaviour (production): invalid input refused
  *                     before any write, the browser key refused, row counts unchanged.
  *
@@ -85,7 +88,7 @@ if (target === "staging") {
   secrets.push(ref);
   [passwordName, secretKeyName, publishableKeyName] = ["SUPABASE_PRODUCTION_DB_PASSWORD", "SUPABASE_PRODUCTION_SECRET_KEY", "SUPABASE_PRODUCTION_PUBLISHABLE_KEY"];
   evidence.project = "[production ref]";
-  check(stage !== "smoke", "refusing: the write smoke runs on staging only");
+  check(stage !== "smoke" && stage !== "clean", `refusing: the ${stage} stage runs on staging only`);
 }
 
 function cli(commandArgs, workdir) {
@@ -309,6 +312,20 @@ async function smoke() {
   check(Object.values(results.leftAfterCleanup).every((value) => value === 0), "smoke-cleanup-incomplete");
 }
 
+// STAGING ONLY: removes what the smoke and browser review created. The service role
+// may not delete these rows (by design), so this goes through the database
+// connection, and only rows under the synthetic prefixes are touched.
+async function clean() {
+  const sql = querier(connect());
+  const removed = sql(`with gone as (delete from public.campaign_landing_counts where campaign like 'review\\_%' escape '\\' or campaign like 'smoke\\_%' escape '\\' returning 1) select count(*)::int as n from gone`)[0].n;
+  const left = sql(`select
+    (select count(*) from public.campaign_landing_counts where campaign like 'review\\_%' escape '\\' or campaign like 'smoke\\_%' escape '\\')::int as landings,
+    (select count(*) from public.social_campaign_attributions where campaign like 'review\\_%' escape '\\' or campaign like 'smoke\\_%' escape '\\')::int as attributions,
+    (select count(*) from auth.users where email like 'campaign-review-%@example.invalid' or email like 'campaign-smoke-%@example.invalid')::int as users`)[0];
+  evidence.clean = { removedLandingRows: removed, left };
+  check(Object.values(left).every((value) => value === 0), "synthetic-rows-left");
+}
+
 async function checkStage() {
   const sql = querier(connect());
   check(Object.values(objectState(sql)).every(Boolean), "objects-missing");
@@ -329,7 +346,7 @@ async function checkStage() {
   if (browser) check(results.browserReadRefused && results.browserCallsRefused, "browser-check-wrong");
 }
 
-const stages = { identify, migrate, verify, smoke, check: checkStage };
+const stages = { identify, migrate, verify, smoke, clean, check: checkStage };
 try {
   check(stages[stage], `unknown-stage:${stage}`);
   await stages[stage]();
