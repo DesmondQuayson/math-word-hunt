@@ -146,7 +146,31 @@ export type FunnelInput = Readonly<{
   webAnalytics: "not-enabled" | "enabled";
   /** Accounts that arrived from a Google Ads click (kept at sign-up or checkout); null when unreadable. */
   adClickAccounts: ReadonlySet<string> | null;
+  /**
+   * Social campaign attribution (MVH_CAMPAIGN_ATTRIBUTION). Absent or null when
+   * the feature is off; inside, null means that record could not be read.
+   */
+  campaigns?: FunnelCampaignInput | null;
 }>;
+
+export type FunnelCampaignKey = Readonly<{ source: string; campaign: string; content: string | null }>;
+export type FunnelCampaignAttribution = FunnelCampaignKey & Readonly<{ ownerId: string }>;
+/** Aggregate landings for one post on one US Central calendar day. */
+export type FunnelCampaignLanding = FunnelCampaignKey & Readonly<{ day: string; landings: number }>;
+export type FunnelCampaignInput = Readonly<{
+  attributions: readonly FunnelCampaignAttribution[] | null;
+  landings: readonly FunnelCampaignLanding[] | null;
+}>;
+export type FunnelCampaignRow = FunnelCampaignKey & Readonly<{
+  /** Landings counted for the post in this period; null when the counts could not be read. */
+  landings: number | null;
+  accounts: number | null;
+  confirmed: number | null;
+  trials: number | null;
+  /** Null when first payments are not recorded for this period or the attributions could not be read. */
+  firstPayments: number | null;
+}>;
+export type FunnelCampaignReport = Readonly<{ state: "off" | "ready" | "partial"; rows: readonly FunnelCampaignRow[] }>;
 
 export type FunnelMetric = Readonly<{ key: string; label: string; value: number | null; detail: string; format?: "count" | "usd" }>;
 export type FunnelRate = Readonly<{ key: string; label: string; numerator: number; denominator: number; percent: number | null }>;
@@ -161,6 +185,8 @@ export type SubscriberFunnelSnapshot = Readonly<{
   payments: readonly FunnelMetric[];
   current: readonly FunnelMetric[];
   sources: readonly FunnelMetric[];
+  /** Per-post counts from social campaign attribution; state "off" when the feature is not enabled. */
+  campaigns: FunnelCampaignReport;
   rates: readonly FunnelRate[];
   notes: readonly string[];
   /** Key counts for today, the last 7 days, this month and lifetime side by side; null when not computed. */
@@ -181,6 +207,57 @@ const time = (iso: string | null | undefined) => (iso ? Date.parse(iso) : Number
 export function hasRealPaymentEvidence(subscription: FunnelSubscription): boolean {
   if (subscription.trialEnd === null) return subscription.firstPaidAt !== null;
   return subscription.lastPaidAt !== null && time(subscription.lastPaidAt) >= time(subscription.trialEnd);
+}
+
+const campaignKey = (key: FunnelCampaignKey) => `${key.source}\u0000${key.campaign}\u0000${key.content ?? ""}`;
+
+/**
+ * Per-post counts for the period: landings from the aggregate daily counts,
+ * and accounts, confirmations, trials and first payments of genuine accounts
+ * whose first kept campaign is that post. Newest campaign names first.
+ */
+export function computeCampaignReport(
+  input: FunnelCampaignInput | null | undefined,
+  period: FunnelPeriod,
+  genuineAccounts: readonly FunnelAccount[],
+  firstPaymentIds: ReadonlySet<string> | null
+): FunnelCampaignReport {
+  if (!input) return Object.freeze({ state: "off", rows: Object.freeze([]) });
+  const start = period.startIso ? time(period.startIso) : Number.NEGATIVE_INFINITY;
+  const end = time(period.endIso);
+  const inPeriod = (iso: string | null | undefined) => { const value = time(iso); return Number.isFinite(value) && value >= start && value < end; };
+  const dayInPeriod = (day: string) => (period.fromDate === null || day >= period.fromDate) && day <= period.toDate;
+  const keys = new Map<string, FunnelCampaignKey>();
+  const landings = new Map<string, number>();
+  for (const row of input.landings ?? []) {
+    if (!dayInPeriod(row.day)) continue;
+    const key = campaignKey(row);
+    keys.set(key, { source: row.source, campaign: row.campaign, content: row.content || null });
+    landings.set(key, (landings.get(key) ?? 0) + row.landings);
+  }
+  const byOwner = new Map<string, string>();
+  for (const row of input.attributions ?? []) {
+    const key = campaignKey(row);
+    byOwner.set(row.ownerId, key);
+    if (!keys.has(key)) keys.set(key, { source: row.source, campaign: row.campaign, content: row.content });
+  }
+  const count = (key: string, predicate: (account: FunnelAccount) => boolean) =>
+    input.attributions === null ? null : genuineAccounts.filter((account) => byOwner.get(account.id) === key && predicate(account)).length;
+  const rows = [...keys.entries()].map(([key, value]): FunnelCampaignRow => ({
+    ...value,
+    landings: input.landings === null ? null : landings.get(key) ?? 0,
+    accounts: count(key, (account) => inPeriod(account.createdAt)),
+    confirmed: count(key, (account) => inPeriod(account.emailConfirmedAt)),
+    trials: count(key, (account) => inPeriod(account.trialRedeemedAt)),
+    firstPayments: input.attributions === null || firstPaymentIds === null
+      ? null
+      : [...firstPaymentIds].filter((id) => byOwner.get(id) === key).length
+  })).filter((row) => [row.landings, row.accounts, row.confirmed, row.trials, row.firstPayments].some((value) => value !== null && value > 0));
+  rows.sort((a, b) => b.campaign.localeCompare(a.campaign) || a.source.localeCompare(b.source) || (a.content ?? "").localeCompare(b.content ?? ""));
+  return Object.freeze({
+    state: input.attributions === null || input.landings === null ? "partial" : "ready",
+    rows: Object.freeze(rows.map((row) => Object.freeze(row)))
+  });
 }
 
 function failedAttempt(invoice: FunnelInvoice): boolean {
@@ -290,6 +367,8 @@ export function computeSubscriberFunnel(input: FunnelInput, period: FunnelPeriod
   if (Number.isFinite(logStart)) notes.push(`The server conversion log has recorded first charges above $0 since ${new Date(logStart).toISOString().slice(0, 10)}.`);
   notes.push("School access codes open MathNexa in one browser without an account and keep no record, so school-code users are not counted anywhere here and never as subscribers.");
   if (cohort.length > 0 && cohort.length < 20) notes.push(`Rates are based on ${cohort.length} new account${cohort.length === 1 ? "" : "s"}; small numbers swing widely.`);
+  const campaigns = computeCampaignReport(input.campaigns, period, accounts, firstPaymentIds);
+  if (campaigns.state !== "off") notes.push("Social campaigns: a landing is counted once per browser, post and day, and only where measurement is allowed (visitors in the United States without Global Privacy Control who did not turn it off), so landings are fewer than the platform's views. Each account counts for the first post it arrived from and kept at sign-up or Checkout.");
 
   const notRecorded = (key: string, label: string, detail: string): FunnelMetric => ({ key, label, value: null, detail });
   return Object.freeze({
@@ -330,8 +409,15 @@ export function computeSubscriberFunnel(input: FunnelInput, period: FunnelPeriod
       { key: "ads-accounts", label: "Accounts from a Google Ads click", value: cohort.filter((account) => input.adClickAccounts!.has(account.id)).length, detail: `of ${cohort.length} accounts created; Search and Performance Max are split in Google Ads` },
       { key: "ads-trials", label: "Trials from a Google Ads click", value: accounts.filter((account) => inPeriod(account.trialRedeemedAt) && input.adClickAccounts!.has(account.id)).length, detail: "Trials started by accounts that arrived from an ad" },
       { key: "ads-first-payments", label: "First payments from a Google Ads click", value: firstPaymentIds === null ? null : [...firstPaymentIds].filter((id) => input.adClickAccounts!.has(id)).length, detail: firstPaymentIds === null ? "Not recorded for this period" : "Genuine first payments by accounts that arrived from an ad" },
-      notRecorded("other-sources", "Facebook, TikTok, YouTube, search, direct, referral", input.webAnalytics === "enabled" ? "Sign-up and checkout sources are in Vercel Web Analytics (events sign_up_submitted and trial_checkout_submitted)" : "Not recorded: needs Web Analytics")
+      ...(campaigns.state === "off" ? [] : [{
+        key: "campaign-accounts",
+        label: "Accounts from a tagged social post",
+        value: input.campaigns?.attributions ? ((owners) => cohort.filter((account) => owners.has(account.id)).length)(new Set(input.campaigns.attributions.map((row) => row.ownerId))) : null,
+        detail: input.campaigns?.attributions ? `of ${cohort.length} accounts created; per post in Social campaigns below` : "The campaign records could not be read"
+      }]),
+      notRecorded("other-sources", campaigns.state === "off" ? "Facebook, TikTok, YouTube, search, direct, referral" : "Search, direct, referral and untagged social", input.webAnalytics === "enabled" ? "Sign-up and checkout sources are in Vercel Web Analytics (events sign_up_submitted and trial_checkout_submitted)" : "Not recorded: needs Web Analytics")
     ]),
+    campaigns,
     current: Object.freeze([
       { key: "active-trials", label: "Trials running now", value: subscriptions.filter((row) => row.status === "trialing").length, detail: "Right now, whatever the period" },
       { key: "active-paid", label: "Active paid subscriptions", value: subscriptions.filter((row) => row.status === "active").length, detail: "Right now; includes any set to cancel at the end of the month" },

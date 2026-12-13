@@ -7,7 +7,10 @@ import {
   isAdMeasurementAllowedForRequest
 } from "@/lib/analytics/ad-attribution";
 import { AD_CHOICE_COOKIE, AD_CLICK_COOKIE, readAdClickIdentifiers } from "@/lib/analytics/ad-measurement";
+import { campaignCookieOptions, forgetCampaignForAccount } from "@/lib/analytics/campaign-attribution";
+import { CAMPAIGN_COOKIE } from "@/lib/analytics/campaign-measurement";
 import { isProductionPlatformMode } from "@/lib/environment/production-platform";
+import { isSameOriginRequest as sameOrigin } from "@/lib/http/same-origin";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
@@ -15,24 +18,6 @@ export const dynamic = "force-dynamic";
 
 const NO_STORE = { "Cache-Control": "no-store" };
 const MAX_BODY_BYTES = 2048;
-
-/**
- * Only the page itself may call this. Browsers send Sec-Fetch-Site on every
- * fetch; where it is missing, the Origin header must name this host. A
- * cross-site page therefore cannot plant or clear a visitor's ad click.
- */
-function sameOrigin(request: Request): boolean {
-  const fetchSite = request.headers.get("sec-fetch-site");
-  if (fetchSite !== null) return fetchSite === "same-origin";
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
-  if (!origin || !host) return false;
-  try {
-    return new URL(origin).host === host;
-  } catch {
-    return false;
-  }
-}
 
 const done = () => new Response(null, { status: 204, headers: NO_STORE });
 
@@ -68,18 +53,19 @@ export async function POST(request: Request) {
 
 /**
  * The visitor turned ad measurement off on the Privacy page: clear the click
- * held in this browser and, when they are signed in, the one kept with their
- * account.
+ * and the social campaign held in this browser and, when they are signed in,
+ * the ones kept with their account.
  */
 export async function DELETE(request: Request) {
   if (!isProductionPlatformMode()) return Response.json({ error: "not-found" }, { status: 404, headers: NO_STORE });
   if (!sameOrigin(request)) return Response.json({ error: "forbidden" }, { status: 403, headers: NO_STORE });
   const cookieStore = await cookies();
   if (cookieStore.get(AD_CLICK_COOKIE)) cookieStore.set(AD_CLICK_COOKIE, "", adClickCookieOptions(0));
+  if (cookieStore.get(CAMPAIGN_COOKIE)) cookieStore.set(CAMPAIGN_COOKIE, "", campaignCookieOptions(0));
   try {
     const supabase = await createServerSupabaseClient();
     const user = supabase ? (await supabase.auth.getUser()).data.user : null;
-    if (user) await forgetAdClickForAccount(user.id);
+    if (user) await Promise.all([forgetAdClickForAccount(user.id), forgetCampaignForAccount(user.id)]);
   } catch {
     // The browser copy is already cleared.
   }
