@@ -3,6 +3,8 @@ name: MathNexa reviewed copy publication
 # Dispatch only (no schedule). Started by the owner or by the private coordinator after a
 # draft has passed every eligibility gate. Generated text is data: it is validated and
 # inserted as JSX strings at two fixed anchors by scripts/seo/publish/apply.mjs.
+# Production mode additionally requires the repository variable
+# MATHNEXA_PRODUCTION_PUBLISH_ENABLED to be exactly 'true' (owner switch; off by default).
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +13,7 @@ on:
         type: string
         required: true
       mode:
-        description: 'rehearsal = staging only, branch deleted; production = merge, release, live verify'
+        description: 'rehearsal = staging only, branch deleted; production = merge, release, live verify (only if MATHNEXA_PRODUCTION_PUBLISH_ENABLED is true)'
         type: choice
         options: [rehearsal, production]
         default: rehearsal
@@ -165,6 +167,18 @@ jobs:
     permissions:
       contents: write
     steps:
+      # Explicit owner switch, checked before anything else: secrets being present must
+      # never be enough to release. Off unless the repository variable is exactly 'true'.
+      # When off, the staging-verified candidate branch stays for review and main is untouched.
+      - name: Production publication switched on
+        env:
+          PRODUCTION_PUBLISH_ENABLED: ${{ vars.MATHNEXA_PRODUCTION_PUBLISH_ENABLED }}
+          CANDIDATE_BRANCH: ${{ needs.implement.outputs.branch }}
+        run: |
+          if [ "$PRODUCTION_PUBLISH_ENABLED" != "true" ]; then
+            echo "HELD: production publication is switched off (repository variable MATHNEXA_PRODUCTION_PUBLISH_ENABLED is not 'true'). Main and production are unchanged; candidate branch $CANDIDATE_BRANCH is left for review."
+            exit 1
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0

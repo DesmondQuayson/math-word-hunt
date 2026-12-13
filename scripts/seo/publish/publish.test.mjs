@@ -102,3 +102,21 @@ test("release rolls back automatically when live verification fails", async () =
 test("inspect parser reads id, name, status and aliases", () => {
   assert.deepEqual(parseInspect("  id\t\tdpl_1\n  name\t\tp\n  status\t● Ready\n    ╶ https://mathnexa.com"), { id: "dpl_1", name: "p", status: "● Ready", url: null, aliases: ["https://mathnexa.com"] });
 });
+test("production stays off unless the owner switch is exactly 'true', checked before any checkout, credential or push", async () => {
+  const wf = (await readFile(new URL("../../../.github/workflows/mathnexa-publish.yml", import.meta.url), "utf8")).replace(/\r\n/g, "\n");
+  const start = wf.indexOf("\n  production:\n");
+  assert.ok(start > 0, "production job present");
+  const job = wf.slice(start);
+  const steps = job.slice(job.indexOf("    steps:\n"));
+  const firstStep = steps.slice(0, steps.indexOf("\n      - ", steps.indexOf("\n      - ") + 1));
+  assert.match(firstStep, /- name: Production publication switched on/);
+  assert.match(firstStep, /PRODUCTION_PUBLISH_ENABLED: \$\{\{ vars\.MATHNEXA_PRODUCTION_PUBLISH_ENABLED \}\}/);
+  assert.match(firstStep, /if \[ "\$PRODUCTION_PUBLISH_ENABLED" != "true" \]; then/);
+  assert.match(firstStep, /exit 1/);
+  const at = (s) => job.indexOf(s);
+  for (const later of ["actions/checkout@", "secrets.VERCEL_TOKEN", 'git push origin "FETCH_HEAD:refs/heads/main"', "release.mjs"]) {
+    assert.ok(at(later) > at("Production publication switched on"), `${later} comes after the switch`);
+  }
+  // Rehearsal (implement, staging, cleanup) does not read the switch.
+  assert.equal((wf.slice(0, start).match(/vars\.MATHNEXA_PRODUCTION_PUBLISH_ENABLED/g) ?? []).length, 0);
+});
