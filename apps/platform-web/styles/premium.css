@@ -430,6 +430,40 @@
   color: var(--color-on-brand);
 }
 
+/* Homepage only (components/home-footer-social.tsx): the social lines take a
+   full row between the contact line and the copyright, and wrap as plain text
+   on phones. Links match the contact link; the padding gives each a taller tap
+   area without spreading the lines apart. */
+.footer-social {
+  flex-basis: 100%;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.footer-social p {
+  line-height: 1.7;
+}
+
+.footer-social a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  color: var(--color-accent-turquoise);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer-social a:hover {
+  color: var(--color-on-brand);
+}
+
+.footer-social a:focus-visible {
+  color: var(--color-on-brand);
+  outline: 3px solid var(--color-accent-turquoise);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 @media (max-width: 54rem) {
   .site-footer-premium .footer-inner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
