@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "kind": "mathnexa-public-seo",
   "publicDataOnly": true,
-  "generatedAt": "2026-12-07T13:04:49.912Z",
+  "generatedAt": "2026-12-15T10:27:25.976Z",
   "mode": "live",
-  "sourceCommit": "876dc7583b6995fc4aa64fd9f4d92262c16ae2c7",
-  "runUrl": "https://github.com/DesmondQuayson/math-word-hunt/actions/runs/47826552949",
+  "sourceCommit": "5445394e38390ae3a739adbcd8fa0e3446d16a30",
+  "runUrl": "https://github.com/DesmondQuayson/math-word-hunt/actions/runs/49518609987",
   "timezone": "America/Chicago",
   "status": "Verified",
   "audit": {
     "schemaVersion": 1,
-    "observedAt": "2026-12-07T13:04:43.490Z",
+    "observedAt": "2026-12-15T10:27:22.036Z",
     "requestsUsed": 12,
     "requestLimit": 30,
     "complete": true,
@@ -88,7 +88,7 @@
             "status": 200,
             "error": null,
             "title": "MathNexa | Online Math Prep, Homework PDFs, Quiz PDFs & Worksheets",
-            "description": "Math games, online math prep for Grades 1–8, Homework PDFs, Quiz PDFs, and a worksheet generator—all in one teacher-friendly platform.",
+            "description": "Math games, online math prep for Grades 1–12, Homework PDFs, Quiz PDFs, and a worksheet generator—all in one teacher-friendly platform.",
             "canonical": "https://mathnexa.com/",
             "robots": [
               "index, follow"
@@ -110,8 +110,8 @@
             "finalUrl": "https://mathnexa.com/about",
             "status": 200,
             "error": null,
-            "title": "About MathNexa: Online Math Prep for Grades 1–8",
-            "description": "What a MathNexa subscription includes: online math prep for Grades 1–8, math games, Homework PDFs, Quiz PDFs and a worksheet generator, and how to start.",
+            "title": "About MathNexa: Online Math Prep for Grades 1–12",
+            "description": "What a MathNexa subscription includes: online math prep for Grades 1–12, math games, Homework PDFs, Quiz PDFs and a worksheet generator, and how to start.",
             "canonical": "https://mathnexa.com/about",
             "robots": [
               "index, follow"
@@ -128,8 +128,8 @@
             "finalUrl": "https://mathnexa.com/online-math-prep",
             "status": 200,
             "error": null,
-            "title": "Online Math Prep for Grades 1–8 · MathNexa",
-            "description": "Visual lessons, guided and independent practice, quick checks and a worksheet generator for Grades 1–8 math. 24-hour free trial, then $5.99 USD a month.",
+            "title": "Online Math Prep for Grades 1–12 · MathNexa",
+            "description": "Visual lessons, guided and independent practice, quick checks and a worksheet generator for Grades 1–12 math. 24-hour free trial, then $5.99 USD a month.",
             "canonical": "https://mathnexa.com/online-math-prep",
             "robots": [
               "index, follow"
@@ -272,14 +272,14 @@
     "findings": []
   },
   "freshness": {
-    "observedAt": "2026-12-07T13:04:43.490Z",
-    "ageHours": 0.001783888888888889,
+    "observedAt": "2026-12-15T10:27:22.036Z",
+    "ageHours": 0.0010944444444444445,
     "live": true
   },
   "comparison": {
-    "previousObservedAt": "2026-12-02T02:36:51.812Z",
-    "daysBetweenObservations": 5.436014791666667,
-    "comparableWeeklySnapshot": false,
+    "previousObservedAt": "2026-12-07T13:04:43.490Z",
+    "daysBetweenObservations": 7.890723912037037,
+    "comparableWeeklySnapshot": true,
     "newFindingIds": [],
     "note": "Point-in-time public checks only. This is not a seven-day traffic or revenue comparison."
   },
@@ -295,7 +295,7 @@
     "aiExecutor": "Not configured; this job executes deterministic checks, not a Codex or Claude session"
   },
   "proposalBudget": {
-    "cycle": "2026-12-07",
+    "cycle": "2026-12-14",
     "limit": 2,
     "used": 2
   },
@@ -312,7 +312,7 @@
       "firstSeenAt": "2026-11-27T10:13:50.205Z",
       "lastSeenAt": "2026-11-27T10:15:40.093Z",
       "status": "expected-access-control",
-      "checkedAt": "2026-12-07T13:04:43.490Z",
+      "checkedAt": "2026-12-15T10:27:22.036Z",
       "resolutionEvidence": "docs/showme-access-gate.md"
     },
     {
@@ -323,7 +323,7 @@
       "firstSeenAt": "2026-11-27T10:13:50.205Z",
       "lastSeenAt": "2026-11-27T10:15:40.093Z",
       "status": "expected-access-control",
-      "checkedAt": "2026-12-07T13:04:43.490Z",
+      "checkedAt": "2026-12-15T10:27:22.036Z",
       "resolutionEvidence": "docs/showme-access-gate.md"
     }
   ],

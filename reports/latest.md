@@ -1,14 +1,14 @@
 # MathNexa public SEO check
 
-Observed: 2026-12-07T13:04:43.490Z. Generated: 2026-12-07T13:04:49.912Z. Mode: live.
+Observed: 2026-12-15T10:27:22.036Z. Generated: 2026-12-15T10:27:25.976Z. Mode: live.
 Technical check: **Verified**. Requests: 12/30.
 Scope: anonymous public HTML and crawl metadata. No private analytics, customer data, model calls, or production changes.
 
 | Public page | HTTP | Title | Canonical | H1 |
 | --- | --- | --- | --- | --- |
 | https://mathnexa.com/ | 200 | MathNexa  Online Math Prep, Homework PDFs, Quiz PDFs  Worksheets | https://mathnexa.com/ | 1 |
-| https://mathnexa.com/about | 200 | About MathNexa: Online Math Prep for Grades 1–8 | https://mathnexa.com/about | 1 |
-| https://mathnexa.com/online-math-prep | 200 | Online Math Prep for Grades 1–8 · MathNexa | https://mathnexa.com/online-math-prep | 1 |
+| https://mathnexa.com/about | 200 | About MathNexa: Online Math Prep for Grades 1–12 | https://mathnexa.com/about | 1 |
+| https://mathnexa.com/online-math-prep | 200 | Online Math Prep for Grades 1–12 · MathNexa | https://mathnexa.com/online-math-prep | 1 |
 | https://mathnexa.com/math-games | 200 | Math games for the classroom · MathNexa | https://mathnexa.com/math-games | 1 |
 | https://mathnexa.com/math-games/math-tug-of-war | 200 | Math Tug of War: free online math game · MathNexa | https://mathnexa.com/math-games/math-tug-of-war | 1 |
 | https://mathnexa.com/homework-pdfs | 200 | Printable math homework PDFs · MathNexa | https://mathnexa.com/homework-pdfs | 1 |
