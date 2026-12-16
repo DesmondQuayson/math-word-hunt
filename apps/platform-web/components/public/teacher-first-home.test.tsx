@@ -24,21 +24,32 @@ vi.mock("@/app/school-access-actions", () => ({
 
 afterEach(cleanup);
 
-const HEADLINE = "Online math prep that shows the thinking, not just the answer.";
+const HEADLINE = "Help your child understand math, step by step.";
+const SUBHEADLINE = "Online math prep that shows the thinking behind every answer.";
+const DESCRIPTION = "Build math confidence from elementary school through middle school and high school with interactive lessons, animated explanations, guided practice, engaging math games, and printable worksheets for Grades 1–12.";
 const FREE_KEYS = ["polygon-showdown", "math-bingo-live", "math-tug-of-war", "math-race-champions"];
 const FREE_TITLES = ["Polygon Showdown", "Math Bingo Live", "Math Tug of War", "Math Race Champions"];
 const SUBSCRIPTION_GAMES = { "crosscalc": "/games/crosscalc/play", "number-logic": "/games/number-logic/play", "number-cross": "/games/number-cross/play", "math-vocabulary-hunt": "/play" } as const;
 
 describe("teacher-first public homepage", () => {
-  it("leads with online math prep: eyebrow, one H1, and the owner's description and audience lines unchanged", () => {
+  it("leads with the owner's parent-facing hero (2026-12-15): eyebrow, one H1 with the marked words, the supporting line, one description", () => {
     const { container } = render(<TeacherFirstHome />);
     expect(screen.getByText("Online math prep · Grades 1–12")).toBeTruthy();
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1, name: HEADLINE })).toBeTruthy();
-    // The hero lede is still the owner's exact sentence, the same text as the meta description.
-    expect(screen.getByText("Math games, online math prep for Grades 1–12, Homework PDFs, Quiz PDFs, and a worksheet generator—all in one teacher-friendly platform.")).toBeTruthy();
-    expect(screen.getByText(PLATFORM_HOMEPAGE_DESCRIPTION)).toBeTruthy();
-    expect(screen.getByText("Built for teachers. Useful for families. Designed for classroom instruction, extra practice, and middle school math review.")).toBeTruthy();
+    const heading = screen.getByRole("heading", { level: 1, name: HEADLINE });
+    // The golden mark sits on "understand math" (the comma rides inside it).
+    expect(heading.querySelector("span")?.textContent).toBe("understand math,");
+    // The supporting line is a paragraph straight under the H1, not a second heading.
+    const subheadline = heading.nextElementSibling!;
+    expect([subheadline.tagName, subheadline.textContent]).toEqual(["P", SUBHEADLINE]);
+    // One description, exact wording, with only the school stages and the grade range emphasised.
+    const lede = [...container.querySelectorAll(".teacher-home-copy p")].find((p) => p.textContent === DESCRIPTION)!;
+    expect(lede).toBeTruthy();
+    expect([...lede.querySelectorAll("strong")].map((node) => node.textContent)).toEqual(["elementary school", "middle school", "high school", "Grades 1–12"]);
+    // The old description and the teacher-focused box are gone from the hero; the meta description itself is unchanged (lib/seo).
+    expect(container.textContent).not.toContain(PLATFORM_HOMEPAGE_DESCRIPTION);
+    expect(container.textContent).not.toContain("Built for teachers. Useful for families.");
+    expect(container.textContent).not.toMatch(/shows the thinking, not just the answer/);
     // The old Missouri-first hero wording is gone.
     expect(container.textContent).not.toContain("Games, Missouri MAP Prep, image-rich homework, and topic quizzes");
     expect(container.textContent).not.toContain("Teacher-led classroom math resources");
@@ -148,14 +159,15 @@ describe("teacher-first public homepage", () => {
     expect(image.getAttribute("alt")).not.toMatch(/Missouri|MAP Prep/);
   });
 
-  it("puts \"Select your grade to start learning\" and Grade 1 to Grade 12 straight under the headline, for every visitor", () => {
+  it("puts \"Select your grade to start learning\" and Grade 1 to Grade 12 straight under the headline and its supporting line, for every visitor", () => {
     for (const authState of ["signed-out", "unconfirmed", "signed-in"] as const) {
       for (const entitled of [false, true]) {
         const { container } = render(<TeacherFirstHome authState={authState} entitled={entitled} />);
         const heading = screen.getByRole("heading", { level: 1 });
         const picker = screen.getByRole("navigation", { name: "Select your grade to start learning" });
-        // The headline's very next sibling, outside it, inside the hero's text column.
-        expect(heading.nextElementSibling).toBe(picker);
+        // Straight after the headline's supporting line (owner, 2026-12-15), outside the H1, inside the hero's text column.
+        expect(heading.nextElementSibling?.textContent).toBe(SUBHEADLINE);
+        expect(heading.nextElementSibling?.nextElementSibling).toBe(picker);
         expect(picker.parentElement?.classList.contains("teacher-home-copy")).toBe(true);
         expect(heading.textContent).toBe(HEADLINE);
         expect(within(picker).queryByRole("heading")).toBeNull();

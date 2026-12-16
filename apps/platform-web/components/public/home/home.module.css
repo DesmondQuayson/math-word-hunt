@@ -66,6 +66,15 @@
   animation: home-headline-mark 750ms var(--ease-standard) 650ms backwards;
 }
 
+/* "step by step." stays on one line whenever the hero is wide enough for it
+   (about 19rem at the headline's smallest size). The query is in rem, so with
+   enlarged text it stops applying and the phrase wraps instead of overflowing. */
+@media (min-width: 19.5rem) {
+  .headlineKeep {
+    white-space: nowrap;
+  }
+}
+
 @keyframes home-headline-mark {
   from { background-size: 0% 0.42em; }
 }
@@ -78,16 +87,24 @@
   line-height: 1.55;
 }
 
-.hero .audience {
-  max-width: 38rem;
+/* The supporting line straight under the H1: same navy, clearly smaller, set
+   close to the headline so the two read as one statement. */
+.hero .subheadline {
+  max-width: 34rem;
+  margin-top: var(--space-3);
   margin-bottom: 0;
-  padding: var(--space-3) var(--space-4);
-  border-left: var(--border-width-strong) solid var(--color-accent-teal);
-  border-radius: 0 var(--radius-medium) var(--radius-medium) 0;
-  background: rgb(255 255 255 / 62%);
   color: var(--color-text-primary);
-  font-weight: 700;
-  line-height: 1.5;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.75vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* School stages and the grade range: a quiet lift, not bold blocks. */
+.hero .ledeEmphasis {
+  color: var(--color-text-primary);
+  font-weight: 600;
 }
 
 /* Grade selector: straight under the headline, inside the hero's text column
@@ -901,8 +918,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* 15ch keeps "understand math," and "step by step." on lines of their own
+     on tablets too (the 2026-12-15 headline). */
   .hero .heroCopy h1 {
-    max-width: 18ch;
+    max-width: 15ch;
   }
 }
 
