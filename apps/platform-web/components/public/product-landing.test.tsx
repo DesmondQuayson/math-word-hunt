@@ -115,7 +115,7 @@ describe("public product pages", () => {
     const method = within(screen.getByRole("region", { name: "How each idea is taught" })).getAllByRole("listitem").map((item) => item.querySelector("strong")?.textContent);
     expect(method).toEqual(["Learn", "Guided practice", "Independent practice", "Quick check", "Mastery"]);
     // Grades 1 to 12 since ShowMe v1.2.29 (2026-12-11), with the four high school courses named. The only
-    // standards wording is the MAP-style Grades 3–8 note: nothing here says Grade 12 follows Missouri standards.
+    // standards wording is the Missouri Grades 3–8 note: nothing here says Grade 12 follows Missouri standards.
     const grades = screen.getByRole("region", { name: "Grades 1 to 12" });
     expect([...grades.querySelectorAll("p")].map((paragraph) => paragraph.textContent)).toEqual([
       "Twelve grade levels, from Grade 1 to Grade 12. Each has lessons, guided and independent practice, quick checks and reviews.",

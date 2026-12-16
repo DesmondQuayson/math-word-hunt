@@ -140,7 +140,7 @@ describe("About", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Online math resources for Grades 1–12 teachers and families" })).toBeTruthy();
     const prep = screen.getByRole("link", { name: "Online Math Prep (Grades 1–12)" }).closest("li") as HTMLElement;
     expect(prep.querySelector("span")?.textContent).toBe(`Lessons, practice and review for Grades 1–12, with a worksheet generator for printing practice. ${MISSOURI_ALIGNMENT_NOTE}`);
-    expect(MISSOURI_ALIGNMENT_NOTE).toContain("Missouri MAP-style Grades 3–8 mathematics");
+    expect(MISSOURI_ALIGNMENT_NOTE).toContain("Missouri Grades 3–8 mathematics standards");
     // Apart from that note, no sentence on the page gives the old Grades 3–8 range.
     expect(document.body.textContent?.replace(MISSOURI_ALIGNMENT_NOTE, "")).not.toMatch(/Grades 3–8/);
   });

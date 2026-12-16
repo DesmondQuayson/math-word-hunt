@@ -34,7 +34,7 @@ export const PLATFORM_HOMEPAGE_DESCRIPTION = PLATFORM_HERO_DESCRIPTION;
  * allows it. No DESE branding, no implied official affiliation.
  */
 export const MISSOURI_ALIGNMENT_NOTE =
-  "Includes practice aligned to Missouri MAP-style Grades 3–8 mathematics while also covering broadly useful grade-level math skills.";
+  "Includes practice aligned to Missouri Grades 3–8 mathematics standards while also covering broadly useful grade-level math skills.";
 export const MISSOURI_NON_AFFILIATION =
   "MathNexa is an independent product and is not affiliated with or endorsed by the Missouri Department of Elementary and Secondary Education.";
 
