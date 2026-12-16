@@ -1,7 +1,9 @@
-// Production release of a merged, staging-verified copy change. Same mechanics as the
+// Production release of a staging-verified copy change. Same mechanics and order as the
 // established pipeline (scripts/run-nextjs-hotfix-production.mjs): capture the serving
 // deployment as rollback, build a non-aliased production candidate (--prod --skip-domain),
-// probe it, promote, verify live, and roll back on any live failure.
+// probe it, promote, verify live, and roll back on any failure after promotion starts. The
+// workflow fast-forwards main only after this succeeds, so a failed or rolled-back release
+// never leaves its copy on main for a later release to ship.
 // Requires VERCEL_TOKEN in the environment (never on the command line, never logged).
 import { spawnSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
@@ -15,6 +17,11 @@ const LIVE_PATHS = ["/", "/about", "/online-math-prep", "/pricing", "/math-games
 export function parseInspect(text) {
   const field = (name) => text.split("\n").map((l) => l.trim()).find((l) => new RegExp(`^${name}\\s`).test(l))?.split(/\s+/).slice(1).join(" ") ?? null;
   return { id: field("id"), name: field("name"), status: field("status"), url: field("url"), aliases: text.split("\n").map((l) => l.trim()).filter((l) => l.startsWith("╶ https://")).map((l) => l.replace("╶ ", "")) };
+}
+// `vercel curl -i` output: status and Location of the final response, and everything after its headers.
+export function parseResponse(text) {
+  const statuses = [...text.matchAll(/^HTTP\/[0-9.]+ (\d{3})/gm)];
+  return { status: Number(statuses.at(-1)?.[1] ?? 0), location: text.match(/^location:\s*(\S+)/im)?.[1] ?? null, body: text };
 }
 const redact = (s) => String(s).replace(/[A-Za-z0-9_-]{24,}/g, "[redacted]");
 
@@ -49,30 +56,52 @@ export async function release(plan, { vercel, fetchImpl = fetch, sleep = (ms) =>
   if (!/Ready/.test(candidate.status ?? "") || candidate.aliases.includes(ORIGIN) || inspect(ORIGIN).id !== before.id) return { ok: false, stage: "candidate", reason: "candidate-not-ready-or-alias-moved", evidence };
   step("candidate", { id: candidate.id, url });
 
+  // Production answers every page on a *.vercel.app host with a permanent redirect to the public
+  // address, so the candidate cannot show its pages before promotion. A page must then either show
+  // the copy or redirect to exactly its own public address; the copy itself was checked on the
+  // staging preview of this same commit and is checked again live below, with rollback.
+  const candidatePages = [];
   for (const e of plan.expected) {
-    const body = vercel(["curl", e.path, "-s", "--deployment", candidate.id, "--scope", SCOPE, "--yes"]);
-    if (!has(body, e.text)) return { ok: false, stage: "candidate-probe", reason: `copy-missing:${e.path}`, evidence };
+    const page = parseResponse(vercel(["curl", e.path, "-s", "-i", "--deployment", candidate.id, "--scope", SCOPE, "--yes"]));
+    const how = page.status === 200 && has(page.body, e.text) ? "copy-shown" : page.status === 308 && page.location === `${ORIGIN}${e.path}` ? "canonical-redirect" : null;
+    if (!how) return { ok: false, stage: "candidate-probe", reason: `unexpected-page:${e.path}:${page.status}`, evidence };
+    candidatePages.push({ path: e.path, how });
   }
   const health = vercel(["curl", "/api/health", "-s", "--deployment", candidate.id, "--scope", SCOPE, "--yes"]);
   if (!/"status"\s*:\s*"ready"/.test(health) || !/"environment"\s*:\s*"production-platform"/.test(health) || !health.includes(`"build":"${commit}"`)) return { ok: false, stage: "candidate-probe", reason: "health", evidence };
-  step("candidate-probe");
+  step("candidate-probe", { pages: candidatePages });
 
-  vercel(["promote", url, "--scope", SCOPE, "--yes"]);
-  const after = inspect(ORIGIN);
-  if (after.id !== candidate.id) return { ok: false, stage: "promote", reason: "alias-did-not-move", evidence };
-  step("promote", { serving: after.id });
-
-  const failures = [];
-  for (const path of LIVE_PATHS) { const r = await probe(`${ORIGIN}${path}`); if (r.status !== 200) failures.push(`${path}:${r.status}`); }
-  for (const e of plan.expected) { const r = await probe(`${ORIGIN}${e.path}`); if (!has(r.text, e.text)) failures.push(`${e.path}:copy-missing`); }
-  const gate = await probe("https://showme.mathnexa.com/"); if (gate.status !== 401) failures.push(`showme-gate:${gate.status}`);
+  // From here on nothing may leave an unverified deployment serving: any error, a switch that does
+  // not complete or a failed live check ends in a rollback that is itself confirmed.
+  const servingBecomes = async (id) => {
+    let last = null;
+    for (let i = 0; i < 24; i++) { if (i) await sleep(5000); try { last = inspect(ORIGIN).id; } catch { last = null; } if (last === id) return true; }
+    evidence.lastServing = last; return false;
+  };
+  const liveFailures = async () => {
+    const failures = [];
+    for (const path of LIVE_PATHS) { const r = await probe(`${ORIGIN}${path}`); if (r.status !== 200) failures.push(`${path}:${r.status}`); }
+    for (const e of plan.expected) { const r = await probe(`${ORIGIN}${e.path}`); if (!has(r.text, e.text)) failures.push(`${e.path}:copy-missing`); }
+    const live = await probe(`${ORIGIN}/api/health`); if (!live.text.includes(`"build":"${commit}"`)) failures.push("health:unexpected-build");
+    const gate = await probe("https://showme.mathnexa.com/"); if (gate.status !== 401) failures.push(`showme-gate:${gate.status}`);
+    return failures;
+  };
+  let failures;
+  try {
+    vercel(["promote", url, "--scope", SCOPE, "--yes"]);
+    if (await servingBecomes(candidate.id)) {
+      step("promote", { serving: candidate.id });
+      // A second and third look, so one slow response does not undo a good release.
+      for (let i = 0; i < 3; i++) { if (i) await sleep(10000); failures = await liveFailures(); if (!failures.length) break; }
+    } else failures = ["promote:alias-did-not-move"];
+  } catch (e) { failures = [`promote-or-verify-error:${redact(e.message)}`]; }
   if (failures.length) {
-    vercel(["promote", before.id, "--scope", SCOPE, "--yes"]);
-    const back = inspect(ORIGIN);
-    step("rollback", { serving: back.id, failures });
-    return { ok: false, stage: "live", reason: "live-verification-failed-rolled-back", rolledBack: back.id === before.id, failures, evidence };
+    let rolledBack = false;
+    for (let i = 0; i < 3 && !rolledBack; i++) { if (i) await sleep(10000); try { vercel(["promote", before.id, "--scope", SCOPE, "--yes"]); } catch { /* confirmed by what is serving */ } rolledBack = await servingBecomes(before.id); }
+    step("rollback", { rolledBack, failures });
+    return { ok: false, stage: "live", reason: rolledBack ? "live-verification-failed-rolled-back" : "ROLLBACK-NOT-CONFIRMED-owner-must-promote-the-rollback-deployment", rolledBack, rollback: before.id, failures, evidence };
   }
-  step("live", { verified: LIVE_PATHS.length + plan.expected.length + 1 });
+  step("live", { verified: LIVE_PATHS.length + plan.expected.length + 2 });
   return { ok: true, deployment: candidate.id, rollback: before.id, evidence };
 }
 

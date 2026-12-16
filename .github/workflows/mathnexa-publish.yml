@@ -13,7 +13,7 @@ on:
         type: string
         required: true
       mode:
-        description: 'rehearsal = staging only, branch deleted; production = merge, release, live verify (only if MATHNEXA_PRODUCTION_PUBLISH_ENABLED is true)'
+        description: 'rehearsal = staging only, branch deleted; production = release, live verify, then update main (only if MATHNEXA_PRODUCTION_PUBLISH_ENABLED is true)'
         type: choice
         options: [rehearsal, production]
         default: rehearsal
@@ -166,6 +166,7 @@ jobs:
     timeout-minutes: 40
     permissions:
       contents: write
+      statuses: read
     steps:
       # Explicit owner switch, checked before anything else: secrets being present must
       # never be enough to release. Off unless the repository variable is exactly 'true'.
@@ -195,16 +196,30 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           if [ -z "$VERCEL_TOKEN" ]; then echo "HELD: production release credential not configured"; exit 1; fi
-      - name: Fast-forward main to the staging-verified commit
+      # Nothing is changed yet: the candidate must be the exact commit that passed staging, sit
+      # directly on today's main, and carry the status that main's ruleset requires.
+      - name: Candidate is the staging-verified commit, directly on current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ needs.implement.outputs.head }}
         run: |
-          git fetch origin "${{ needs.implement.outputs.branch }}"
-          test "$(git rev-parse origin/main)" = "$(git rev-parse FETCH_HEAD~1)" || { echo "main moved; not merging"; exit 1; }
-          git push origin "FETCH_HEAD:refs/heads/main"
-          git checkout --detach FETCH_HEAD
+          git fetch origin main "${{ needs.implement.outputs.branch }}"
+          test "$(git rev-parse "origin/${{ needs.implement.outputs.branch }}")" = "$HEAD_SHA" || { echo "candidate branch changed after staging; not releasing"; exit 1; }
+          test "$(git rev-parse origin/main)" = "$(git rev-parse "$HEAD_SHA~1")" || { echo "main moved; not releasing"; exit 1; }
+          test "$(gh api "repos/${GITHUB_REPOSITORY}/commits/${HEAD_SHA}/status" --jq '[.statuses[]|select(.context=="Vercel")][0].state')" = "success" || { echo "required Vercel status is not success; not releasing"; exit 1; }
+          git checkout --detach "$HEAD_SHA"
       - name: Candidate, probe, promote, live verification (rollback on failure)
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: node scripts/seo/publish/release.mjs /tmp/publish-plan.json /tmp/release-outcome.json
+      # Only a release that is verified live reaches main, as a plain fast-forward under main's
+      # rulesets (required Vercel status, no force-push). Never force, never bypass.
+      - name: Fast-forward main to the verified live commit
+        env:
+          HEAD_SHA: ${{ needs.implement.outputs.head }}
+        run: |
+          git push origin "$HEAD_SHA:refs/heads/main" || { echo "LIVE BUT NOT ON MAIN: $HEAD_SHA is verified live, but main could not be fast-forwarded. Merge the candidate branch through a pull request."; exit 1; }
+          git push origin --delete "${{ needs.implement.outputs.branch }}" || echo "candidate branch left in place"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
