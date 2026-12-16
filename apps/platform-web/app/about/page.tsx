@@ -62,6 +62,10 @@ function PlatformAboutPage({ free }: Readonly<{ free: readonly GameSummary[] }>)
       </ol>
       <p>Have a code from your school? Enter it in the Authorize Code box on the home page.</p>
     </section>
+    <section aria-labelledby="ai-about-how-lessons-work">
+      <h2 id="ai-about-how-lessons-work">{"How Online Math Prep teaches each idea"}</h2>
+      <p>{"Each Online Math Prep idea starts with an animated, narrated lesson that builds it step by step. Students then try guided practice with hints, work through fresh independent question sets, and finish with a quick check."}</p>
+    </section>
     <section aria-labelledby="about-roadmap">
       <h2 id="about-roadmap">Coming soon</h2>
       <p>{ROADMAP_MIDDLE_SCHOOL_REVIEW}</p>
