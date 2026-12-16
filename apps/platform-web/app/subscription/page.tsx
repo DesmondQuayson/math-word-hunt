@@ -12,6 +12,8 @@ import { tryGetConsumerBillingConfiguration } from "@/lib/billing/consumer-confi
 import { createConsumerBillingRepository } from "@/lib/billing/consumer-service";
 import { CommercialConsentForm } from "@/components/consumer/commercial-consent-form";
 import { ConsumerSubscriptionSummary } from "@/components/consumer/subscription-summary";
+import { TrialOfferNote } from "@/components/consumer/trial-offer-note";
+import { TrialOpens } from "@/components/consumer/trial-opens";
 import { describeApprovedPlan } from "@/components/consumer/trial-plan-summary";
 import { accessIntentHref, confirmationRequiredHref, safeAccessIntentDestination } from "@/lib/auth/access-intent";
 import { ACTIVATION_PRIMARY_DESTINATION, SUBSCRIBER_DESTINATION } from "@/lib/consumer/header-cta";
@@ -53,7 +55,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
       <header className="onboarding-header">
         <p className="eyebrow">MathNexa subscription</p>
         <h1>Start your free trial</h1>
-        <p className="lede">Get full access to MathNexa math practice, games, learning tools, and premium resources.</p>
+        <TrialOfferNote className="lede" pricingLink={false} />
       </header>
       <CheckoutNotices params={params} configured={Boolean(config)} />
       <div className="onboarding-card">
@@ -64,6 +66,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
             <span>Signed in{view.context.email ? <> as <strong>{view.context.email}</strong></> : null}</span>
           </p>
         </section>
+        <TrialOpens />
         <section className="plan-summary" aria-labelledby="subscription-plan-heading">
           <h2 className="form-section-title" id="subscription-plan-heading">Plan</h2>
           <div className="plan-summary-card">
@@ -76,7 +79,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
         </section>
         <CommercialConsentForm returnDestination={destination} enabled={config?.checkoutEnabled === true} trialEligible />
       </div>
-      <p className="form-switch onboarding-footer-link"><strong>Not ready yet? <Link href="/">Go to Home and enjoy free games</Link></strong></p>
+      <p className="form-switch onboarding-footer-link"><strong>Not ready yet? <Link href="/">Go to Home and enjoy free games</Link></strong> <span className="onboarding-footer-later">You can start your free trial later: sign in and choose Subscription in the menu.</span></p>
     </Container>;
   }
 
