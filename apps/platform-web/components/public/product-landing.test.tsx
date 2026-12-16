@@ -250,7 +250,7 @@ describe("public product pages", () => {
     expect(questions.textContent).toContain("shares its 5-character code");
     expect(questions.textContent).toContain("Each room holds two players.");
     // The only price on the page is the subscription bridge, from the shared commercial policy.
-    expect(questions.textContent).toContain("a free 24-hour trial, then $5.99 USD a month until you cancel.");
+    expect(questions.textContent).toContain("a free 24-hour trial, which needs a card to start, then $5.99 USD a month until you cancel.");
     expect(within(questions).getByRole("link", { name: "Online Math Prep" }).getAttribute("href")).toBe("/online-math-prep");
   });
 

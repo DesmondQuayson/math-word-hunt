@@ -84,7 +84,7 @@ export default function MathTugOfWarPage() {
       <h3>Does it work on a smart board, tablet or phone?</h3>
       <p>It runs in a web browser with nothing to install. Answers go in on an on-screen keypad, and on one touchscreen both teams can tap at the same time. A keyboard works too.</p>
       <h3>Is there more practice after the game?</h3>
-      <p><Link href={PRODUCT_PAGE_PATHS.onlineMathPrep}>Online Math Prep</Link> has visual lessons and practice for Grades 1–12. It is part of a MathNexa subscription: a free {TRIAL_HOURS}-hour trial, then {MONTHLY_PRICE_LABEL} a month until you cancel.</p>
+      <p><Link href={PRODUCT_PAGE_PATHS.onlineMathPrep}>Online Math Prep</Link> has visual lessons and practice for Grades 1–12. It is part of a MathNexa subscription: a free {TRIAL_HOURS}-hour trial, which needs a card to start, then {MONTHLY_PRICE_LABEL} a month until you cancel.</p>
     </section>
   </ProductLanding>;
 }
