@@ -12,14 +12,10 @@ import { CREATE_ACCOUNT_HREF, SIGN_IN_HREF, START_TRIAL_SIGN_UP_HREF } from "@/l
 import { homeFreeGames, type HomeFreeGame } from "@/lib/games/home-free-games";
 import { AUTHORIZED_ACCESS_ANCHOR } from "@/lib/navigation/banner";
 import { ONLINE_MATH_PREP_GRADES, onlineMathPrepGradeHref } from "@/lib/showme-access/grades";
-import {
-  PLATFORM_HERO_AUDIENCE,
-  PLATFORM_HERO_DESCRIPTION,
-  PLATFORM_PRODUCTS
-} from "@/lib/seo/platform-positioning";
+import { PLATFORM_PRODUCTS } from "@/lib/seo/platform-positioning";
 
 import styles from "./home/home.module.css";
-import { HOME_EYEBROW, HOME_HEADLINE_LEAD, HOME_HEADLINE_MARK, HOME_HEADLINE_TAIL } from "./home/home-copy";
+import { HOME_DESCRIPTION_RUNS, HOME_EYEBROW, HOME_HEADLINE_LEAD, HOME_HEADLINE_MARK, HOME_HEADLINE_TAIL, HOME_SUBHEADLINE } from "./home/home-copy";
 import { PrepBoard } from "./home/prep-board";
 
 export type HomeAuthState = "signed-out" | "unconfirmed" | "signed-in";
@@ -262,10 +258,10 @@ export function TeacherFirstHome({
     <section className={styles.heroBand} aria-labelledby="home-title"><div className={`container ${styles.hero}`}>
       <div className={`teacher-home-copy ${styles.heroCopy}`}>
         <p className="eyebrow">{HOME_EYEBROW}</p>
-        <h1 id="home-title">{HOME_HEADLINE_LEAD}<span className={styles.headlineMark}>{HOME_HEADLINE_MARK}</span>{HOME_HEADLINE_TAIL}</h1>
+        <h1 id="home-title">{HOME_HEADLINE_LEAD}<span className={styles.headlineMark}>{HOME_HEADLINE_MARK}</span>{" "}<span className={styles.headlineKeep}>{HOME_HEADLINE_TAIL.trimStart()}</span></h1>
+        <p className={styles.subheadline}>{HOME_SUBHEADLINE}</p>
         <GradeSelector />
-        <p className={styles.lede}>{PLATFORM_HERO_DESCRIPTION}</p>
-        <p className={styles.audience}>{PLATFORM_HERO_AUDIENCE}</p>
+        <p className={styles.lede}>{HOME_DESCRIPTION_RUNS.map((run, index) => "emphasis" in run ? <strong key={index} className={styles.ledeEmphasis}>{run.text}</strong> : <Fragment key={index}>{run.text}</Fragment>)}</p>
         <HeroActions authState={authState} entitled={entitled} heroCta={heroCta} />
         {/* The authorized-code entry is for signed-out visitors only (the
             banner carries no code item: this form is the entry). A session

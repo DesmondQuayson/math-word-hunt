@@ -2,6 +2,8 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/cms/public", () => ({ loadPublishedCmsDocument: vi.fn(async () => null) }));
+const navigation = vi.hoisted(() => ({ pathname: "/" as string | null }));
+vi.mock("next/navigation", () => ({ usePathname: () => navigation.pathname }));
 
 import { SiteFooter } from "./site-footer";
 
@@ -48,5 +50,37 @@ describe("platform footer", () => {
     expect(tagline.startsWith("Teacher-led math resources in one platform. ")).toBe(true);
     expect(tagline).toBe("Teacher-led math resources in one platform. MathNexa stores only the minimum account and subscription data required to provide access to its resources.");
     expect(container.textContent).not.toMatch(/\bPro\b/);
+  });
+
+  it("on the homepage, adds the social lines between the contact line and the copyright, with the three verified links", async () => {
+    navigation.pathname = "/";
+    const { container } = render(await SiteFooter());
+    const meta = container.querySelector(".footer-meta")!;
+    const social = meta.querySelector(".footer-social")!;
+    expect([...meta.children].map((child) => child.className)).toEqual(["footer-attribution", "footer-social", "footer-copyright"]);
+    expect([...social.querySelectorAll("p")].map((line) => line.textContent)).toEqual([
+      "Follow MathNexa on Facebook and Instagram.",
+      "Have you used MathNexa? Leave a review on Facebook."
+    ]);
+    expect([...social.querySelectorAll("a")].map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+      ["Facebook", "https://www.facebook.com/profile.php?id=61593828766863"],
+      ["Instagram", "https://www.instagram.com/mathnexa2026/"],
+      ["Leave a review on Facebook", "https://www.facebook.com/profile.php?id=61593828766863&sk=reviews"]
+    ]);
+    // The author, contact and copyright lines are unchanged.
+    expect(meta.querySelector(".footer-attribution")?.textContent).toBe("Author: Desmond Quayson · Contact: quaysondesmond@yahoo.com");
+    expect(meta.querySelector(".footer-attribution a")?.getAttribute("href")).toBe("mailto:quaysondesmond@yahoo.com");
+    expect(meta.querySelector(".footer-copyright")?.textContent).toBe(`© ${new Date().getFullYear()} MathNexa`);
+  });
+
+  it("shows the social lines on the homepage only", async () => {
+    for (const pathname of ["/pricing", "/about", "/games", "/online-math-prep", null]) {
+      navigation.pathname = pathname;
+      const { container } = render(await SiteFooter());
+      expect(container.querySelector(".footer-social"), String(pathname)).toBeNull();
+      expect(container.textContent, String(pathname)).not.toMatch(/Follow MathNexa|Leave a review/);
+      cleanup();
+    }
+    navigation.pathname = "/";
   });
 });

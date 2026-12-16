@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { applyPacket, validatePacket, validateCatalog, checkText, sha256, TARGETS, TOPICS_FILE } from "./apply.mjs";
-import { release, parseInspect } from "./release.mjs";
+import { release, parseInspect, parseResponse } from "./release.mjs";
 import { evaluate } from "./staging-check.mjs";
 
 const files = async () => Object.fromEntries(await Promise.all(Object.values(TARGETS).map(async (p) => [p, (await readFile(new URL(`../../../${p}`, import.meta.url), "utf8")).replace(/\r\n/g, "\n")])));
@@ -73,32 +73,86 @@ test("staging evaluation fails on status, layout overflow, console errors or mis
   assert.ok(evaluate(base.map((r) => ({ ...r, textVisible: [] })), [{ path: "/about", text: "T" }]).length);
   assert.ok(evaluate(base.map((r) => r.path === "/" ? { ...r, status: 500 } : r), []).length);
 });
-function fakeVercel({ serving = "dpl_live", candidateReady = true, copyOnCandidate = true, buildOk = true } = {}) {
+// By default the candidate answers pages the way production really does: a permanent redirect to the public address.
+function fakeVercel({ serving = "dpl_live", candidateReady = true, page = (path) => `HTTP/1.1 308 Permanent Redirect\r\nLocation: https://mathnexa.com${path}\r\n\r\nRedirecting...`, buildOk = true, promote = (target) => target } = {}) {
   const calls = []; let alias = serving;
   const inspectOut = (id, name, status, aliases = []) => `  id\t\t${id}\n  name\t\tmathnexa-platform-production\n  status\t${status}\n  url\t\thttps://x\n${aliases.map((a) => `    ╶ ${a}`).join("\n")}`;
   const fn = (args) => { calls.push(args[0] === "curl" ? ["curl", args[1]] : args.slice(0, 2));
     if (args[0] === "inspect") return args[1] === "https://mathnexa.com" ? inspectOut(alias, "", "● Ready") : inspectOut("dpl_cand", "", candidateReady ? "● Ready" : "● Error");
     if (args[0] === "deploy") return "https://mathnexa-platform-production-abc123-bright-path-ed-tech.vercel.app";
-    if (args[0] === "curl") return args[1] === "/api/health" ? (buildOk ? `{"status":"ready","environment":"production-platform","build":"${"f".repeat(40)}"}` : "{}") : (copyOnCandidate ? "<main><p>Fresh copy text here</p></main>" : "<main></main>");
-    if (args[0] === "promote") { alias = args[1].startsWith("dpl_") ? args[1] : "dpl_cand"; return ""; }
+    if (args[0] === "curl") return args[1] === "/api/health" ? (buildOk ? `{"status":"ready","environment":"production-platform","build":"${"f".repeat(40)}"}` : "{}") : page(args[1]);
+    if (args[0] === "promote") { const next = promote(args[1].startsWith("dpl_") ? args[1] : "dpl_cand", alias); if (next) alias = next; return ""; }
     return ""; };
   return { fn, calls, alias: () => alias };
 }
 const plan = { draftSha256: "a".repeat(64), requestId: "b".repeat(64), expected: [{ path: "/about", text: "Fresh copy text here" }] };
-const site = (live) => async (url) => { const u = new URL(url); if (u.hostname === "showme.mathnexa.com") return new Response("", { status: 401 }); if (u.pathname === "/api/health") return Response.json({ build: "c".repeat(40) }); return new Response(live && u.pathname === "/about" ? "<p>Fresh copy text here</p>" : "<p>page</p>", { status: 200 }); };
+// The public site as visitors see it: health and copy follow whichever deployment is serving.
+const site = (live, v = null) => async (url) => { const u = new URL(url); const onCandidate = !v || v.alias() === "dpl_cand"; if (u.hostname === "showme.mathnexa.com") return new Response("", { status: 401 }); if (u.pathname === "/api/health") return new Response(`{"status":"ready","build":"${v && onCandidate ? commit : "c".repeat(40)}"}`); return new Response(live && onCandidate && u.pathname === "/about" ? "<p>Fresh copy text here</p>" : "<p>page</p>", { status: 200 }); };
 const commit = "f".repeat(40);
 test("release: rollback captured, candidate probed, promoted, verified live", async () => {
-  const v = fakeVercel(); const r = await release(plan, { vercel: v.fn, fetchImpl: site(true), commit, sleep: async () => {}, changedAppPaths: () => ["apps/platform-web/app/about/page.tsx"] });
+  const v = fakeVercel(); const r = await release(plan, { vercel: v.fn, fetchImpl: site(true, v), commit, sleep: async () => {}, changedAppPaths: () => ["apps/platform-web/app/about/page.tsx"] });
   assert.equal(r.ok, true); assert.equal(r.rollback, "dpl_live"); assert.equal(v.alias(), "dpl_cand");
 });
 test("release refuses unreviewed app changes and stops before promotion on candidate failures", async () => {
   for (const changed of [["apps/platform-web/app/pricing/page.tsx"], [], null]) { const v = fakeVercel(); const r = await release(plan, { vercel: v.fn, fetchImpl: site(true), commit, changedAppPaths: () => changed }); assert.equal(r.stage, "preflight"); assert.equal(v.calls.some((c) => c[0] === "deploy"), false); }
-  for (const opt of [{ copyOnCandidate: false }, { buildOk: false }, { candidateReady: false }]) { const v = fakeVercel(opt); const r = await release(plan, { vercel: v.fn, fetchImpl: site(true), commit, sleep: async () => {}, changedAppPaths: () => ["apps/platform-web/app/about/page.tsx"] }); assert.equal(r.ok, false); assert.equal(v.alias(), "dpl_live"); assert.equal(v.calls.some((c) => c[0] === "promote"), false); }
+  for (const opt of [{ page: () => "HTTP/1.1 200 OK\r\n\r\n<main></main>" }, { page: () => "HTTP/1.1 308 Permanent Redirect\r\nLocation: https://mathnexa.com/\r\n\r\n" }, { page: () => "HTTP/1.1 500 Internal Server Error\r\n\r\n" }, { page: () => "" }, { buildOk: false }, { candidateReady: false }]) { const v = fakeVercel(opt); const r = await release(plan, { vercel: v.fn, fetchImpl: site(true), commit, sleep: async () => {}, changedAppPaths: () => ["apps/platform-web/app/about/page.tsx"] }); assert.equal(r.ok, false); assert.equal(v.alias(), "dpl_live"); assert.equal(v.calls.some((c) => c[0] === "promote"), false); }
 });
 test("release rolls back automatically when live verification fails", async () => {
-  const v = fakeVercel(); const r = await release(plan, { vercel: v.fn, fetchImpl: site(false), commit, sleep: async () => {}, changedAppPaths: () => ["apps/platform-web/app/about/page.tsx"] });
+  const v = fakeVercel(); const r = await release(plan, { vercel: v.fn, fetchImpl: site(false, v), commit, sleep: async () => {}, changedAppPaths: () => ["apps/platform-web/app/about/page.tsx"] });
   assert.equal(r.ok, false); assert.equal(r.stage, "live"); assert.equal(r.rolledBack, true); assert.equal(v.alias(), "dpl_live");
+});
+const PAGES_CHANGED = { changedAppPaths: () => ["apps/platform-web/app/about/page.tsx"], sleep: async () => {}, commit };
+test("the candidate may show the copy or redirect to exactly its own public address", async () => {
+  const shown = fakeVercel({ page: () => "HTTP/1.1 200 OK\r\n\r\n<main><p>Fresh copy text here</p></main>" });
+  const a = await release(plan, { vercel: shown.fn, fetchImpl: site(true, shown), ...PAGES_CHANGED });
+  assert.equal(a.ok, true); assert.deepEqual(a.evidence.steps.find((x) => x.name === "candidate-probe").pages, [{ path: "/about", how: "copy-shown" }]);
+  const redirected = fakeVercel(); const b = await release(plan, { vercel: redirected.fn, fetchImpl: site(true, redirected), ...PAGES_CHANGED });
+  assert.equal(b.ok, true); assert.equal(b.evidence.steps.find((x) => x.name === "candidate-probe").pages[0].how, "canonical-redirect");
+  assert.deepEqual(parseResponse("HTTP/1.1 308 Permanent Redirect\r\nLocation: https://mathnexa.com/about\r\n\r\nRedirecting...").location, "https://mathnexa.com/about");
+});
+test("nothing unverified keeps serving: errors, a switch that never completes and a wrong live build all roll back", async () => {
+  // The promote command fails although the alias moved.
+  const threw = fakeVercel({ promote: (target) => target }); const boom = (args) => { const out = threw.fn(args); if (args[0] === "promote" && !args[1].startsWith("dpl_")) throw new Error("promote timed out"); return out; };
+  const a = await release(plan, { vercel: boom, fetchImpl: site(true, threw), ...PAGES_CHANGED });
+  assert.equal(a.ok, false); assert.equal(a.rolledBack, true); assert.equal(threw.alias(), "dpl_live");
+  // The alias never moves.
+  const stuck = fakeVercel({ promote: (target, now) => (target === "dpl_live" ? target : now) }); const b = await release(plan, { vercel: stuck.fn, fetchImpl: site(true, stuck), ...PAGES_CHANGED });
+  assert.equal(b.ok, false); assert.deepEqual(b.failures, ["promote:alias-did-not-move"]); assert.equal(b.rolledBack, true); assert.equal(stuck.calls.filter((c) => c[0] === "promote").at(-1)[1], "dpl_live");
+  // The public site reports another build.
+  const wrong = fakeVercel(); const c = await release(plan, { vercel: wrong.fn, fetchImpl: async (url) => (new URL(url).pathname === "/api/health" ? new Response(`{"build":"${"c".repeat(40)}"}`) : site(true, wrong)(url)), ...PAGES_CHANGED });
+  assert.equal(c.ok, false); assert.deepEqual(c.failures, ["health:unexpected-build"]); assert.equal(wrong.alias(), "dpl_live");
+});
+test("one slow live response is retried; a rollback that cannot be confirmed is reported as such", async () => {
+  const v = fakeVercel(); let first = true;
+  const flaky = async (url) => { if (new URL(url).pathname === "/pricing" && first) { first = false; return new Response("", { status: 503 }); } return site(true, v)(url); };
+  const ok = await release(plan, { vercel: v.fn, fetchImpl: flaky, ...PAGES_CHANGED }); assert.equal(ok.ok, true); assert.equal(v.alias(), "dpl_cand");
+  const lost = fakeVercel({ promote: (target, now) => (target === "dpl_live" ? now : target) }); const r = await release(plan, { vercel: lost.fn, fetchImpl: site(false, lost), ...PAGES_CHANGED });
+  assert.equal(r.ok, false); assert.equal(r.rolledBack, false); assert.match(r.reason, /ROLLBACK-NOT-CONFIRMED/); assert.equal(r.rollback, "dpl_live");
 });
 test("inspect parser reads id, name, status and aliases", () => {
   assert.deepEqual(parseInspect("  id\t\tdpl_1\n  name\t\tp\n  status\t● Ready\n    ╶ https://mathnexa.com"), { id: "dpl_1", name: "p", status: "● Ready", url: null, aliases: ["https://mathnexa.com"] });
+});
+test("production stays off unless the owner switch is exactly 'true', checked before any checkout, credential or push", async () => {
+  const wf = (await readFile(new URL("../../../.github/workflows/mathnexa-publish.yml", import.meta.url), "utf8")).replace(/\r\n/g, "\n");
+  const start = wf.indexOf("\n  production:\n");
+  assert.ok(start > 0, "production job present");
+  const job = wf.slice(start);
+  const steps = job.slice(job.indexOf("    steps:\n"));
+  const firstStep = steps.slice(0, steps.indexOf("\n      - ", steps.indexOf("\n      - ") + 1));
+  assert.match(firstStep, /- name: Production publication switched on/);
+  assert.match(firstStep, /PRODUCTION_PUBLISH_ENABLED: \$\{\{ vars\.MATHNEXA_PRODUCTION_PUBLISH_ENABLED \}\}/);
+  assert.match(firstStep, /if \[ "\$PRODUCTION_PUBLISH_ENABLED" != "true" \]; then/);
+  assert.match(firstStep, /exit 1/);
+  const at = (s) => job.indexOf(s);
+  const push = 'git push origin "$HEAD_SHA:refs/heads/main"';
+  for (const later of ["actions/checkout@", "secrets.VERCEL_TOKEN", push, "release.mjs"]) {
+    assert.ok(at(later) > 0, `${later} is present`);
+    assert.ok(at(later) > at("Production publication switched on"), `${later} comes after the switch`);
+  }
+  // Main changes only after the release is verified live; the checks before it change nothing.
+  assert.ok(at("main moved; not releasing") < at("release.mjs") && at("required Vercel status is not success") < at("release.mjs"));
+  assert.ok(at(push) > at("node scripts/seo/publish/release.mjs"));
+  assert.equal((job.match(/git push/g) ?? []).length, 2); assert.equal(/--force|-f |\+refs|bypass/.test(job.replace(/Never force, never bypass\./, "")), false);
+  // Rehearsal (implement, staging, cleanup) does not read the switch.
+  assert.equal((wf.slice(0, start).match(/vars\.MATHNEXA_PRODUCTION_PUBLISH_ENABLED/g) ?? []).length, 0);
 });

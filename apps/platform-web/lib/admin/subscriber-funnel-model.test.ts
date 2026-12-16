@@ -214,6 +214,57 @@ describe("sources", () => {
   });
 });
 
+describe("social campaigns", () => {
+  const post = { source: "facebook", campaign: "daily_video_2026-11-19", content: "037-turnaround-multiplication" };
+  const accounts = ["fb", "ig", "plain", "owner"].map((id) => ({ id, createdAt: "2026-11-19T23:30:00.000Z", emailConfirmedAt: "2026-11-19T23:40:00.000Z", trialRedeemedAt: id === "ig" ? null : "2026-11-20T01:00:00.000Z" }));
+  const invoices: FunnelInvoice[] = [{
+    ownerId: "fb", subscriptionId: "sub_fb", createdAt: "2026-11-21T01:00:00.000Z", paidAt: "2026-11-21T01:00:05.000Z",
+    status: "paid", amountDueMinorUnits: 599, amountPaidMinorUnits: 599, attemptCount: 1
+  }];
+  const campaigns = {
+    attributions: [
+      { ownerId: "fb", ...post },
+      { ownerId: "ig", source: "instagram", campaign: "daily_video_2026-11-19", content: null },
+      { ownerId: "owner", ...post }
+    ],
+    landings: [
+      { day: "2026-11-19", ...post, landings: 7 },
+      { day: "2026-11-20", ...post, landings: 2 },
+      { day: "2026-11-10", ...post, landings: 50 },
+      { day: "2026-11-19", source: "instagram", campaign: "daily_video_2026-11-19", content: null, landings: 3 }
+    ]
+  };
+
+  it("is off, and adds nothing, unless the feature supplies campaign records", () => {
+    const snapshot = computeSubscriberFunnel(base({ accounts, invoices }), resolveFunnelPeriod({ period: "7d" }, NOW), "live", NOW);
+    expect(snapshot.campaigns).toEqual({ state: "off", rows: [] });
+    expect(metric(snapshot, "campaign-accounts")).toBeUndefined();
+    expect(snapshot.notes.some((note) => note.startsWith("Social campaigns"))).toBe(false);
+  });
+
+  it("counts landings in the period and the genuine accounts, trials and first payments of each post", () => {
+    const snapshot = computeSubscriberFunnel(base({ accounts, invoices, adminIds: new Set(["owner"]), campaigns }), resolveFunnelPeriod({ period: "7d" }, NOW), "live", NOW);
+    expect(snapshot.campaigns.state).toBe("ready");
+    expect(snapshot.campaigns.rows).toEqual([
+      { ...post, landings: 9, accounts: 1, confirmed: 1, trials: 1, firstPayments: 1 },
+      { source: "instagram", campaign: "daily_video_2026-11-19", content: null, landings: 3, accounts: 1, confirmed: 1, trials: 0, firstPayments: 0 }
+    ]);
+    // The owner's own account is never counted, and the Nov 10 landings fall outside the last 7 days.
+    expect(metric(snapshot, "campaign-accounts")).toBe(2);
+    expect(metric(snapshot, "other-sources")).toBeNull();
+    expect(snapshot.notes.some((note) => note.startsWith("Social campaigns"))).toBe(true);
+  });
+
+  it("says Not recorded, never zero, for a record that could not be read", () => {
+    const snapshot = computeSubscriberFunnel(base({ accounts, invoices, campaigns: { attributions: null, landings: campaigns.landings } }), resolveFunnelPeriod({ period: "7d" }, NOW), "live", NOW);
+    expect(snapshot.campaigns.state).toBe("partial");
+    expect(snapshot.campaigns.rows[0]).toMatchObject({ landings: 9, accounts: null, trials: null, firstPayments: null });
+    expect(metric(snapshot, "campaign-accounts")).toBeNull();
+    const noLandings = computeSubscriberFunnel(base({ accounts, invoices, campaigns: { attributions: campaigns.attributions, landings: null } }), resolveFunnelPeriod({ period: "lifetime" }, NOW), "live", NOW);
+    expect(noLandings.campaigns.rows.every((row) => row.landings === null)).toBe(true);
+  });
+});
+
 describe("trials, rates and notes", () => {
   it("counts trials that ended without paying, and those canceled during the trial", () => {
     const accounts = ["a", "b"].map((id) => ({ id, createdAt: "2026-11-19T15:00:00.000Z", emailConfirmedAt: "2026-11-19T15:05:00.000Z", trialRedeemedAt: "2026-11-19T16:00:00.000Z" }));

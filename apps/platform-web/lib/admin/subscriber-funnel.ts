@@ -2,6 +2,7 @@ import "server-only";
 
 import Stripe from "stripe";
 
+import { isCampaignAttributionEnabled } from "@/lib/analytics/campaign-attribution-config";
 import { isWebAnalyticsEnabled } from "@/lib/analytics/web-analytics-config";
 import { STRIPE_API_VERSION } from "@/lib/billing/config";
 import { tryGetConsumerBillingConfiguration } from "@/lib/billing/consumer-config";
@@ -144,8 +145,9 @@ export async function loadSubscriberFunnel(period: FunnelPeriod, now = new Date(
     adClickAccounts: null
   }, period, environment, now);
   if (!client) return { ...unavailable, state: "unavailable" };
+  const campaignsOn = isCampaignAttributionEnabled();
 
-  const [accounts, admins, subscriptions, customers, acceptances, bindings, conversions, refunds, adClicks, settings, testIds] = await Promise.all([
+  const [accounts, admins, subscriptions, customers, acceptances, bindings, conversions, refunds, adClicks, settings, testIds, campaignRows, landingRows] = await Promise.all([
     allRows((from, to) => client.from("consumer_accounts").select("user_id,created_at,email_confirmed_at,trial_redeemed_at").order("created_at").range(from, to)),
     allRows((from, to) => client.from("admin_users").select("user_id").is("revoked_at", null).range(from, to)),
     allRows((from, to) => client.from("billing_subscriptions").select("owner_consumer_id,stripe_environment,subscription_status,trial_end,first_paid_at,last_paid_at,canceled_at,created_at").not("owner_consumer_id", "is", null).order("created_at").range(from, to)),
@@ -157,10 +159,14 @@ export async function loadSubscriberFunnel(period: FunnelPeriod, now = new Date(
     // Only which accounts came from an ad; the click identifiers themselves are never read here.
     allRows((from, to) => client.from("ad_click_attributions").select("user_id").range(from, to)),
     client.from("ads_conversion_settings").select("tracking_started_at").limit(1).maybeSingle(),
-    reservedTestAccounts(client).catch(() => null)
+    reservedTestAccounts(client).catch(() => null),
+    // Social campaigns, only when the feature is on: which post each account came from, and aggregate landings.
+    campaignsOn ? allRows((from, to) => client.from("social_campaign_attributions").select("user_id,source_class,campaign,content").range(from, to)) : Promise.resolve(null),
+    campaignsOn ? allRows((from, to) => client.from("campaign_landing_counts").select("day,source_class,campaign,content,landings").order("day").range(from, to)) : Promise.resolve(null)
   ]);
   const sameEnvironment = (row: Row) => row.stripe_environment === undefined || row.stripe_environment === null || row.stripe_environment === environment;
-  const failures = [accounts, admins, subscriptions, customers, acceptances, bindings, conversions, refunds, adClicks].filter((rows) => rows === null).length + (settings.error ? 1 : 0);
+  const failures = [accounts, admins, subscriptions, customers, acceptances, bindings, conversions, refunds, adClicks, ...(campaignsOn ? [campaignRows, landingRows] : [])]
+    .filter((rows) => rows === null).length + (settings.error ? 1 : 0);
   if (!accounts) return { ...unavailable, state: "unavailable" };
 
   const customerOwners = new Map((customers ?? []).filter(sameEnvironment).map((row) => [str(row.stripe_customer_id), str(row.owner_consumer_id)]));
@@ -182,7 +188,11 @@ export async function loadSubscriberFunnel(period: FunnelPeriod, now = new Date(
     refunds: stripeRefundList,
     conversionLogStartedAt: iso((settings.data as Row | null)?.tracking_started_at),
     webAnalytics: isWebAnalyticsEnabled() ? "enabled" : "not-enabled",
-    adClickAccounts: adClicks ? new Set(adClicks.map((row) => str(row.user_id))) : null
+    adClickAccounts: adClicks ? new Set(adClicks.map((row) => str(row.user_id))) : null,
+    campaigns: campaignsOn ? {
+      attributions: campaignRows ? campaignRows.map((row) => ({ ownerId: str(row.user_id), source: str(row.source_class), campaign: str(row.campaign), content: str(row.content) || null })) : null,
+      landings: landingRows ? landingRows.map((row) => ({ day: str(row.day), source: str(row.source_class), campaign: str(row.campaign), content: str(row.content) || null, landings: Number(row.landings) || 0 })) : null
+    } : null
   };
   return { ...computeSubscriberFunnel(input, period, environment, now, failures), summary: summarizeSubscriberFunnel(input, environment, now) };
 }

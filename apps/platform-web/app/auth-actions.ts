@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 
 import { rememberAdClickForAccount } from "@/lib/analytics/ad-attribution";
+import { rememberCampaignForAccount } from "@/lib/analytics/campaign-attribution";
 import type { AuthFormState, EmailConfirmationState } from "@/lib/auth/form-state";
 import { POST_AUTH_DESTINATION, signUpDestination } from "@/lib/auth/access-intent";
 import { getAppBaseUrl, safeInternalRedirect } from "@/lib/auth/safe-redirect";
@@ -181,6 +182,9 @@ export async function signUpAction(_previous: AuthFormState, formData: FormData)
     // A visitor who arrived from a Google ad: keep that click with the new
     // account. Never throws, and changes nothing the form answers with.
     await rememberAdClickForAccount(data?.user?.id, "sign-up");
+    // The same for a visitor who arrived from one of MathNexa's own social
+    // posts (off unless MVH_CAMPAIGN_ATTRIBUTION=enabled). Never throws.
+    await rememberCampaignForAccount(data?.user?.id, "sign-up");
   }
   return {
     status: "success",
