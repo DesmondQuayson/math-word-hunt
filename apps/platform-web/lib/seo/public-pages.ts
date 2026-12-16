@@ -86,7 +86,9 @@ export const PUBLIC_PAGE_SEO = Object.freeze({
   },
   "/math-games/math-tug-of-war": {
     title: "Math Tug of War: free online math game",
-    description: "Answer quick math questions to pull the rope. Play the robot, two teams on one screen, or another player online. Free with any MathNexa account."
+    // Leads with the words people search ("free", "online", "math tug of war");
+    // "free account, no payment" restates the free-game access rule.
+    description: "Free online math tug of war game. Answer math questions to pull the rope: play the robot, two teams on one screen, or online. Free account, no payment."
   },
   "/homework-pdfs": {
     title: "Printable math homework PDFs",
