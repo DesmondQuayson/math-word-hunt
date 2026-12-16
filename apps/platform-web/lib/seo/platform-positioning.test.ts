@@ -84,7 +84,7 @@ describe("MathNexa homepage positioning and SEO metadata", () => {
 
   it("keeps Missouri as a supported alignment claim without official affiliation", () => {
     expect(MISSOURI_ALIGNMENT_NOTE).toBe(
-      "Includes practice aligned to Missouri MAP-style Grades 3–8 mathematics while also covering broadly useful grade-level math skills."
+      "Includes practice aligned to Missouri Grades 3–8 mathematics standards while also covering broadly useful grade-level math skills."
     );
     expect(MISSOURI_ALIGNMENT_NOTE).not.toMatch(/official|endorsed|DESE/i);
   });
