@@ -258,7 +258,7 @@ export function TeacherFirstHome({
     <section className={styles.heroBand} aria-labelledby="home-title"><div className={`container ${styles.hero}`}>
       <div className={`teacher-home-copy ${styles.heroCopy}`}>
         <p className="eyebrow">{HOME_EYEBROW}</p>
-        <h1 id="home-title">{HOME_HEADLINE_LEAD}<span className={styles.headlineMark}>{HOME_HEADLINE_MARK}</span>{HOME_HEADLINE_TAIL}</h1>
+        <h1 id="home-title">{HOME_HEADLINE_LEAD}<span className={styles.headlineMark}>{HOME_HEADLINE_MARK}</span>{" "}<span className={styles.headlineKeep}>{HOME_HEADLINE_TAIL.trimStart()}</span></h1>
         <p className={styles.subheadline}>{HOME_SUBHEADLINE}</p>
         <GradeSelector />
         <p className={styles.lede}>{HOME_DESCRIPTION_RUNS.map((run, index) => "emphasis" in run ? <strong key={index} className={styles.ledeEmphasis}>{run.text}</strong> : <Fragment key={index}>{run.text}</Fragment>)}</p>

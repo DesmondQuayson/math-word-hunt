@@ -66,6 +66,15 @@
   animation: home-headline-mark 750ms var(--ease-standard) 650ms backwards;
 }
 
+/* "step by step." stays on one line whenever the hero is wide enough for it
+   (about 19rem at the headline's smallest size). The query is in rem, so with
+   enlarged text it stops applying and the phrase wraps instead of overflowing. */
+@media (min-width: 19.5rem) {
+  .headlineKeep {
+    white-space: nowrap;
+  }
+}
+
 @keyframes home-headline-mark {
   from { background-size: 0% 0.42em; }
 }
@@ -909,8 +918,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* 15ch keeps "understand math," and "step by step." on lines of their own
+     on tablets too (the 2026-12-15 headline). */
   .hero .heroCopy h1 {
-    max-width: 18ch;
+    max-width: 15ch;
   }
 }
 
