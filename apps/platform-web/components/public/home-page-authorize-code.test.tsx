@@ -116,7 +116,7 @@ function expectNoCodeCard(container: HTMLElement, label: string) {
   expect(container.textContent, label).not.toMatch(/Authorize Code|Authorized access active/);
   // The rest of the homepage is intact, and the hero copy ends with its actions
   // (or, while the account's one trial is unused, the trial offer under them).
-  expect(screen.getByRole("heading", { level: 1 }).textContent, label).toBe("Online math prep that shows the thinking, not just the answer.");
+  expect(screen.getByRole("heading", { level: 1 }).textContent, label).toBe("Help your child understand math, step by step.");
   expect(screen.getByRole("link", { name: /Quiz PDFs Assess · Print/ }).getAttribute("href"), label).toBe("/quizzes");
   const last = container.querySelector(".teacher-home-copy")?.lastElementChild;
   const closesHero = last?.classList.contains("teacher-home-actions") || last?.classList.contains("teacher-home-ready") ||

@@ -104,10 +104,12 @@ test("teacher-first homepage uses approved copy, SEO, modules, and public naviga
   );
   await expect(page.getByText("Online math prep · Grades 1–12", { exact: true })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://mathnexa.com");
-  await expect(page.getByText("Math games, online math prep for Grades 1–12, Homework PDFs, Quiz PDFs, and a worksheet generator—all in one teacher-friendly platform.")).toBeVisible();
+  // Hero wording for parents (owner, 2026-12-15); the meta description above is unchanged.
+  await expect(page.getByText("Build math confidence from elementary school through middle school and high school with interactive lessons, animated explanations, guided practice, engaging math games, and printable worksheets for Grades 1–12.")).toBeVisible();
   await expect(page.locator("body")).not.toContainText("Games, Missouri MAP Prep, image-rich homework, and topic quizzes");
-  await expect(page.getByRole("heading", { level: 1, name: "Online math prep that shows the thinking, not just the answer." })).toBeVisible();
-  await expect(page.getByText("Built for teachers. Useful for families. Designed for classroom instruction, extra practice, and middle school math review.")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Help your child understand math, step by step." })).toBeVisible();
+  await expect(page.getByText("Online math prep that shows the thinking behind every answer.", { exact: true })).toBeVisible();
+  await expect(page.locator(".teacher-home-copy")).not.toContainText("Built for teachers. Useful for families.");
   // The trial offer (owner-approved 2026-11) appears once, in the line under the hero buttons; nothing else sells.
   await expect(page.locator(".teacher-home-copy .trial-offer-note")).toHaveText(
     "24-hour free trial, then $5.99 USD a month. A card is needed to start, and you won’t be charged if you cancel before the trial ends. See pricing"
